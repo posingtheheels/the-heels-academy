@@ -12,6 +12,7 @@ export default function AdminPage() {
     recentActivity: [] as any[],
     googleCalendarEnabled: false,
     pendingBookings: [] as any[],
+    precioClaseSuelta: {} as Record<string, number>,
   });
   const [loading, setLoading] = useState(true);
 
@@ -23,7 +24,11 @@ export default function AdminPage() {
     if (!confirm("¿Seguro que quieres marcar esta reserva como PAGADA?")) return;
     
     const booking = stats.pendingBookings?.find((b: any) => b.id === bookingId);
-    const priceToAdd = (!booking?.userPlanId) ? (booking?.modality === "ONLINE" ? 20 : 35) : 0;
+    // La tarifa viene de BD (/api/admin/stats): incrustarla aqui la dejaba
+    // obsoleta en cada subida de precios.
+    const priceToAdd = (!booking?.userPlanId)
+      ? (stats.precioClaseSuelta?.[booking?.modality] ?? 0)
+      : 0;
     
     setUpdatingId(bookingId);
     try {
@@ -121,7 +126,8 @@ export default function AdminPage() {
         setStats({
           ...data,
           todayBookings: data.todayBookings || [],
-          pendingBookings: data.pendingBookings || []
+          pendingBookings: data.pendingBookings || [],
+          precioClaseSuelta: data.precioClaseSuelta || {}
         });
       } catch (err) {
         console.error(err);

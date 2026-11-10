@@ -110,6 +110,9 @@ export async function GET(req: NextRequest) {
       reservationsToday: reservationsTodayList.length,
       todayBookings: reservationsTodayList,
       monthlyRevenue,
+      // Tarifa vigente de la clase suelta por modalidad, para que el panel pueda
+      // sumar al vuelo lo que acaba de cobrar sin volver a incrustar importes.
+      precioClaseSuelta: Object.fromEntries(precioSuelta),
       pendingPayments: pendingBookingsList.length,
       pendingBookings: pendingBookingsList,
       recentActivity,
