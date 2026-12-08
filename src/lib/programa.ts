@@ -38,7 +38,7 @@ export const MODALIDADES = [
       "Revisión de vídeo semanal de tu ensayo",
       "Diseño de tu rutina individual en la fase 2",
       "Simulacro de juzgamiento con hoja de puntuación",
-      "Dossier de Posing y checklist del día D",
+      "Dossier de Posing y checklist del día de la competición",
       "Grupo de WhatsApp con tu cohorte",
     ],
   },
