@@ -28,6 +28,14 @@ const PUBLICOS = new Set([
   "dia-d-y-maleta",
 ]);
 
+/**
+ * Piezas de campaña. También son públicas, pero no son de la masterclass:
+ * cuelgan de la página de la campaña que las usa.
+ */
+const CAMPANA = new Map([
+  ["carta-reyes", "regalo"],
+]);
+
 const NAVEGADORES = [
   "C:/Program Files/Google/Chrome/Application/chrome.exe",
   "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
@@ -45,9 +53,13 @@ function buscarNavegador() {
 }
 
 function destino(nombre) {
-  return PUBLICOS.has(nombre)
-    ? path.join(RAIZ, "public", "masterclass", nombre + ".pdf")
-    : path.join(ORIGEN, nombre + ".pdf");
+  if (PUBLICOS.has(nombre)) {
+    return path.join(RAIZ, "public", "masterclass", nombre + ".pdf");
+  }
+  if (CAMPANA.has(nombre)) {
+    return path.join(RAIZ, "public", CAMPANA.get(nombre), nombre + ".pdf");
+  }
+  return path.join(ORIGEN, nombre + ".pdf");
 }
 
 function imprimir(navegador, nombre) {
@@ -80,7 +92,10 @@ function imprimir(navegador, nombre) {
 const pedidos = process.argv.slice(2).map((n) => n.replace(/\.html$/, ""));
 const todos = fs
   .readdirSync(ORIGEN)
-  .filter((f) => f.endsWith(".html"))
+  // Los que empiezan por guion bajo son temporales de otros scripts, y
+  // vale-regalo.html es una plantilla con huecos sin rellenar: la imprime
+  // `vale.js` con los datos de cada venta. Ninguno de los dos debe salir aquí.
+  .filter((f) => f.endsWith(".html") && !f.startsWith("_") && f !== "vale-regalo.html")
   .map((f) => f.replace(/\.html$/, ""));
 
 const lista = pedidos.length ? pedidos : todos;

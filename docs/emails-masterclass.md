@@ -228,8 +228,8 @@ oferta. Si inviertes el orden, parece que la sesión era la excusa.
 > Me dijiste que compites esta temporada, así que te escribo con eso delante.
 >
 > Si tu competición es en abril o mayo, tienes por delante **exactamente las
-> doce semanas** que dura el programa. La cohorte arranca el **25 de enero** y
-> termina el 18 de abril, justo cuando se abre la temporada: el simulacro
+> doce semanas** que dura el programa. La cohorte arranca el **viernes 29 de enero** y
+> termina el 16 de abril, antes de que te toque a ti: el simulacro
 > puntuado te cae a tres semanas de tu tarima.
 >
 > Son ocho plazas y las reservo por orden de pago, no de solicitud. Para entrar
@@ -342,7 +342,7 @@ estas preguntas por las que te hayan hecho de verdad.**
 >
 > ---
 >
-> Quedan **[X] plazas** en la cohorte que arranca el 25 de enero. La ficha se
+> Quedan **[X] plazas** en la cohorte que arranca el viernes 29 de enero. La ficha se
 > cierra el domingo.
 >
 > **[Rellenar mi ficha]**

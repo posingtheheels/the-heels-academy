@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<title>Carta a los Reyes Magos</title>
+<style>
+  @page { margin: 12mm 15mm 10mm; }
+  body { font-size: 9.4pt; line-height: 1.46; color: var(--tinta-2); }
+
+  .cab { border-bottom: none; padding-bottom: 0; margin-bottom: 5mm;
+         display: block; text-align: center; }
+  .cab .marca { letter-spacing: .4em; margin-bottom: 1.5mm; }
+  .cab h1 { font-size: 25pt; font-weight: 700; text-align: center; line-height: 1;
+            color: var(--tinta); }
+  .cab .sub { text-align: center; margin-top: 1.5mm; color: var(--tinta-3);
+              font-style: italic; font-family: "Cormorant Garamond", serif; font-size: 10.5pt; }
+  .filete { width: 22mm; height: 1.5px; background: var(--blush-300); margin: 3mm auto 0; }
+
+  p { margin: 0 0 2.6mm; }
+  .saludo { font-family: "Cormorant Garamond", serif; font-size: 12pt; color: var(--tinta);
+            margin-bottom: 3mm; }
+  b { color: var(--tinta); font-weight: 600; }
+
+  .opciones { margin: 4.5mm 0 3.5mm; }
+  .opcion { display: flex; gap: 4mm; align-items: flex-start;
+            border-top: 1px solid var(--linea); padding: 2.6mm 0; break-inside: avoid; }
+  .opcion:last-child { border-bottom: 1px solid var(--linea); }
+  .opcion.destacada { background: var(--blush-50); border-color: var(--blush-200);
+                      padding-left: 3mm; padding-right: 3mm; }
+  .opcion .caja { width: 4.6mm; height: 4.6mm; border: 1.5px solid var(--blush-300);
+                  border-radius: .8mm; flex: 0 0 auto; margin-top: .8mm; }
+  .opcion .txt { flex: 1 1 auto; }
+  .opcion .nom { font-family: "Cormorant Garamond", serif; font-size: 12.5pt; font-weight: 700;
+                 color: var(--tinta); line-height: 1.1; }
+  .opcion .exp { font-size: 8.6pt; color: var(--tinta-3); margin-top: .8mm; }
+  .opcion .pvp { font-family: "Cormorant Garamond", serif; font-size: 15pt; font-weight: 700;
+                 color: var(--blush-700); white-space: nowrap; flex: 0 0 auto; line-height: 1.1; }
+  .opcion .guino { display: block; font-size: 6.8pt; letter-spacing: .1em; text-transform: uppercase;
+                   color: var(--blush-700); font-weight: 600; margin-top: .8mm; }
+
+  .cierre { font-family: "Cormorant Garamond", serif; font-size: 11.5pt; color: var(--tinta);
+            line-height: 1.45; margin-top: 3.5mm; }
+  .firma { font-family: "Cormorant Garamond", serif; font-size: 10.5pt; color: var(--tinta-3);
+           font-style: italic; margin-top: 3mm; }
+
+  .quees { border: 1px solid var(--blush-200); border-radius: 2mm; padding: 3.2mm 4.5mm;
+           margin-top: 5mm; font-size: 8.2pt; color: var(--tinta-3); break-inside: avoid; }
+  .quees .et { font-size: 6.5pt; letter-spacing: .14em; text-transform: uppercase;
+               color: var(--blush-700); font-weight: 600; margin-bottom: 1.2mm; }
+  .quees b { color: var(--tinta); }
+  .quees .enlace { font-family: "Cormorant Garamond", serif; font-size: 12.5pt; font-weight: 700;
+                   color: var(--tinta); display: block; margin-top: 1.5mm; }
+</style>
+</head><body>
+
+<div class="cab">
+  <div class="marca">Esto lo quiero yo</div>
+  <h1>Carta a los Reyes Magos</h1>
+  <div class="sub">Este año no quiero otro shaker</div>
+  <div class="filete"></div>
+</div>
+
+<p class="saludo">Queridos Melchor, Gaspar y Baltasar:</p>
+
+<p>Os escribo con tiempo, porque esto no está en ninguna juguetería y no quiero que lleguéis con
+las manos vacías.</p>
+
+<p>Me he portado bien. He ido al gimnasio los días que no me apetecía, he pesado la comida en
+bodas y bautizos, y he puesto el despertador a horas que no son horas. Creo que eso cuenta
+para algo.</p>
+
+<p>Y lo que quiero es esto. Me voy a subir a una tarima, en bikini y tacones, delante de un
+jurado. Y ahí arriba <b>no me puntúan solo por el cuerpo</b>: me puntúan por cómo me coloco, cómo
+giro, cómo camino y dónde miro. Nueve apartados, uno a uno. Dos chicas con el mismo físico se
+separan varios puestos por cómo se presentan.</p>
+
+<p>El cuerpo lo llevo entrenado. <b>Eso otro no</b>, y no se aprende sola delante del espejo: se
+aprende con alguien que sepa. Se llama <b>Alejandra</b>, es entrenadora de posing de competición
+y tiene una academia que se llama The Heels.</p>
+
+<p>Así que, Majestades, elegid vosotros. Cualquiera de las tres me hace igual de feliz:</p>
+
+<div class="opciones">
+
+  <div class="opcion">
+    <div class="caja"></div>
+    <div class="txt">
+      <div class="nom">Una clase</div>
+      <div class="exp">Media hora por videollamada, ella y yo. Me mira, me corrige y me dice por
+      dónde empezar. Es el detalle pequeño y se nota desde el primer día.</div>
+    </div>
+    <div class="pvp">25 €</div>
+  </div>
+
+  <div class="opcion destacada">
+    <div class="caja"></div>
+    <div class="txt">
+      <div class="nom">Cinco clases</div>
+      <div class="exp">Un bono de cinco. Empieza mirándome un vídeo y poniéndome nota, y entre
+      clase y clase le mando los deberes y me los corrige. Esto ya no es un detalle: es trabajo
+      de verdad.</div>
+      <div class="guino">Si solo vais a mirar una, mirad ésta</div>
+    </div>
+    <div class="pvp">90 €</div>
+  </div>
+
+  <div class="opcion">
+    <div class="caja"></div>
+    <div class="txt">
+      <div class="nom">El programa, doce semanas</div>
+      <div class="exp">Doce semanas seguidas con ella encima cada semana, y un simulacro puntuado
+      antes de subirme de verdad. Es el regalo gordo. <b>Y si venís los tres, podéis ir a
+      medias.</b></div>
+    </div>
+    <div class="pvp">249 €</div>
+  </div>
+
+</div>
+
+<p class="cierre">Y antes de que lo penséis: no, no se me va a quedar en un cajón. Lo voy a usar
+entero, y os voy a enseñar las fotos del antes y el después, os guste o no.</p>
+
+<p class="firma">Gracias, Majestades. Os dejaré algo de comer y agua para los camellos. Y si al
+final es carbón, que sea del dulce.</p>
+
+<div class="quees">
+  <div class="et">Para quien lo esté leyendo por encima del hombro de Sus Majestades</div>
+  Se tarda un minuto, se paga con tarjeta y llega <b>por email, en un vale con mi nombre y el
+  mensaje que me queráis escribir</b>. Y podéis elegir cuándo me llega: ahora mismo, en Nochebuena
+  a medianoche o la mañana de Reyes.
+  <span class="enlace">posingtheheels.com/regalo</span>
+</div>
+
+<div class="pie">The Heels · Posing Academy — Alejandra Sanchis · posingtheheels.com</div>
+
+</body></html>

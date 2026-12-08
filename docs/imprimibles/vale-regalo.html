@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<title>Vale regalo</title>
+<!--
+  PLANTILLA. No se imprime a mano: la rellena `node scripts/vale.js`, que
+  sustituye los {{HUECOS}} y saca el PDF. Si abres este fichero tal cual verás
+  las llaves, y es lo normal.
+-->
+<style>
+  @page { margin: 0; }
+  body { font-size: 10pt; line-height: 1.5; color: var(--tinta-2); margin: 0; }
+
+  /* El pie va posicionado al fondo: sin este padding de 24mm le caeria encima
+     al bloque de "como se canjea". */
+  .hoja { width: 210mm; height: 297mm; padding: 18mm 18mm 24mm;
+          display: flex; flex-direction: column; position: relative; overflow: hidden; }
+
+  /* El marco: dos filetes, como una tarjeta de verdad */
+  .marco { position: absolute; inset: 9mm; border: 1px solid var(--blush-300); }
+  .marco::after { content: ""; position: absolute; inset: 2.2mm; border: .5px solid var(--blush-200); }
+
+  /* La estrella de fondo, la misma del carrusel */
+  .estrella { position: absolute; right: -14mm; bottom: -22mm; font-family: "Cormorant Garamond", serif;
+              font-size: 150mm; line-height: .72; color: var(--blush-50); }
+
+  .contenido { position: relative; flex: 1; display: flex; flex-direction: column; }
+
+  .cab { display: block; text-align: center; border: none; padding: 0; margin: 0 0 9mm; }
+  .cab .marca { font-size: 6.5pt; letter-spacing: .42em; text-transform: uppercase; color: var(--tinta-3); }
+  .cab .nombre { font-family: "Cormorant Garamond", serif; font-size: 12pt; font-weight: 700;
+                 letter-spacing: .14em; color: var(--tinta); margin-top: 1mm; }
+
+  h1 { font-family: "Cormorant Garamond", serif; font-size: 34pt; font-weight: 700;
+       text-align: center; line-height: 1; color: var(--tinta); margin-top: 11mm; }
+  .filete { width: 26mm; height: 1.5px; background: var(--blush-300); margin: 5mm auto 0; }
+
+  .para { text-align: center; margin-top: 12mm; }
+  .para .et { font-size: 6.5pt; letter-spacing: .26em; text-transform: uppercase; color: var(--blush-700);
+              font-weight: 600; }
+  .para .quien { font-family: "Cormorant Garamond", serif; font-size: 30pt; font-weight: 400;
+                 font-style: italic; color: var(--tinta); line-height: 1.1; margin-top: 2mm; }
+
+  .regalo { background: var(--blush-50); border: 1px solid var(--blush-200); border-radius: 3mm;
+            padding: 7mm 8mm; margin-top: 11mm; text-align: center; }
+  .regalo .et { font-size: 6.5pt; letter-spacing: .26em; text-transform: uppercase;
+                color: var(--tinta-3); font-weight: 600; }
+  .regalo .que { font-family: "Cormorant Garamond", serif; font-size: 20pt; font-weight: 700;
+                 color: var(--tinta); line-height: 1.15; margin-top: 2mm; }
+  .regalo .detalle { font-size: 9pt; color: var(--tinta-2); margin-top: 2.5mm; }
+
+  .mensaje { margin-top: 12mm; text-align: center; padding: 0 10mm; }
+  .mensaje .texto { font-family: "Cormorant Garamond", serif; font-size: 13pt; font-style: italic;
+                    color: var(--tinta); line-height: 1.45; }
+  .mensaje .firma { font-size: 8.5pt; color: var(--tinta-3); margin-top: 3mm; }
+
+  .relleno { flex: 1; }
+
+  .codigo { text-align: center; margin-top: 8mm; }
+  .codigo .et { font-size: 6.5pt; letter-spacing: .26em; text-transform: uppercase;
+                color: var(--tinta-3); font-weight: 600; }
+  .codigo .valor { font-family: "Inter", sans-serif; font-size: 20pt; font-weight: 600;
+                   letter-spacing: .22em; color: var(--blush-700); margin-top: 1.5mm; }
+
+  .comocanjear { border-top: 1px solid var(--linea); margin-top: 7mm; padding-top: 5mm;
+                 display: flex; gap: 8mm; }
+  .comocanjear .bloque { flex: 1; }
+  .comocanjear .et { font-size: 6.5pt; letter-spacing: .2em; text-transform: uppercase;
+                     color: var(--blush-700); font-weight: 600; margin-bottom: 1.5mm; }
+  .comocanjear p { font-size: 8pt; color: var(--tinta-3); margin: 0; line-height: 1.45; }
+  .comocanjear b { color: var(--tinta); }
+
+  .pie { position: absolute; bottom: 12mm; left: 0; right: 0; text-align: center;
+         font-size: 6.5pt; color: var(--tinta-3); border: none; padding: 0; }
+</style>
+</head><body>
+
+<div class="hoja">
+  <div class="marco"></div>
+  <div class="estrella">✦</div>
+
+  <div class="contenido">
+    <div class="cab">
+      <div class="marca">Posing</div>
+      <div class="nombre">THE HEELS</div>
+    </div>
+
+    <h1>Vale regalo</h1>
+    <div class="filete"></div>
+
+    <div class="para">
+      <div class="et">Para</div>
+      <div class="quien">{{PARA}}</div>
+    </div>
+
+    <div class="regalo">
+      <div class="et">Tu regalo</div>
+      <div class="que">{{REGALO}}</div>
+      <div class="detalle">{{DETALLE}}</div>
+    </div>
+
+    <div class="mensaje">
+      <div class="texto">{{MENSAJE}}</div>
+      <div class="firma">{{DE}}</div>
+    </div>
+
+    <div class="relleno"></div>
+
+    <div class="codigo">
+      <div class="et">Tu código</div>
+      <div class="valor">{{CODIGO}}</div>
+    </div>
+
+    <div class="comocanjear">
+      <div class="bloque">
+        <div class="et">Cómo se canjea</div>
+        <p>Entra en <b>posingtheheels.com</b>, crea tu cuenta —es gratis y se tarda un
+        minuto— y mándame este código por WhatsApp o por email. Te lo acredito y ya puedes
+        reservar.</p>
+      </div>
+      <div class="bloque">
+        <div class="et">Hasta cuándo</div>
+        <p>Canjeable <b>hasta el {{CADUCIDAD}}</b>. Es nominativo y no se cambia por dinero,
+        pero se puede poner a nombre de otra persona si hace falta.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pie">The Heels · Posing Academy — Alejandra Sanchis · posingtheheels.com</div>
+</div>
+
+</body></html>

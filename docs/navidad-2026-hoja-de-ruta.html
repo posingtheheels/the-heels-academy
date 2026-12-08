@@ -1,0 +1,523 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="imprimibles/base.css">
+<title>Navidad 2026 — recomendación y hoja de ruta</title>
+<style>
+  @page { margin: 14mm 14mm 13mm; }
+  body { font-size: 9pt; line-height: 1.42; }
+
+  .hoja { break-before: page; }
+  .cab h1 { font-size: 17pt; }
+
+  /* Bloque de decisión */
+  .decision { background: var(--blush-50); border-left: 2px solid var(--blush-300);
+              padding: 4mm 5mm; margin: 0 0 5mm; break-inside: avoid; }
+  .decision .et { font-size: 6.5pt; letter-spacing: .14em; text-transform: uppercase;
+                  color: var(--blush-700); font-weight: 600; }
+  .decision p { font-family: "Cormorant Garamond", serif; font-size: 13.5pt;
+                line-height: 1.3; color: var(--tinta); margin: 1.5mm 0 0; }
+
+  /* Listas numeradas con número grande */
+  ol.puntos { list-style: none; padding: 0; margin: 0; counter-reset: p; }
+  ol.puntos > li { counter-increment: p; position: relative; padding-left: 9mm;
+                   margin-bottom: 3.5mm; break-inside: avoid; }
+  ol.puntos > li::before { content: counter(p); position: absolute; left: 0; top: -1mm;
+                   font-family: "Cormorant Garamond", serif; font-size: 16pt; font-weight: 700;
+                   color: var(--blush-300); line-height: 1; }
+  ol.puntos b { color: var(--tinta); }
+
+  /* Tarjetas de producto */
+  .sku { border: 1px solid var(--blush-200); border-radius: 2mm; padding: 2.6mm 4mm;
+         margin-bottom: 2.2mm; break-inside: avoid; }
+  .sku .fila { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .sku .nom { font-family: "Cormorant Garamond", serif; font-size: 12pt; font-weight: 700;
+              color: var(--tinta); line-height: 1; }
+  .sku .pvp { font-family: "Cormorant Garamond", serif; font-size: 14pt; font-weight: 700;
+              color: var(--blush-700); white-space: nowrap; line-height: 1; }
+  .sku .det { font-size: 8.2pt; color: var(--tinta-3); margin-top: 1.5mm; }
+  .sku .det b { color: var(--tinta-2); font-weight: 600; }
+  .sku.estrella { background: var(--blush-50); border-color: var(--blush-300); }
+  .sku .tag { font-size: 6.5pt; letter-spacing: .12em; text-transform: uppercase;
+              color: var(--blush-700); font-weight: 600; }
+
+  /* Olas del calendario */
+  .ola { break-inside: avoid; margin-bottom: 2.6mm; }
+  .ola .tit { display: flex; align-items: baseline; gap: 3mm;
+              border-bottom: 1px solid var(--blush-200); padding-bottom: 1.5mm; }
+  .ola .num { font-family: "Cormorant Garamond", serif; font-size: 13pt; font-weight: 700;
+              color: var(--blush-300); line-height: 1; }
+  .ola .nom { font-family: "Cormorant Garamond", serif; font-size: 11pt; font-weight: 600;
+              color: var(--tinta); line-height: 1; }
+  .ola .fec { margin-left: auto; font-size: 7pt; letter-spacing: .1em; text-transform: uppercase;
+              color: var(--blush-700); font-weight: 600; white-space: nowrap; }
+  .ola .cuerpo { font-size: 8pt; margin-top: 1.4mm; }
+  .ola .cuerpo p { margin: 0 0 1.2mm; }
+  .ola .cuerpo .dice { font-family: "Cormorant Garamond", serif; font-size: 9.8pt;
+              color: var(--tinta); font-style: italic; }
+
+  table.compacta td, table.compacta th { padding: 1.6mm 2mm 1.6mm 0; font-size: 8.2pt; }
+  code { font-family: "Consolas", monospace; font-size: 7.8pt; color: var(--blush-700); }
+  .mini { font-size: 7.6pt; color: var(--tinta-3); }
+  h2 + .mini { margin-top: -1mm; margin-bottom: 3mm; }
+  ul.marcar li { font-size: 8.4pt; }
+  .pie { font-size: 6.2pt; }
+</style>
+</head><body>
+
+<!-- ───────────────────────────  HOJA 1  ─────────────────────────── -->
+<div class="cab">
+  <div>
+    <div class="marca">The Heels · Posing Academy</div>
+    <div class="nombre">Navidad 2026</div>
+  </div>
+  <div>
+    <h1>Qué te recomiendo</h1>
+    <div class="sub">Hoja de ruta del 6 de diciembre al 14 de enero</div>
+  </div>
+</div>
+
+<div class="decision">
+  <div class="et">La decisión de fondo</div>
+  <p>No vendas navidad. Vende enero, cobrándolo en diciembre.</p>
+</div>
+
+<p class="intro">En posing de competición en España no hay campaña de navidad: no la hace nadie.
+Y tu temporada no empieza en diciembre, empieza en abril, con las preparaciones arrancando en
+enero. Las dos cosas juntas dan la jugada: diciembre no es el mes en que se compra posing, es el
+mes en que alguien <b>paga</b> el posing que empieza en enero. Tu trabajo en estas cinco semanas
+es cobrar por adelantado las alumnas de enero y meterlas en la sala del día 14.</p>
+
+<h2>Los cinco puntos de la recomendación</h2>
+
+<ol class="puntos">
+  <li><b>No bajes el precio de nada que venda la masterclass.</b> Fundamentos del Posing se vende
+  a 39 € durante 72 horas el 14 de enero: ésa es tu única oferta del lanzamiento. Si la gastas en
+  diciembre llegas desarmada al día 14, y quien lo compre ahora no lo abrirá hasta abril. En
+  navidad se cambia el envoltorio, nunca el precio.</li>
+
+  <li><b>Vende solo lo que puedes entregar: tu tiempo.</b> Las formaciones grabadas no existen
+  todavía, así que en navidad no se venden ni en preventa. El héroe es el <b>bono de 5 clases,
+  a sus 90 € de tarifa</b>: es tu plan más vendido, ya está montado y no hay que grabar nada.
+  Lo instantáneo es el regalo, no el servicio.</li>
+
+  <li><b>Acuérdate de que tu lista no es quien paga.</b> Tu lista son atletas, y en navidad la
+  atleta no es la compradora: es el regalo. Quien saca la tarjeta es su pareja, su madre o su
+  amiga, y no tiene ni idea de qué es un cuarto de giro. A tu lista no hay que venderle más
+  fuerte: hay que <b>darle la carta para que pida</b>.</li>
+
+  <li><b>La fecha límite es el 6 de enero, no el 25 de diciembre.</b> En España el regalo se juega
+  dos veces, y la segunda es la buena. Eso te da cinco semanas de campaña en vez de dos, y una
+  última semana (del 2 al 6) en la que estarás sola vendiendo.</li>
+
+  <li><b>Nada de programar: véndelo con lo que ya tienes.</b> Tres enlaces de pago de Stripe, una
+  página y un PDF hecho con el generador de imprimibles. Seis horas de trabajo y el lunes 14
+  estás vendiendo. El modelo de códigos en base de datos se hace en marzo, si la campaña demuestra
+  que vale la pena.</li>
+</ol>
+
+<div class="nota">
+  <strong>Lo que de verdad vas a medir.</strong> No es la facturación de diciembre. Es cuántos de
+  esos regalos están canjeados antes del 14 de enero y cuántas de esas atletas entran en la
+  masterclass. Un bono cobrado y sin canjear es dinero en caja y una alumna que no tienes.
+</div>
+
+<div class="pie">The Heels · Posing Academy — Alejandra Sanchis · posingtheheels.com</div>
+
+<!-- ───────────────────────────  HOJA 2  ─────────────────────────── -->
+<div class="hoja">
+<div class="cab">
+  <div>
+    <div class="marca">The Heels · Posing Academy</div>
+    <div class="nombre">Navidad 2026</div>
+  </div>
+  <div>
+    <h1>Qué pones a la venta</h1>
+    <div class="sub">Tres referencias. Ni una más</div>
+  </div>
+</div>
+
+<p class="intro">Tres, porque en cinco semanas no se explican seis cosas, y menos las que todavía
+no existen. Las tres son tiempo contigo: clases y programa, que es lo que puedes entregar sin
+grabar nada. Los precios son tus precios de tarifa; lo único que cambia es el envoltorio.</p>
+
+<div class="sku">
+  <div class="fila"><span class="nom">1 · Una clase</span><span class="pvp">25 €</span></div>
+  <div class="det">Una clase individual online de 30 min, más el pack imprimible. <b>Tu entrada
+  barata:</b> el amigo o la compañera de gimnasio que quiere regalar algo de verdad sin gastarse
+  cien euros. Es lo que las escuelas de baile venden a 15 € y les llena diciembre.</div>
+</div>
+
+<div class="sku estrella">
+  <div class="fila"><span class="nom">2 · Bono de 5 clases</span><span class="pvp">90 €</span></div>
+  <div class="tag">El que hay que empujar</div>
+  <div class="det">Cinco clases, con la evaluación inicial de nivel y la revisión por WhatsApp
+  entre clase y clase. <b>Es tu plan más vendido y ya está en tarifa:</b> no hay que inventar nada
+  ni grabar nada. Presencial, 200 €. <span class="mini">El bono de 10 se queda en la página para
+  quien pregunte, pero no se empuja: a 160 € el regalo deja de ser un regalo y se convierte en una
+  decisión, y en diciembre nadie decide.</span></div>
+</div>
+
+<div class="sku">
+  <div class="fila"><span class="nom">3 · Camino a la Tarima — Regalo de Reyes</span><span class="pvp">249 €</span></div>
+  <div class="det">El programa de doce semanas en grupo de ocho, con la plaza de la cohorte del 25
+  de enero reservada. <span class="mini">(O 89 € al mes durante los tres meses.)</span> El regalo
+  gordo: pareja, padres, o tres personas a medias. Esto no canibaliza el lanzamiento, <b>lo
+  adelanta</b>. <b>La modalidad individual se ha retirado</b>: sólo hay grupo, y así está ya en
+  la web.</div>
+</div>
+
+<div class="nota">
+  <strong>Las tres piezas ya están hechas.</strong> La carta en PDF, el post que la pide por
+  comentario y el carrusel del regalo, más el que presenta el programa. Los textos de cada uno
+  están en <code>docs/carta-reyes.md</code> y <code>docs/programa-post.md</code>.
+</div>
+
+<h2>Los extras que no te cuestan nada</h2>
+<ul class="marcar dos-col">
+  <li><span class="chk"></span><b>El PDF nominativo</b>, con su nombre y el mensaje de quien
+  regala. Es lo único que convierte una factura en un regalo.</li>
+  <li><span class="chk"></span><b>Elegir cuándo se entrega:</b> ahora, el 24 a medianoche o la
+  mañana de Reyes.</li>
+  <li><span class="chk"></span><b>Los ocho imprimibles.</b> Ya están hechos y generan PDF. Coste
+  cero y dan volumen al regalo.</li>
+  <li><span class="chk"></span><b>La revisión personal de su hoja de diagnóstico</b> de la
+  masterclass. La plaza en la masterclass no vale como extra, que es gratis para todo el mundo.
+  La revisión uno a uno sí.</li>
+  <li><span class="chk"></span><b>«Y cuando estrene las formaciones grabadas, entras con ellas
+  incluidas.»</b> Sin día y sin mes. Sube el valor y no compromete ninguna grabación.</li>
+</ul>
+
+<div class="nota">
+  <strong>Caducidad: canjeable hasta el 31 de marzo de 2027.</strong> Cubre entera la ventana de
+  preparación y fuerza el canje antes de que arranque la temporada. Tus bonos normales no caducan;
+  éste sí, y por eso es una referencia aparte. <span class="mini">Confirma con tu asesor la
+  caducidad y el IVA del anticipo antes de publicar la página: no es asesoría legal.</span>
+</div>
+
+<div class="pie">The Heels · Posing Academy — Alejandra Sanchis · posingtheheels.com</div>
+</div>
+
+<!-- ───────────────────────────  HOJA 3  ─────────────────────────── -->
+<div class="hoja">
+<div class="cab">
+  <div>
+    <div class="marca">The Heels · Posing Academy</div>
+    <div class="nombre">Navidad 2026</div>
+  </div>
+  <div>
+    <h1>La carta a los Reyes</h1>
+    <div class="sub">La pieza con más retorno y menos coste</div>
+  </div>
+</div>
+
+<p class="intro">Si de todo este documento haces una sola cosa, haz ésta. El problema de tu
+campaña no es que tu lista no quiera el producto: es que tu lista no es quien tiene la tarjeta.
+La solución no es venderle más fuerte, es armarla para que pida.</p>
+
+<h2>Qué es</h2>
+<p>Un PDF o una imagen cuadrada, que ella reenvía por WhatsApp a quien le va a hacer el regalo.
+No se lo mandas tú a nadie: se lo das a ella.</p>
+
+<div class="decision">
+  <div class="et">El titular</div>
+  <p>«Querida pareja, madre o amiga: este año no quiero otro tanga de bikini.»</p>
+</div>
+
+<p>Debajo, tres opciones marcables —25 €, 90 € y 249 €—, una línea explicando qué es cada una en
+el idioma de quien no sabe de posing, y el enlace. Nada más. <b>Ya está escrita y maquetada</b>, con el carrusel de Instagram que la anuncia: <code>docs/carta-reyes.md</code>.</p>
+
+<h2>Por qué funciona</h2>
+<ol class="puntos">
+  <li><b>Le quita de encima la conversación incómoda.</b> Pedir un regalo de 249 € es difícil;
+  reenviar una carta de Reyes, no.</li>
+  <li><b>Separa la venta en dos personas.</b> Convence ella, que tiene todos los argumentos y toda
+  la credibilidad. Tú solo pones el enlace.</li>
+  <li><b>Es culturalmente exacto.</b> La carta a los Reyes no hay que explicarla en España.</li>
+  <li><b>Es lo único de la campaña que puede circular solo.</b> Todo lo demás depende de que tú lo
+  publiques.</li>
+</ol>
+
+<h2>Los tres compradores, y cómo le hablas a cada uno</h2>
+<table class="compacta">
+  <tr><th style="width:24%">Quién</th><th style="width:34%">Qué sabe</th><th>Qué le dices</th></tr>
+  <tr>
+    <td><b>La pareja, la madre, la amiga</b></td>
+    <td>Nada de posing. Solo que «se está preparando para competir» y que le importa muchísimo</td>
+    <td>Nunca cuartos de giro ni criterios de jueces. «Lo que le falta para subirse a la tarima».
+    El regalo que demuestra que te has enterado de qué hace</td>
+  </tr>
+  <tr>
+    <td><b>La propia atleta</b><br><span class="mini">autorregalo</span></td>
+    <td>Todo</td>
+    <td>«Te lo regalas tú con la paga de navidad y en enero arrancas con el posing resuelto».
+    Cierre el 6 de enero</td>
+  </tr>
+  <tr>
+    <td><b>Su coach o su equipo</b></td>
+    <td>De preparación, mucho. De posing, poco</td>
+    <td>Regalarle posing a su atleta le cubre su propio punto ciego. Precio por volumen a partir de
+    tres. Uno a uno por mensaje directo: son pocos y se conocen</td>
+  </tr>
+</table>
+
+<h2>La variante para coaches</h2>
+<p>La misma carta, dada la vuelta: «regala posing a tus atletas». Son pocos contactos, se escriben
+a mano y el ticket es el más alto de la campaña. Media hora de mensajes directos puede dar más que
+una semana de stories.</p>
+
+<div class="pie">The Heels · Posing Academy — Alejandra Sanchis · posingtheheels.com</div>
+</div>
+
+<!-- ───────────────────────────  HOJA 4  ─────────────────────────── -->
+<div class="hoja">
+<div class="cab">
+  <div>
+    <div class="marca">The Heels · Posing Academy</div>
+    <div class="nombre">Navidad 2026</div>
+  </div>
+  <div>
+    <h1>Hoja de ruta</h1>
+    <div class="sub">Cinco olas, del 6 de diciembre al 14 de enero</div>
+  </div>
+</div>
+
+<p class="intro">Cuatro emails en toda la campaña. Ni uno más: el 14 de enero tienes que llegar con
+la lista entera viva, no quemada.</p>
+
+<div class="ola">
+  <div class="tit"><span class="num">0</span><span class="nom">Montar</span>
+    <span class="fec">Dom 6 — mar 8 dic</span></div>
+  <div class="cuerpo">
+    <p>El puente entero para construir, sin publicar nada. Los tres enlaces de pago, la página
+    <code>/regalo</code>, la plantilla del bono en PDF y la carta de Reyes. Y la llamada al asesor.</p>
+  </div>
+</div>
+
+<div class="ola">
+  <div class="tit"><span class="num">—</span><span class="nom">La masterclass abre</span>
+    <span class="fec">Jue 10 dic</span></div>
+  <div class="cuerpo">
+    <p>El email 0 sale a toda la base y abre el embudo entero. <b>Ese día la campaña de navidad se
+    aparta:</b> dos envíos grandes en dos días se pisan, y el del 10 es el que más vale.</p>
+  </div>
+</div>
+
+<div class="ola">
+  <div class="tit"><span class="num">—</span><span class="nom">Se presenta el programa</span>
+    <span class="fec">Vie 11 dic</span></div>
+  <div class="cuerpo">
+    <p><b>Camino a la Tarima nunca se ha anunciado</b>, y es la opción de 249 € de la carta y del
+    regalo. Nadie regala un programa del que no ha oído hablar, así que tiene que estar presentado
+    antes de que el 14 empiecen a circular cartas. Es un post, no un email.</p>
+  </div>
+</div>
+
+<div class="ola">
+  <div class="tit"><span class="num">1</span><span class="nom">El regalo bueno</span>
+    <span class="fec">Lun 14 — vie 19 dic</span></div>
+  <div class="cuerpo">
+    <p><b>Se vende:</b> el bono de 5 y Camino a la Tarima. <b>Canal:</b> email el lunes 14,
+    Instagram, y la carta de Reyes el mismo día — cuando ya está inscrita en la masterclass y
+    caliente.</p>
+    <p class="dice">«Regálale lo que de verdad le falta.»</p>
+    <p>Es la ventana del regalo pensado y del caro. Quien compra en esta ola se lo está tomando en
+    serio, así que aquí van las piezas largas: el testimonio, la comparativa, la explicación de qué
+    es el programa.</p>
+  </div>
+</div>
+
+<div class="ola">
+  <div class="tit"><span class="num">2</span><span class="nom">Última hora</span>
+    <span class="fec">Sáb 20 — jue 24 dic</span></div>
+  <div class="cuerpo">
+    <p><b>Se vende:</b> la clase suelta y el bono de 5. <b>Canal:</b> stories a diario y un email
+    el 23.</p>
+    <p class="dice">«A las once de la noche del 24 todavía hay regalo. Llega por email en treinta
+    segundos.»</p>
+    <p>Ésta es tu ola exclusiva: todo tu sector vende los bonos a mano por WhatsApp y el día 24 ya
+    no puede entregar nada. Tú sí. <b>Lo instantáneo es el regalo, no el servicio:</b> las clases
+    empiezan en enero, y a quien compra la noche del 24 eso le da igual. Lo que no quiere es
+    presentarse sin nada.</p>
+  </div>
+</div>
+
+<div class="ola">
+  <div class="tit"><span class="num">3</span><span class="nom">Reyes</span>
+    <span class="fec">Sáb 26 dic — mié 6 ene</span></div>
+  <div class="cuerpo">
+    <p><b>Se vende:</b> las tres referencias, y se abre el autorregalo. <b>Canal:</b> email el 28
+    y el 4, Instagram. Cierre duro el 6 a las 23:59.</p>
+    <p class="dice">«Los Reyes llegan el 6. Y la paga de navidad, también.»</p>
+    <p>La ola más larga y la que más vende, porque junta dos cosas: el regalo de Reyes de quien
+    todavía no ha comprado y el autorregalo de quien acaba de cobrar la paga y ya está pensando en
+    enero.</p>
+  </div>
+</div>
+
+<div class="ola">
+  <div class="tit"><span class="num">4</span><span class="nom">Canje</span>
+    <span class="fec">Jue 7 — jue 14 ene</span></div>
+  <div class="cuerpo">
+    <p><b>Se vende:</b> nada nuevo. <b>Canal:</b> email solo a quien tiene un bono sin canjear, y
+    WhatsApp a quien no abra.</p>
+    <p class="dice">«Tienes un regalo sin abrir.»</p>
+    <p><b>Esta ola es la que justifica toda la campaña.</b> Cada canje termina con la atleta
+    inscrita en la masterclass del día 14. Llegas al directo con diez o quince mujeres que ya te
+    han pagado algo: la audiencia más caliente que vas a tener en todo el año.</p>
+  </div>
+</div>
+
+<div class="nota">
+  <strong>Dos cierres, y no se mezclan.</strong> El <b>6 de enero</b> cierra la campaña de regalo.
+  El <b>domingo 17</b> cierra la inscripción al grupo de enero, el mismo día que la ventana de la
+  masterclass: un solo email de cierre para las dos cosas. Cerrar la inscripción antes sería hacer
+  noventa minutos de masterclass el día 14 para vender algo que ya no se puede comprar.
+</div>
+
+<div class="nota">
+  <strong>Lo que no harías, aunque apetezca.</strong> Un intensivo presencial entre el 26 y el 30,
+  como el que montan las escuelas de heels. A ellas les funciona porque venden plazas de grupo; a
+  ti te obliga a trabajar la semana de navidad para juntar atletas que todavía no están en
+  preparación.
+</div>
+
+<div class="pie">The Heels · Posing Academy — Alejandra Sanchis · posingtheheels.com</div>
+</div>
+
+<!-- ───────────────────────────  HOJA 5  ─────────────────────────── -->
+<div class="hoja">
+<div class="cab">
+  <div>
+    <div class="marca">The Heels · Posing Academy</div>
+    <div class="nombre">Navidad 2026</div>
+  </div>
+  <div>
+    <h1>Qué hay que montar</h1>
+    <div class="sub">La ola 0, tarea por tarea</div>
+  </div>
+</div>
+
+<h2>Primero, el agujero que hay que tapar</h2>
+<p class="mini">Esto no es opcional: es el único requisito técnico de verdad.</p>
+<p>Hoy el checkout exige estar registrada y acredita el bono <b>a quien paga</b>. Si la madre de
+una alumna compra un bono de 5 clases, tiene que crearse una cuenta y <b>las cinco clases se le
+quedan a la madre</b>. Sin error y sin aviso. En la base de datos no existe ningún modelo de
+código ni de regalo: solo está previsto el valor <code>REGALO</code> en el origen de las
+matrículas, sin nada que lo genere ni lo canjee.</p>
+<p>Vender regalos encima de eso es garantizar incidencias en la semana del año en la que menos
+cabeza vas a tener para atenderlas. Los enlaces de pago de Stripe lo esquivan: cobran sin cuenta,
+recogen el nombre y el mensaje, y el alta la haces tú desde el panel cuando ella canjea.</p>
+
+<div class="nota">
+  <strong>Ya está construido.</strong> La página <code>/regalo</code> está hecha y publicada en el
+  código, el vale en PDF se genera con un comando y el registro de ventas se escribe solo.
+  <b>Lo único que falta son los tres enlaces de pago de Stripe</b>, que hay que crear en tu cuenta
+  y pegar en las variables de entorno. Paso a paso en <code>docs/regalo-operacion.md</code>.
+</div>
+
+<h2>Las cinco tareas del puente</h2>
+<table class="compacta">
+  <tr><th style="width:52%">Tarea</th><th style="width:16%">Cuándo</th><th class="der">Rato</th></tr>
+  <tr><td><span class="chk"></span>Llamar al asesor: caducidad del bono e IVA del anticipo</td><td>Lun 7, a primera hora</td><td class="der">15 min</td></tr>
+  <tr><td><span class="chk"></span>Crear los 3 enlaces de pago en Stripe, con los campos «para quién es» y «tu mensaje»</td><td>Lun 7</td><td class="der">1 h</td></tr>
+  <tr><td><span class="chk"></span>Escribir la carta a los Reyes Magos <span class="mini">— empieza por aquí si el lunes se te complica</span></td><td>Lun 7</td><td class="der">1 h</td></tr>
+  <tr><td><span class="chk"></span>Plantilla del bono en PDF, con el generador de imprimibles que ya tienes</td><td>Mar 8</td><td class="der">2 h</td></tr>
+  <tr><td><span class="chk"></span>Página <code>/regalo</code> con las tres referencias y los enlaces</td><td>Mar 8, publicada por la noche</td><td class="der">3 h</td></tr>
+  <tr><td><span class="chk"></span>Email de la ola 1 escrito y programado</td><td>Mar 8, se envía el lun 14</td><td class="der">1 h</td></tr>
+</table>
+
+<h2>El trabajo de cada venta</h2>
+<p>Diez minutos: generas el código a mano, mandas el PDF y lo apuntas. Cuando ella canjea, le
+acreditas el bono o la matrícula desde el panel con el origen <code>REGALO</code>. A volumen de
+dos cifras bajas esto sobra, y te deja las cinco semanas para vender en vez de para programar.</p>
+
+<div class="nota">
+  <strong>Una línea de código que sí merece la pena, haga lo que haga la campaña.</strong>
+  Añadir <code>allow_promotion_codes: true</code> al checkout. Hoy no está, y sin eso no puedes
+  usar ni un código de descuento de Stripe para nada: ni para navidad, ni para recuperar un
+  carrito, ni para la oferta de 72 horas del 14 de enero.
+</div>
+
+<h2>Y lo que se hace después, no ahora</h2>
+<p>Si la campaña vende más de treinta bonos, o si quieres reutilizarlo en cumpleaños y en el Día de
+la Madre, entonces se construye el modelo de códigos de verdad: tabla <code>GiftCode</code>,
+checkout sin sesión, página de canje y entrega programada por email. Uno o dos días de trabajo.
+<b>En marzo, con los números de esta campaña delante.</b></p>
+
+<div class="pie">The Heels · Posing Academy — Alejandra Sanchis · posingtheheels.com</div>
+</div>
+
+<!-- ───────────────────────────  HOJA 6  ─────────────────────────── -->
+<div class="hoja">
+<div class="cab">
+  <div>
+    <div class="marca">The Heels · Posing Academy</div>
+    <div class="nombre">Navidad 2026</div>
+  </div>
+  <div>
+    <h1>Qué vigilar</h1>
+    <div class="sub">Objetivos, riesgos y el tablero</div>
+  </div>
+</div>
+
+<h2>Objetivos</h2>
+<p class="mini">Ejemplo con una lista supuesta de 400 contactos activos. Pon tus números reales
+antes de lanzar: esto es una forma de pensar, no una previsión.</p>
+<table class="compacta">
+  <tr><th style="width:52%">Qué</th><th style="width:20%">Supuesto</th><th class="der">Resultado</th></tr>
+  <tr><td>Conversión de la campaña sobre la lista</td><td>2 – 4 %</td><td class="der">8 – 16 bonos</td></tr>
+  <tr><td>Ticket medio con este catálogo</td><td>~85 €</td><td class="der">680 – 1.360 €</td></tr>
+  <tr><td>Camino a la Tarima regalado</td><td>1 – 2</td><td class="der">+249 – 498 €</td></tr>
+  <tr><td><b>Facturación de diciembre</b></td><td></td><td class="der"><b>900 – 1.900 €</b></td></tr>
+  <tr><td><b>Bonos canjeados antes del 14 de enero</b></td><td></td><td class="der"><b>80 % o más</b></td></tr>
+  <tr><td><b>Canjeadas que entran en la masterclass</b></td><td></td><td class="der"><b>100 %</b></td></tr>
+</table>
+
+<div class="nota">
+  El dinero de diciembre está bien, pero no es el premio. El premio es llegar al 14 de enero con
+  quince atletas en la sala que ya te han pagado algo. Eso es lo que mueve las altas del programa,
+  y una alta del programa son 249 €.
+</div>
+
+<h2>Los seis riesgos, y qué hacer con cada uno</h2>
+<table class="compacta">
+  <tr><th style="width:38%">Riesgo</th><th>Qué lo evita</th></tr>
+  <tr><td><b>Quemar la lista</b> antes del lanzamiento del 14</td>
+      <td>Cuatro emails de navidad: 14, 23 y 28 de diciembre, y 4 de enero, sin contar el email 0
+      de la masterclass del día 10. La carta de Reyes no cuenta: no es venta, es un favor</td></tr>
+  <tr><td><b>Gastar la bala del 39 €</b></td>
+      <td>Fundamentos no se rebaja en diciembre. Punto</td></tr>
+  <tr><td><b>Prometer una grabación que no está</b></td>
+      <td>En navidad no se vende contenido sin grabar, ni en preventa. Las formaciones van como
+      extra sin fecha, nunca como producto ni con día de acceso</td></tr>
+  <tr><td><b>Bonos que no se canjean</b></td>
+      <td>Caducidad al 31 de marzo, la ola 4 completa, y el PDF diciendo «resérvala en enero, que
+      las plazas de enero se llenan»</td></tr>
+  <tr><td><b>Incidencias</b> por el bono acreditado a quien paga</td>
+      <td>Resuelto en la ola 0 con los enlaces de pago. Es el único requisito técnico</td></tr>
+  <tr><td><b>Que enero no te quepa en la agenda</b></td>
+      <td>Si el bono presencial de 200 € se vende bien, enero se te llena de regalos y no de
+      alumnas nuevas. Tope de cinco unidades</td></tr>
+  <tr><td><b>Vender a quien compite en junio</b></td>
+      <td>Los bonos y las grabadas no tienen prisa. Lo único con fecha es Camino a la Tarima: ahí
+      pregunta siempre cuándo compite antes de cobrar</td></tr>
+</table>
+
+<h2>El tablero, en una línea al día</h2>
+<p>Apunta cuatro números cada noche y no mires nada más: <b>bonos vendidos</b>, <b>facturado</b>,
+<b>canjeados</b> e <b>inscritas a la masterclass</b>. Si el 20 de diciembre el primero va flojo, el
+problema es la oferta y hay que cambiar el mensaje. Si el 10 de enero el tercero va flojo, el
+problema es el canje y toca coger el teléfono.</p>
+
+<div class="decision">
+  <div class="et">Lo primero, mañana lunes</div>
+  <p>Llama al asesor, crea los tres enlaces y escribe la carta a los Reyes.<br>
+  Lo demás puede esperar al martes.</p>
+</div>
+
+<div class="pie">The Heels · Posing Academy — Alejandra Sanchis · posingtheheels.com — Análisis completo en docs/navidad-2026.md</div>
+</div>
+
+</body></html>

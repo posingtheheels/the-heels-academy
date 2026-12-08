@@ -1,0 +1,393 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="imprimibles/base.css">
+<title>Camino a la Tarima — programa de posing de competición</title>
+<style>
+  @page { margin: 14mm 14mm 13mm; }
+  body { font-size: 9.2pt; line-height: 1.45; }
+
+  .hoja { break-before: page; }
+  .cab h1 { font-size: 17pt; }
+
+  .abre { background: var(--blush-50); border-left: 2px solid var(--blush-300);
+          padding: 4mm 5mm; margin: 0 0 5mm; break-inside: avoid; }
+  .abre .et { font-size: 6.5pt; letter-spacing: .14em; text-transform: uppercase;
+              color: var(--blush-700); font-weight: 600; }
+  .abre p { font-family: "Cormorant Garamond", serif; font-size: 12.5pt;
+            line-height: 1.35; color: var(--tinta); margin: 1.5mm 0 0; }
+
+  /* Las tres cifras de portada */
+  .cifras { display: flex; gap: 4mm; margin: 5mm 0; }
+  .cifras div { flex: 1; border: 1px solid var(--blush-200); border-radius: 2mm;
+                padding: 3.5mm 4mm; text-align: center; }
+  .cifras b { display: block; font-family: "Cormorant Garamond", serif; font-size: 22pt;
+              font-weight: 700; color: var(--blush-700); line-height: 1; }
+  .cifras span { display: block; font-size: 7.6pt; color: var(--tinta-3); margin-top: 1.5mm; }
+
+  /* Listas numeradas con número grande */
+  ol.puntos { list-style: none; padding: 0; margin: 0; counter-reset: p; }
+  ol.puntos > li { counter-increment: p; position: relative; padding-left: 8.5mm;
+                   margin-bottom: 3mm; break-inside: avoid; }
+  ol.puntos > li::before { content: counter(p); position: absolute; left: 0; top: -1mm;
+                   font-family: "Cormorant Garamond", serif; font-size: 15pt; font-weight: 700;
+                   color: var(--blush-300); line-height: 1; }
+  ol.puntos b { color: var(--tinta); }
+
+  /* Las fases */
+  .fase { border-top: 1px solid var(--linea); padding: 2.6mm 0; break-inside: avoid; }
+  .fase:last-of-type { border-bottom: 1px solid var(--linea); }
+  .fase .sem { font-size: 6.5pt; letter-spacing: .2em; text-transform: uppercase;
+               color: var(--blush-700); font-weight: 600; }
+  .fase .tit { font-family: "Cormorant Garamond", serif; font-size: 13pt; font-weight: 600;
+               color: var(--tinta); line-height: 1.05; margin-top: .6mm; }
+  .fase .des { font-size: 8.6pt; color: var(--tinta-3); margin-top: .8mm; }
+
+  table.compacta td, table.compacta th { padding: 1.7mm 2mm 1.7mm 0; font-size: 8.4pt; }
+  td.ap { font-family: "Cormorant Garamond", serif; font-size: 11pt; font-weight: 600;
+          color: var(--tinta); width: 32%; }
+
+  ul.limpia { list-style: none; padding: 0; margin: 0; }
+  ul.limpia li { position: relative; padding-left: 5.5mm; margin-bottom: 2.2mm;
+                 break-inside: avoid; font-size: 8.8pt; }
+  ul.limpia li::before { content: "✦"; position: absolute; left: 0; top: 0;
+                         color: var(--blush-300); font-size: 8pt; }
+
+  .mini { font-size: 7.6pt; color: var(--tinta-3); }
+  h2 + .mini { margin-top: -1.5mm; margin-bottom: 3mm; }
+  .pie { font-size: 6.2pt; }
+</style>
+</head><body>
+
+<!-- ─────────────────────────  HOJA 1 · QUÉ ES  ───────────────────────── -->
+<div class="cab">
+  <div>
+    <div class="marca">The Heels · Posing Academy</div>
+    <div class="nombre">Alejandra Sanchis</div>
+  </div>
+  <div>
+    <h1>Camino a la Tarima</h1>
+    <div class="sub">Programa de posing de competición · doce semanas</div>
+  </div>
+</div>
+
+<div class="abre">
+  <div class="et">De qué va esto</div>
+  <p>Doce semanas para subir a tarima sabiendo exactamente qué hacer con tu cuerpo, tu cara y tus
+  pies desde que se enciende el foco hasta que sales del escenario.</p>
+</div>
+
+<div class="cifras">
+  <div><b>12</b><span>semanas seguidas, de principio a fin de tu preparación</span></div>
+  <div><b>16,5</b><span>horas conmigo en directo</span></div>
+  <div><b>8</b><span>atletas por grupo. Ni una más</span></div>
+</div>
+
+<h2>Por qué doce semanas y no cuatro</h2>
+<p>A doce semanas de tu competición todavía se puede cambiar el físico. A seis ya no. A dos, lo
+único que sigue abierto es <b>cómo se ve ese físico</b>. El posing es la última palanca que te
+queda abierta, y es la que casi nadie entrena.</p>
+
+<p>Y no se aprende en una tarde. Se construye por capas, y las capas tienen un orden: no se pule
+la expresión de una pose que todavía no se sostiene. Doce semanas son las que hacen falta para
+recorrer ese orden entero sin saltarse nada.</p>
+
+<h2>Para quién es</h2>
+<ul class="limpia">
+  <li>Compites esta temporada, en Bikini, Wellness, Figure o Bodyfitness, en cualquier federación.</li>
+  <li>Tienes fecha, o la vas a tener. El programa se ata a tu temporada, no a tu agenda.</li>
+  <li>Puedes dedicarle <b>quince minutos al día</b> en casa, más una videollamada semanal.</li>
+  <li>Te da igual empezar de cero con los tacones: la primera fase está dedicada justo a eso,
+  antes de tocar ninguna otra cosa.</li>
+</ul>
+
+<h2>Para quién no es</h2>
+<ul class="limpia">
+  <li>No compites ni tienes intención de hacerlo a corto plazo. Para eso están las clases sueltas
+  y las formaciones grabadas, que no atan a nada.</li>
+  <li>Buscas dieta o entrenamiento. Eso lo lleva tu preparador, y aquí no se toca.</li>
+  <li>Quieres horario propio y a medida. El programa es en grupo, con un horario que cuadra a las
+  ocho: es lo que lo hace posible a este precio.</li>
+</ul>
+
+<div class="nota">
+  <strong>Lo que no se negocia.</strong> Esto no sustituye a tu preparador ni a tu entrenador:
+  él lleva tu físico, yo llevo cómo lo muestras. Y no se garantizan resultados ni posiciones,
+  porque el fallo de los jueces depende de factores que están fuera de cualquier programa.
+</div>
+
+<div class="pie">The Heels · Posing Academy — Alejandra Sanchis · posingtheheels.com</div>
+
+<!-- ───────────────────  HOJA 2 · CÓMO SE PUNTÚA  ─────────────────── -->
+<div class="hoja">
+<div class="cab">
+  <div>
+    <div class="marca">The Heels · Posing Academy</div>
+    <div class="nombre">Camino a la Tarima</div>
+  </div>
+  <div>
+    <h1>Los nueve apartados</h1>
+    <div class="sub">La rúbrica con la que se te puntúa en tarima</div>
+  </div>
+</div>
+
+<p class="intro">Noventa segundos encima de una tarima se puntúan en nueve apartados, uno a uno,
+de 0 a 5. <b>Cuarenta y cinco puntos en total.</b> Los nueve puntúan cómo te presentas, no
+tu físico. Ésa es la parte que se entrena aquí, y es la que casi nadie entrena.</p>
+
+<table class="compacta">
+  <tr><th>Apartado</th><th>Qué se puntúa</th></tr>
+  <tr><td class="ap">Presentación general</td><td>Primera impresión al entrar: porte, seguridad, energía</td></tr>
+  <tr><td class="ap">Pose frontal</td><td>Colocación, simetría, adaptación a tu físico</td></tr>
+  <tr><td class="ap">Pose de espalda</td><td>Arqueo, glúteo, línea, colocación de pies</td></tr>
+  <tr><td class="ap">Cuartos de giro</td><td>Mecánica del giro, llegada colocada, tiempos</td></tr>
+  <tr><td class="ap">Caminata</td><td>Pisada, cadencia, parada, salida</td></tr>
+  <tr><td class="ap">Transiciones</td><td>Continuidad, manos, ausencia de puntos muertos</td></tr>
+  <tr><td class="ap">Expresión y mirada</td><td>Naturalidad, contacto con el juez, constancia</td></tr>
+  <tr><td class="ap">Resistencia</td><td>Calidad al final igual que al principio</td></tr>
+  <tr><td class="ap">Rutina individual</td><td>Estructura, música, uso del espacio, cierre</td></tr>
+</table>
+
+<h2>Tu número, el primer día y el último</h2>
+<p>En la primera semana te pones nota a ti misma en los nueve, con un vídeo tuyo de ahora. <b>Si
+te sale entre 18 y 26, estás donde está todo el mundo</b>: nadie empieza en 40, y un número bajo
+en un apartado no es un defecto, es el sitio exacto donde más vas a mejorar con menos trabajo.</p>
+
+<p>En la semana 9 te puntúo yo, con la misma hoja, el mismo encuadre y las mismas poses. Lo que
+importa no es el número de hoy: es la diferencia entre los dos.</p>
+
+<div class="nota">
+  <strong>Dos atletas con el mismo físico se separan por aquí.</strong> Por eso el trabajo no va
+  de aprender poses nuevas, sino de subir las notas más bajas de tu hoja. Son dos cada vez. Nunca
+  tres.
+</div>
+
+<div class="pie">The Heels · Posing Academy — Alejandra Sanchis · posingtheheels.com</div>
+</div>
+
+<!-- ─────────────────  HOJA 3 · LAS DOCE SEMANAS  ───────────────── -->
+<div class="hoja">
+<div class="cab">
+  <div>
+    <div class="marca">The Heels · Posing Academy</div>
+    <div class="nombre">Camino a la Tarima</div>
+  </div>
+  <div>
+    <h1>Las doce semanas</h1>
+    <div class="sub">Cuatro fases, y en este orden</div>
+  </div>
+</div>
+
+<div class="fase">
+  <div class="sem">Semanas 1 a 4</div>
+  <div class="tit">Cimientos</div>
+  <div class="des">Que el cuerpo sepa dónde va sin pensarlo. Los siete puntos de control de una
+  pose y los cuatro cuartos de giro. La cara todavía no se toca: no se trabaja la expresión de
+  una pose que aún no se sostiene.</div>
+</div>
+
+<div class="fase">
+  <div class="sem">Semanas 5 a 8</div>
+  <div class="tit">Tu pose y tu caminata</div>
+  <div class="des">Donde más se mejora. Las poses obligatorias de tu categoría con tu ajuste —el
+  tuyo, no el de la foto de Instagram—, el recorrido de tarima y las transiciones. Aquí se diseña
+  también tu rutina individual: música, acentos y estructura.</div>
+</div>
+
+<div class="fase">
+  <div class="sem">Semanas 9 a 11</div>
+  <div class="tit">Resistencia y cara</div>
+  <div class="des">Series largas, respiración y expresión, para que el minuto noventa se vea
+  igual que el primero. Y aquí empiezas con el traje y los tacones definitivos, no antes.</div>
+</div>
+
+<div class="fase">
+  <div class="sem">Semana 12</div>
+  <div class="tit">Nada nuevo</div>
+  <div class="des">Repasas lo que ya tienes, y revisamos el día D de la alarma a las finales. La
+  última semana no es para aprender: es para llegar entera.</div>
+</div>
+
+<h2>Cómo es una semana por dentro</h2>
+<ol class="puntos">
+  <li><b>La sesión en directo del viernes, 75 minutos.</b> Las ocho, por videollamada. Hay un
+  bloque en el que pasas tú sola delante de las demás, y se corrige por tu nombre. De lo que le
+  corrijo a la de al lado también se aprende: es literalmente lo que va a pasar en tu comparativa.
+  <b>Queda grabada</b>, así que un viernes que no puedas no te descuelga.</li>
+  <li><b>Los deberes de la semana.</b> Quince minutos al día, con una rutina cerrada: tacón,
+  cuartos, tu pose y <b>una sola corrección</b>. Una, no tres.</li>
+  <li><b>Tu vídeo, revisado.</b> Grabas uno de los bloques —no los cuatro, que entonces no lo
+  revisas nunca— y te lo devuelvo corregido antes de la siguiente sesión.</li>
+  <li><b>El grupo de WhatsApp.</b> Tu cohorte entera, para las dudas de en medio y para no sentir
+  que esto lo estás haciendo sola.</li>
+</ol>
+
+<p class="mini">Y una sesión individual de 30 minutos al mes, para lo que no se puede resolver en
+grupo: tu físico, tus asimetrías y tu rutina.</p>
+
+<div class="pie">The Heels · Posing Academy — Alejandra Sanchis · posingtheheels.com</div>
+</div>
+
+<!-- ─────────────────  HOJA 4 · QUÉ INCLUYE  ───────────────── -->
+<div class="hoja">
+<div class="cab">
+  <div>
+    <div class="marca">The Heels · Posing Academy</div>
+    <div class="nombre">Camino a la Tarima</div>
+  </div>
+  <div>
+    <h1>Qué incluye</h1>
+    <div class="sub">Lo que entra en las doce semanas</div>
+  </div>
+</div>
+
+<table class="compacta">
+  <tr><th style="width:40%">Qué</th><th>Cuánto</th></tr>
+  <tr><td class="ap">Sesión grupal en directo</td><td><b>12 sesiones de 75 min</b>, los viernes, en grupo de ocho. Todas grabadas</td></tr>
+  <tr><td class="ap">Sesión individual</td><td><b>3 sesiones de 30 min</b>, una al mes, sólo tú y yo</td></tr>
+  <tr><td class="ap">Revisión de vídeo</td><td><b>Semanal.</b> Grabas tu ensayo y te lo devuelvo corregido</td></tr>
+  <tr><td class="ap">Tu rutina individual</td><td>Diseñada contigo en la fase 2: música, acentos, estructura y cierre</td></tr>
+  <tr><td class="ap">Simulacro de juzgamiento</td><td>En la semana 9, puntuado con la hoja de los nueve apartados</td></tr>
+  <tr><td class="ap">Dossier de Posing</td><td>Las hojas de trabajo en PDF y el checklist del día D</td></tr>
+  <tr><td class="ap">Grupo de WhatsApp</td><td>Con tu cohorte, los tres meses</td></tr>
+</table>
+
+<p class="mini">Doce sesiones de 75 minutos son 15 horas, más tres individuales de 30 minutos:
+<b>16 horas y media de directo</b>, sin contar las revisiones de vídeo ni los deberes de cada
+semana.</p>
+
+<h2>Cómo se mide que ha funcionado</h2>
+<p>No por sensaciones. Con el mismo vídeo, el mismo encuadre y la misma hoja de puntuación, el
+primer día y en la semana 9. Dos números y la diferencia entre ellos.</p>
+
+<p>Y con la comparativa visual: la grabación de tu primera sesión al lado de la del simulacro.
+Es la parte que menos esperan las que entran, y la que más les cambia la cabeza.</p>
+
+<h2>Qué no es</h2>
+<ul class="limpia">
+  <li><b>No es un plan de dieta ni de entrenamiento</b>, y no sustituye a tu preparador. Aquí se
+  trabaja exclusivamente lo que pasa encima de la tarima.</li>
+  <li><b>No se garantizan resultados ni posiciones.</b> El fallo de los jueces depende de cosas
+  que están fuera del programa, empezando por quién se presente ese día.</li>
+  <li><b>No es un curso grabado.</b> Es en directo, en grupo cerrado y con fechas. Si buscas algo
+  a tu ritmo, las formaciones grabadas son otra cosa y se compran aparte.</li>
+  <li><b>No es posing genérico.</b> Las obligatorias son las de tu categoría y los ajustes son los
+  de tu físico, que es justo lo que no te da un tutorial de YouTube.</li>
+</ul>
+
+<div class="pie">The Heels · Posing Academy — Alejandra Sanchis · posingtheheels.com</div>
+</div>
+
+<!-- ─────────────────  HOJA 5 · PRECIO Y ENTRADA  ───────────────── -->
+<div class="hoja">
+<div class="cab">
+  <div>
+    <div class="marca">The Heels · Posing Academy</div>
+    <div class="nombre">Camino a la Tarima</div>
+  </div>
+  <div>
+    <h1>Precio y plazas</h1>
+    <div class="sub">Un solo formato, un solo precio</div>
+  </div>
+</div>
+
+<table class="compacta">
+  <tr><th style="width:34%">Forma de pago</th><th>Qué supone</th><th class="der">Importe</th></tr>
+  <tr><td class="ap">Pago único</td><td>Las doce semanas de una vez</td><td class="der"><b>249 €</b></td></tr>
+  <tr><td class="ap">A plazos</td><td>Tres mensualidades, una por cada mes del programa</td><td class="der"><b>89 €/mes</b></td></tr>
+</table>
+
+<p class="mini">A plazos sale 267 €, dieciocho euros más que de una vez. Lo digo yo antes de que
+hagas la cuenta.</p>
+
+<div class="abre">
+  <div class="et">Puesto en horas</div>
+  <p>249 € por 16,5 horas de directo son <b>15 € la hora</b>, cuando una clase individual suelta
+  cuesta 25 €. Y sin contar las revisiones de vídeo, la rutina ni el simulacro.</p>
+</div>
+
+<h2>Los grupos</h2>
+<table class="compacta">
+  <tr><th>Cohorte</th><th>Arranca</th><th>Termina</th><th>Para quien compite</th></tr>
+  <tr><td class="ap">Enero</td><td>viernes 29 de enero</td><td>viernes 16 de abril</td><td>Entre abril y mayo</td></tr>
+  <tr><td class="ap">Febrero</td><td>viernes 26 de febrero</td><td>viernes 14 de mayo</td><td>Entre junio y julio</td></tr>
+</table>
+
+<p class="mini">Tu grupo lo decide tu fecha de competición, no tu horario: son doce semanas atadas
+a una temporada. <b>Ocho plazas por grupo</b>, y se reservan por orden de pago, no de solicitud.
+Las inscripciones del grupo de enero se cierran el domingo 17 de enero, o antes si se llenan.</p>
+
+<h2>Cómo se entra</h2>
+<ol class="puntos">
+  <li><b>Rellenas la ficha.</b> Diez minutos en <b>posingtheheels.com/solicitud</b>: tu federación,
+  tu categoría, tu fecha de competición y un vídeo de tu posing de ahora. No tiene que estar bien: es el punto
+  de partida. Los vídeos van a un almacén privado y no los ve nadie más que yo.</li>
+  <li><b>Hablamos quince minutos.</b> Te digo tres cosas concretas que veo en tu vídeo y te sitúo
+  en el grupo de tu nivel. Enviar la ficha no te compromete a nada y no se paga nada ahí.</li>
+  <li><b>Si encaja, reservas plaza.</b> Y si no te encaja, te lo digo yo: meter a alguien en el
+  grupo equivocado no le sirve a nadie.</li>
+</ol>
+
+<div class="pie">The Heels · Posing Academy — Alejandra Sanchis · posingtheheels.com</div>
+</div>
+
+<!-- ─────────────────  HOJA 6 · PREGUNTAS  ───────────────── -->
+<div class="hoja">
+<div class="cab">
+  <div>
+    <div class="marca">The Heels · Posing Academy</div>
+    <div class="nombre">Camino a la Tarima</div>
+  </div>
+  <div>
+    <h1>Lo que más me preguntáis</h1>
+    <div class="sub">Y lo que contesto</div>
+  </div>
+</div>
+
+<table class="compacta">
+  <tr><th style="width:34%">Pregunta</th><th>Respuesta</th></tr>
+  <tr><td class="ap">¿Es caro?</td>
+      <td>Son 16,5 horas de directo. Menos de 16 € la hora, cuando una clase suelta son 25. Y
+      menos de lo que te va a costar el traje</td></tr>
+  <tr><td class="ap">Prefiero clases sueltas cuando las necesite</td>
+      <td>Sigue existiendo esa opción. Pero el posing se construye por capas: las que van sueltas
+      repiten la misma corrección tres veces</td></tr>
+  <tr><td class="ap">¿En grupo me vas a corregir menos?</td>
+      <td>Cada sesión tiene un bloque en el que pasas tú sola delante de las demás. Y aprendes de
+      lo que le corrijo a la de al lado, que es literalmente lo que va a pasar en tu
+      comparativa</td></tr>
+  <tr><td class="ap">No tengo sitio en casa</td>
+      <td>Con 2 × 1,5 m llega para todo menos la caminata, y para eso hay alternativas. Te paso la
+      guía de montaje</td></tr>
+  <tr><td class="ap">Me da vergüenza que me vean</td>
+      <td>Las ocho están igual, y a la tercera semana se le pasa a todas. Vas a posar delante de
+      cinco jueces y cientos de personas: el grupo es el sitio seguro donde perder ese miedo
+      antes</td></tr>
+  <tr><td class="ap">Mi preparador ya me da posing</td>
+      <td>Perfecto, y no nos pisamos: él lleva tu físico, yo llevo cómo lo muestras. De hecho
+      conviene que hablemos si él quiere</td></tr>
+  <tr><td class="ap">Compito en abril, ¿me da tiempo?</td>
+      <td>Justo. Doce viernes desde el 29 de enero terminan el 16 de abril, con el simulacro
+      puntuado tres semanas antes. Está diseñado para que llegues a tu tarima con el trabajo ya
+      hecho, no para ir aprendiendo por el camino</td></tr>
+  <tr><td class="ap">¿Y si me lesiono?</td>
+      <td>Se congela hasta seis meses y lo retomas en el grupo siguiente</td></tr>
+  <tr><td class="ap">Nunca he competido</td>
+      <td>Es el mejor momento para entrar. Las que llegan con vicios de dos temporadas tardan más
+      en quitárselos que tú en aprenderlo bien a la primera</td></tr>
+</table>
+
+<div class="abre">
+  <div class="et">El siguiente paso</div>
+  <p>Rellena la ficha en <b>posingtheheels.com/solicitud</b> y hablamos quince minutos.<br>
+  No te compromete a nada y no se paga nada ahí.</p>
+</div>
+
+<p class="mini">Los procedimientos de tarima deben contrastarse cada temporada con el reglamento
+vigente de la federación de cada atleta.</p>
+
+<div class="pie">The Heels · Posing Academy — Alejandra Sanchis · posingtheheels.com</div>
+</div>
+
+</body></html>

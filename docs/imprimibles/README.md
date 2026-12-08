@@ -65,4 +65,5 @@ puntos se llaman igual en los tres sitios, y «se llega ya colocada» es la mism
 frase en el guion del módulo 2 y en el imprimible de los cuartos.
 
 Si cambias un nombre aquí, búscalo en `docs/guiones-fundamentos.md` y en
-`Camino-a-la-Tarima-Dossier.pdf` antes de darlo por hecho.
+`docs/camino-a-la-tarima.html` —el dossier del programa— antes de darlo por
+hecho.

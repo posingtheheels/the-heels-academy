@@ -3,7 +3,7 @@
 Sesión grupal online y gratuita que abre el embudo de The Heels. Es la puerta de
 entrada a las dos líneas que hay que vender esta temporada: las **formaciones
 grabadas** (Formación Academy) y el **programa en directo** (Camino a la Tarima,
-modalidad grupo y 1:1).
+en grupo de ocho).
 
 No es una clase de muestra. Es un **diagnóstico en directo** que termina con cada
 atleta sabiendo su número sobre 45 y qué le falta.
@@ -59,7 +59,7 @@ enero**. Ese dato tira abajo tres decisiones de la primera versión.
 |---|---|---|
 | **Fecha de la sesión** | Jueves 14 de enero de 2027 | Pasados Reyes, que es cuando empieza el año de verdad y cuando se decide la preparación |
 | **Primer producto** | Fundamentos del Posing, 39 € (de 59 €) | Es justo lo que necesita quien empieza prep en enero. Y es el producto ancla del catálogo |
-| **Primera cohorte** | Arranca el 25 de enero, acaba el 18 de abril | Termina al abrirse la temporada. El simulacro puntuado cae a tres semanas de su tarima |
+| **Primera cohorte** | Arranca el viernes 29 de enero, acaba el viernes 16 de abril | Termina al abrirse la temporada. El simulacro puntuado cae a tres semanas de su tarima |
 
 **La frase que lo resume**: el producto no se elige por lo barato que es de
 producir, se elige por el momento de temporada de quien lo compra. Peak Week era
@@ -202,7 +202,7 @@ cosas que arreglar y sabe cuáles son.
                                         │
                                         ▼
                    MARZO:  Peak Week 29 €  a quien ya compró
-                   JUNIO:  bonos de clases · Academy Completa · 1:1
+                   JUNIO:  bonos de clases · Academy Completa
 ```
 
 **El eje del embudo es la fecha de competición, no el interés.** Quien compite
@@ -304,10 +304,9 @@ precio se lea en contexto:
 | Academy Completa | 89 € | Las tres formaciones grabadas, con guía PDF |
 | Bono 10 clases online | 160 € | No puedes comprometerte tres meses |
 | **Camino a la Tarima – grupo** | **89 €/mes × 3** · 249 € pago único | **Compites esta temporada y quieres llegar con todo ensayado** |
-| Camino a la Tarima – 1:1 | 149 €/mes × 3 · 399 € pago único | Necesitas horario propio |
 
 **Bono por entrar desde la masterclass**, válido hasta el domingo 24 a las 23:59:
-**Fundamentos del Posing incluido** en cualquiera de las dos modalidades. Coste
+**Fundamentos del Posing incluido** al entrar en el programa. Coste
 marginal cero, valor percibido alto, y resuelve el hueco entre el pago y el
 arranque de la cohorte: empieza esa misma noche con la formación grabada.
 
@@ -317,8 +316,8 @@ La Auditoría de 39 € se descuenta de la primera cuota si entra después.
 
 | Cohorte | Arranca | Termina | Para quien compite |
 |---|---|---|---|
-| **Enero** | lunes 25 de enero | 18 de abril | Entre abril y mayo — la principal |
-| **Febrero** | lunes 22 de febrero | 16 de mayo | Entre junio y julio |
+| **Enero** | viernes 29 de enero | viernes 16 de abril | Entre abril y mayo — la principal |
+| **Febrero** | viernes 26 de febrero | viernes 14 de mayo | Entre junio y julio |
 
 Ocho plazas cada una, mínimo cuatro para arrancar. La ficha asigna cohorte según
 la fecha de competición; no la elige la alumna.
@@ -337,7 +336,7 @@ veteranas, que es el riesgo que hunde una cohorte.
 | Cierre del replay y del precio de 39 € | domingo 17, 23:59 |
 | Llamadas de valoración | lunes 18 – viernes 22 |
 | Cierre de la ventana y del bono | domingo 24, 23:59 |
-| **Arranca la cohorte de enero** | **lunes 25 de enero** |
+| **Arranca la cohorte de enero** | **viernes 29 de enero** |
 
 ---
 
@@ -618,8 +617,8 @@ online. **Hay que retirar de circulación el PDF viejo.**
 de grabadas), a 149, 89 y 89 €. En un directo con el chat abierto es
 ingobernable.
 
-- **Camino a la Tarima** = la marca del programa en directo, con dos
-  modalidades, *grupo* e *individual*.
+- **Camino a la Tarima** = la marca del programa en directo. Una sola
+  modalidad: grupo de ocho. La individual se retiro en diciembre de 2026.
 - **Academy Completa** = el bundle de las tres grabadas.
 - **Lo que ven los jueces** = la masterclass.
 
@@ -665,7 +664,7 @@ Quien quiera, pone su número en el chat.
 
 **1:21 Las salidas.** *Si compites en abril o mayo, tienes delante exactamente
 las doce semanas que hacen falta: Camino a la Tarima, 89 € al mes, ocho plazas,
-arranca el 25 de enero. Si compites más tarde o todavía no tienes fecha, empieza
+arranca el 29 de enero. Si compites más tarde o todavía no tienes fecha, empieza
 por la base: Fundamentos del Posing, 39 € hasta el domingo.* La escalera completa
 en pantalla. Cómo se entra: ficha, llamada de quince minutos, y las plazas van
 por orden de pago.
@@ -742,7 +741,7 @@ por orden de pago.
 | No tengo sitio en casa | Con 2 × 1,5 m llega para todo menos la caminata, y para eso hay alternativas. Te paso la guía de montaje |
 | Me da vergüenza que me vean | Las ocho están igual, y a la tercera semana se le pasa a todas. Vas a posar delante de cinco jueces y cientos de personas: el grupo es el sitio seguro donde perder ese miedo antes |
 | Mi preparador ya me da posing | Perfecto, y no nos pisamos: él lleva tu físico, yo llevo cómo lo muestras. De hecho conviene que hablemos si él quiere |
-| Compito en abril, ¿me da tiempo? | Justo. Doce semanas desde el 25 de enero terminan el 18 de abril, y el simulacro puntuado cae a tres semanas de tu tarima. Es exactamente para lo que está diseñado |
+| Compito en abril, ¿me da tiempo? | Justo. Doce viernes desde el 29 de enero terminan el 16 de abril, y el simulacro puntuado cae a tres semanas de tu tarima. Es exactamente para lo que está diseñado |
 | ¿Y si me lesiono? | Se congela hasta seis meses y lo retomas en el grupo siguiente |
 
 ---
