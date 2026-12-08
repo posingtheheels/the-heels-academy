@@ -56,8 +56,9 @@ const esquema = z.object({
     (v) => (v === "" || v === undefined ? null : v),
     z.coerce.number().int().min(14).max(80).nullable()
   ),
-  federation: opcionOpcionalDe(FEDERACIONES),
-  category: opcionOpcionalDe(CATEGORIAS),
+  // Texto libre: se escriben a mano, asi que no hay lista que validar.
+  federation: texto(80),
+  category: texto(80),
   modality: opcionOpcionalDe(MODALIDADES),
   // Fecha en ISO corta desde un <input type="date">. Sin ella no se puede
   // asignar cohorte ni ordenar el temario, que es de lo que va la llamada.

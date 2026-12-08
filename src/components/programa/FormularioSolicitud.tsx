@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { CheckCircle, Send, Upload, Video, Check } from "lucide-react";
 import { supabase } from "@/lib/supabase";
-import { FEDERACIONES, CATEGORIAS } from "@/lib/masterclass";
 import { PROGRAMA, EXPERIENCIA_TACON, FRANJAS } from "@/lib/programa";
 import { MAX_VIDEO_BYTES, TIPOS_VIDEO } from "@/lib/encuesta";
 
@@ -247,37 +246,32 @@ export default function FormularioSolicitud() {
             no lo sepa tiene su propia opción en la lista, que es una respuesta
             válida y no una excusa para dejarlo en blanco.
           */}
+          {/*
+            Texto libre y no un desplegable: hay mas federaciones de las que
+            caben en una lista, y la que no se ve en el desplegable acaba
+            eligiendo "otra", que no dice nada. Escrito a mano siempre se sabe.
+          */}
           <Campo id="s-federation" etiqueta="Federación">
-            <select
+            <input
               id="s-federation"
               className="input"
+              placeholder="IFBB, NAC, WABBA…"
+              maxLength={80}
               value={datos.federation}
               onChange={(e) => set("federation", e.target.value)}
               required
-            >
-              <option value="">Elige una</option>
-              {FEDERACIONES.map((f) => (
-                <option key={f.valor} value={f.valor}>
-                  {f.etiqueta}
-                </option>
-              ))}
-            </select>
+            />
           </Campo>
 
           <Campo id="s-category" etiqueta="Categoría">
-            <select
+            <input
               id="s-category"
               className="input"
+              placeholder="Bikini, Wellness, Figure…"
+              maxLength={80}
               value={datos.category}
               onChange={(e) => set("category", e.target.value)}
-            >
-              <option value="">Elige una</option>
-              {CATEGORIAS.map((c) => (
-                <option key={c.valor} value={c.valor}>
-                  {c.etiqueta}
-                </option>
-              ))}
-            </select>
+            />
           </Campo>
 
           <Campo id="s-date" etiqueta="Fecha de tu competición">

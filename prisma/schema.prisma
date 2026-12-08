@@ -467,9 +467,10 @@ model Application {
   phone String
   age   Int?
 
-  /// IFBB | NAC | WABBA | WNBF | UIBBN | OTRA | NO_LO_SE
+  /// Texto libre: en la ficha se escriben a mano. Las solicitudes anteriores a
+  /// diciembre de 2026 traen el codigo de la lista cerrada (IFBB, BIKINI...),
+  /// asi que el panel tiene que saber enseñar las dos cosas.
   federation String?
-  /// BIKINI | WELLNESS | FIGURE | BODYFITNESS | NO_LO_SE
   category   String?
   /// GRUPO | NO_LO_SE. INDIVIDUAL existe en solicitudes anteriores a
   /// diciembre de 2026, cuando se retiro esa modalidad.
