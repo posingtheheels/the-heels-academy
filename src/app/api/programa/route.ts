@@ -6,7 +6,7 @@ import { escaparHtml } from "@/lib/html-escape";
 import { normalizarEmail, pareceEmail } from "@/lib/email-normalize";
 import { resend } from "@/lib/resend";
 import { CUANDO_COMPITES, etiquetaDe } from "@/lib/masterclass";
-import { DOSSIER } from "@/lib/dossier";
+import { DOSSIER, SITIO } from "@/lib/dossier";
 
 export const dynamic = "force-dynamic";
 
@@ -73,7 +73,7 @@ export async function POST(req: NextRequest) {
 
     // El envío va después de guardar y con su propio try/catch: si Resend
     // falla, el correo ya está en la lista y es absurdo devolverle un error.
-    const enviado = await mandarDossier(datos, req);
+    const enviado = await mandarDossier(datos);
     avisarALaAcademia(datos).catch(() => {});
 
     return NextResponse.json({ success: true, enviado });
@@ -84,17 +84,12 @@ export async function POST(req: NextRequest) {
 }
 
 /** El correo con el dossier. Es lo único que ha venido a buscar. */
-async function mandarDossier(datos: Record<string, any>, req: NextRequest) {
+async function mandarDossier(datos: Record<string, any>) {
   if (!process.env.RESEND_API_KEY) return false;
 
   const nombre = escaparHtml(datos.name.split(" ")[0]);
 
-  // El dominio sale de la propia petición y sólo después de NEXTAUTH_URL. Al
-  // revés es una trampa: en local NEXTAUTH_URL vale "http://localhost:3000", y
-  // si alguna vez se queda así en producción el enlace del correo saldría roto
-  // sin que nada fallara por ningún lado.
-  const base = new URL(req.url).origin || process.env.NEXTAUTH_URL || "";
-  const enlace = base.replace(/\/$/, "") + DOSSIER.pdf;
+  const enlace = SITIO + DOSSIER.pdf;
 
   try {
     await resend.emails.send({

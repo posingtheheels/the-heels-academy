@@ -86,7 +86,7 @@ export const CATEGORIAS = [
   { valor: "BIKINI", etiqueta: "Bikini" },
   { valor: "WELLNESS", etiqueta: "Wellness" },
   { valor: "FIGURE", etiqueta: "Figure" },
-  { valor: "BODYFITNESS", etiqueta: "Bodyfitness" },
+  { valor: "FIT_MODEL", etiqueta: "Fit Model" },
   { valor: "NO_LO_SE", etiqueta: "Todavía no lo sé" },
 ] as const;
 

@@ -420,7 +420,8 @@ model Lead {
 
   /// IFBB | NAC | WABBA | WNBF | UIBBN | OTRA | NO_LO_SE
   federation String?
-  /// BIKINI | WELLNESS | FIGURE | BODYFITNESS | NO_LO_SE
+  /// Texto libre. Las inscripciones anteriores a diciembre de 2026 traen el
+  /// codigo de la lista cerrada (BIKINI, WELLNESS...).
   category   String?
   /// El campo que decide el embudo entero: a quien se le ofrece Peak Week, a
   /// quien la cohorte del programa y a quien no se le ofrece nada todavia.

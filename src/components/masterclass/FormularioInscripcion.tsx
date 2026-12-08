@@ -140,38 +140,28 @@ export default function FormularioInscripcion() {
           <label htmlFor="mc-federation" className="input-label">
             Federación
           </label>
-          <select
+          <input
             id="mc-federation"
             className="input"
+            placeholder="IFBB, NAC, WABBA…"
+            maxLength={80}
             value={datos.federation}
             onChange={(e) => setDatos({ ...datos, federation: e.target.value })}
-          >
-            <option value="">Elige una</option>
-            {FEDERACIONES.map((f) => (
-              <option key={f.valor} value={f.valor}>
-                {f.etiqueta}
-              </option>
-            ))}
-          </select>
+          />
         </div>
 
         <div>
           <label htmlFor="mc-category" className="input-label">
             Categoría
           </label>
-          <select
+          <input
             id="mc-category"
             className="input"
+            placeholder="Bikini, Wellness, Figure, Fit Model…"
+            maxLength={80}
             value={datos.category}
             onChange={(e) => setDatos({ ...datos, category: e.target.value })}
-          >
-            <option value="">Elige una</option>
-            {CATEGORIAS.map((c) => (
-              <option key={c.valor} value={c.valor}>
-                {c.etiqueta}
-              </option>
-            ))}
-          </select>
+          />
         </div>
       </div>
 

@@ -681,7 +681,7 @@ por orden de pago.
 | Email | email | Secuencia y replay |
 | WhatsApp | teléfono | El recordatorio que más asistencia mueve |
 | Federación | select + *otra / no lo sé* | Segmentación |
-| Categoría | select: Bikini · Wellness · Figure · Bodyfitness · *aún no lo sé* | Segmentación |
+| Categoría | texto libre | Se escribe a mano: hay mas categorias de las que caben en una lista |
 | **¿Cuándo compites?** | select: abril–mayo · junio–julio · otoño · sin fecha · **nunca he competido** | **Decide todo el embudo** |
 | ¿Has competido antes? | sí / no | Asignación de nivel de cohorte |
 | Consentimiento comercial | checkbox obligatorio | RGPD |

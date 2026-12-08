@@ -36,8 +36,10 @@ const esquema = z.object({
   name: z.string().trim().min(2).max(120),
   email: z.string().trim().max(160),
   phone: z.string().trim().max(40).optional().nullable(),
-  federation: opcionOpcionalDe(FEDERACIONES),
-  category: opcionOpcionalDe(CATEGORIAS),
+  // Texto libre: se escriben a mano. La segmentacion de la campana no depende
+  // de estos dos campos, sino de `competeWhen`.
+  federation: z.string().trim().max(80).optional().nullable(),
+  category: z.string().trim().max(80).optional().nullable(),
   competeWhen: opcionDe(CUANDO_COMPITES),
   hasCompeted: z.boolean().optional(),
   // Obligatorio por RGPD: sin esto no se le puede escribir, y escribirle es todo

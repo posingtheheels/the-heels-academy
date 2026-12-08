@@ -11,6 +11,18 @@
  * estar en las dos, y no hace falta tocar el esquema ni migrar nada.
  */
 
+/**
+ * El dominio con el que se arman los enlaces de los correos.
+ *
+ * NO se saca de la peticion: en Vercel, `new URL(req.url).origin` devuelve a
+ * menudo la URL interna del despliegue (algo.vercel.app), que esta protegida.
+ * El enlace abria en un ordenador con sesion de Vercel y fallaba en el movil,
+ * que es justo el sintoma que daba. Tampoco de NEXTAUTH_URL, que en local vale
+ * localhost. Canonico y punto.
+ */
+export const SITIO =
+  process.env.SITIO_URL?.replace(/\/$/, "") || "https://www.posingtheheels.com";
+
 export const DOSSIER = {
   /** La "edición" con la que se marca esta lista en la tabla Lead. */
   lista: "dossier-camino-a-la-tarima",
