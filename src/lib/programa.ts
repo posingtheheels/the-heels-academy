@@ -64,14 +64,27 @@ export const COHORTES = {
     arranca: "29 de enero",
     termina: "16 de abril",
     para: "compites entre abril y mayo",
+    anunciada: true,
   },
   FEBRERO: {
     etiqueta: "Febrero",
     arranca: "26 de febrero",
     termina: "14 de mayo",
     para: "compites entre junio y julio",
+    anunciada: false,
   },
 } as const;
+
+/**
+ * Las que se enseñan de cara al público.
+ *
+ * El panel sigue viendo las dos: necesita poder clasificar por cohorte a quien
+ * compite en junio aunque esa fecha no se haya anunciado todavía. Lo que no
+ * puede es aparecer en `/solicitud` ni en el dossier antes de tiempo.
+ */
+export const COHORTES_ANUNCIADAS = Object.entries(COHORTES).filter(
+  ([, c]) => c.anunciada
+);
 
 export type Cohorte = keyof typeof COHORTES;
 

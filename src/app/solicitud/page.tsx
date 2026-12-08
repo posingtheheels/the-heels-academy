@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Check, Phone, ClipboardList, CreditCard } from "lucide-react";
 import FormularioSolicitud from "@/components/programa/FormularioSolicitud";
-import { PROGRAMA, MODALIDADES, COHORTES } from "@/lib/programa";
+import { PROGRAMA, MODALIDADES, COHORTES_ANUNCIADAS } from "@/lib/programa";
 
 export const metadata: Metadata = {
   title: `Solicitud · ${PROGRAMA.nombre} | The Heels`,
@@ -160,13 +160,13 @@ export default function SolicitudPage() {
 
           <div className="card-flat mt-8">
             <p className="text-xs tracking-[0.2em] uppercase text-charcoal-lighter mb-4">
-              Cohortes abiertas
+              Grupo abierto
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {Object.entries(COHORTES).map(([clave, c]) => (
+              {COHORTES_ANUNCIADAS.map(([clave, c]) => (
                 <div key={clave} className="text-sm">
                   <p className="font-semibold text-charcoal">
-                    {c.etiqueta} · arranca el {c.arranca}
+                    {c.etiqueta} · del {c.arranca} al {c.termina}
                   </p>
                   <p className="text-charcoal-lighter text-xs mt-0.5">
                     Si {c.para}
@@ -175,8 +175,9 @@ export default function SolicitudPage() {
               ))}
             </div>
             <p className="text-xs text-charcoal-lighter mt-5 leading-relaxed">
-              Tu cohorte la decide tu fecha de competición, no tu horario: el
-              programa son doce semanas atadas a tu temporada.
+              De momento se abre sólo el grupo de enero. Los siguientes se
+              anunciarán próximamente: si compites más tarde, dímelo en la ficha
+              y te aviso en cuanto haya fecha.
             </p>
           </div>
         </div>
