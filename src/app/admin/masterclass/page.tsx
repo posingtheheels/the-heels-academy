@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { DOSSIER } from "@/lib/dossier";
 import { Loader2, Download, Users, Video, ShoppingBag, Radio } from "lucide-react";
 import {
   MASTERCLASS,
@@ -31,16 +32,37 @@ const COLOR_SEGMENTO: Record<Segmento, string> = {
   FRIO: "bg-slate-50 text-slate-600 border-slate-200",
 };
 
+/**
+ * Las listas guardadas en la tabla Lead, separadas por `edition`, que es el
+ * campo que existe justo para no mezclarlas.
+ */
+const LISTAS = [
+  {
+    valor: "",
+    etiqueta: "Masterclass",
+    pie: MASTERCLASS.titulo + " · " + MASTERCLASS.fechaTexto,
+  },
+  {
+    valor: DOSSIER.lista,
+    etiqueta: "Dossier del programa",
+    pie: "Quienes han pedido el dossier desde /programa",
+  },
+];
+
 export default function MasterclassAdminPage() {
   const [datos, setDatos] = useState<{ inscritas: Inscrita[]; metricas: any } | null>(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
   const [filtro, setFiltro] = useState<"TODAS" | Segmento>("TODAS");
+  const [lista, setLista] = useState<string>("");
 
   const cargar = async () => {
     setCargando(true);
     try {
-      const res = await fetch("/api/admin/masterclass");
+      const res = await fetch(
+        "/api/admin/masterclass" +
+          (lista ? "?lista=" + encodeURIComponent(lista) : "")
+      );
       if (!res.ok) throw new Error("No se han podido cargar las inscripciones");
       setDatos(await res.json());
     } catch (err: any) {
@@ -52,7 +74,8 @@ export default function MasterclassAdminPage() {
 
   useEffect(() => {
     cargar();
-  }, []);
+    // Cambiar de lista obliga a volver a pedir los datos.
+  }, [lista]);
 
   const visibles = useMemo(() => {
     if (!datos) return [];
@@ -141,10 +164,29 @@ export default function MasterclassAdminPage() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-heading text-3xl text-charcoal">Masterclass</h1>
+          <h1 className="font-heading text-3xl text-charcoal">
+            {LISTAS.find((l) => l.valor === lista)?.etiqueta}
+          </h1>
           <p className="text-sm text-charcoal-lighter mt-1">
-            {MASTERCLASS.titulo} · {MASTERCLASS.fechaTexto}
+            {LISTAS.find((l) => l.valor === lista)?.pie}
           </p>
+
+          <div className="flex flex-wrap gap-2 mt-4">
+            {LISTAS.map((l) => (
+              <button
+                key={l.valor || "mc"}
+                onClick={() => setLista(l.valor)}
+                className={
+                  "text-xs tracking-wide uppercase rounded-full px-4 py-2 transition-colors " +
+                  (lista === l.valor
+                    ? "bg-blush-300 text-charcoal font-semibold"
+                    : "bg-blush-50 text-charcoal-light hover:bg-blush-100")
+                }
+              >
+                {l.etiqueta}
+              </button>
+            ))}
+          </div>
         </div>
 
         <button onClick={exportarCsv} className="btn-secondary gap-2 !py-2.5">
