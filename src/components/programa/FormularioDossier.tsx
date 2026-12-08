@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { CheckCircle, Send } from "lucide-react";
 import { CUANDO_COMPITES } from "@/lib/masterclass";
-import { CANAL_POR_DEFECTO, DOSSIER } from "@/lib/dossier";
+import { CANAL_POR_DEFECTO, ENLACE_DOSSIER } from "@/lib/dossier";
 
 type Estado = "idle" | "enviando" | "enviado";
 
@@ -73,7 +73,7 @@ export default function FormularioDossier() {
           tiene delante. Lo que importa es que lo lea, no que abra el email.
         */}
         <a
-          href={DOSSIER.pdf}
+          href={ENLACE_DOSSIER}
           target="_blank"
           rel="noopener"
           className="btn-secondary mt-6"

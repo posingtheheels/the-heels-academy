@@ -6,7 +6,7 @@ import { escaparHtml } from "@/lib/html-escape";
 import { normalizarEmail, pareceEmail } from "@/lib/email-normalize";
 import { resend } from "@/lib/resend";
 import { CUANDO_COMPITES, etiquetaDe } from "@/lib/masterclass";
-import { DOSSIER, SITIO } from "@/lib/dossier";
+import { DOSSIER, ENLACE_DOSSIER, SITIO } from "@/lib/dossier";
 
 export const dynamic = "force-dynamic";
 
@@ -89,7 +89,7 @@ async function mandarDossier(datos: Record<string, any>) {
 
   const nombre = escaparHtml(datos.name.split(" ")[0]);
 
-  const enlace = SITIO + DOSSIER.pdf;
+  const enlace = SITIO + ENLACE_DOSSIER;
 
   try {
     await resend.emails.send({

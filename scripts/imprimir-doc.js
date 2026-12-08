@@ -11,6 +11,7 @@
  */
 
 const { execFileSync } = require("child_process");
+const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 
@@ -30,6 +31,8 @@ const DOCUMENTOS = {
     origen: "docs/camino-a-la-tarima.html",
     destino: "public/programa/camino-a-la-tarima.pdf",
     que: "Dossier del programa de doce semanas (para posibles alumnas)",
+    // Su enlace lleva `?v=`, asi que al imprimirlo hay que sellar la version.
+    sella: "src/lib/dossier.ts",
   },
 };
 
@@ -54,6 +57,35 @@ function paginas(ruta) {
   const b = fs.readFileSync(ruta, "latin1");
   const m = b.match(/\/Type\s*\/Page[^s]/g);
   return m ? m.length : "?";
+}
+
+/**
+ * Escribe el md5 del PDF en `DOSSIER.version`.
+ *
+ * El enlace que se manda por correo es siempre la misma URL, y la PWA
+ * precachea el PDF: sin un `?v=` que cambie, quien ya lo habia abierto seguia
+ * viendo la version vieja despues de corregir el documento.
+ */
+function sellarVersion(archivoTs, pdf) {
+  const md5 = crypto
+    .createHash("md5")
+    .update(fs.readFileSync(pdf))
+    .digest("hex")
+    .slice(0, 12);
+
+  const ruta = path.join(RAIZ, archivoTs);
+  const antes = fs.readFileSync(ruta, "utf8");
+  const despues = antes.replace(
+    /(version:\s*")[^"]*(")/,
+    (_, a, b) => a + md5 + b
+  );
+
+  if (antes === despues) {
+    console.error(`  ojo: no he encontrado donde poner la version en ${archivoTs}`);
+    return null;
+  }
+  fs.writeFileSync(ruta, despues);
+  return md5;
 }
 
 function imprimir(navegador, nombre) {
@@ -86,6 +118,11 @@ function imprimir(navegador, nombre) {
 
   const kb = Math.round(fs.statSync(salida).size / 1024);
   console.log(`  ${nombre} -> ${doc.destino} (${kb} KB, ${paginas(salida)} páginas)`);
+
+  if (doc.sella) {
+    const v = sellarVersion(doc.sella, salida);
+    if (v) console.log(`  version del enlace: ?v=${v}`);
+  }
   return true;
 }
 

@@ -30,10 +30,26 @@ export const DOSSIER = {
   /** Dónde vive el PDF. Es público: no hace falta cuenta para abrirlo. */
   pdf: "/programa/camino-a-la-tarima.pdf",
 
+  /**
+   * Versión del PDF: el md5 del archivo, corto.
+   *
+   * Lo escribe `scripts/imprimir-doc.js` cada vez que imprime el dossier, así
+   * que no hay que acordarse de subirlo a mano. Va en el enlace como `?v=`
+   * porque la PWA precachea el PDF: sin esto, quien ya lo había abierto seguía
+   * viendo la versión vieja después de corregir el documento.
+   */
+  version: "947ce4a801ef",
+
   titulo: "El programa, por dentro",
   promesa:
     "Doce semanas para subir a tarima sabiendo exactamente qué hacer con tu cuerpo, tu cara y tus pies desde que se enciende el foco hasta que sales del escenario.",
 } as const;
+
+/**
+ * El enlace al dossier, con su versión. Es el que hay que usar siempre: en el
+ * correo, en la página y en cualquier sitio donde se enlace el PDF.
+ */
+export const ENLACE_DOSSIER = `${DOSSIER.pdf}?v=${DOSSIER.version}`;
 
 /** Lo que lleva el dossier, para enseñarlo antes de pedir el correo. */
 export const LO_QUE_LLEVA = [
