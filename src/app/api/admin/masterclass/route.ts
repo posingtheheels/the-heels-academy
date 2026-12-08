@@ -12,13 +12,18 @@ import {
 export const dynamic = "force-dynamic";
 
 /** Listado de inscritas de la edición vigente más las métricas del panel. */
-export async function GET() {
+export async function GET(req: NextRequest) {
   const noAutorizado = await bloquearSiNoEsAdmin();
   if (noAutorizado) return noAutorizado;
 
+  // Sin parametro, la edicion vigente de la masterclass. Con el, cualquier otra
+  // lista guardada en la misma tabla: hoy la del dossier del programa, que usa
+  // `edition` como etiqueta para no mezclarse con las inscripciones.
+  const lista = req.nextUrl.searchParams.get("lista") || MASTERCLASS.edicion;
+
   try {
     const inscritas = await (prisma as any).lead.findMany({
-      where: { edition: MASTERCLASS.edicion },
+      where: { edition: lista },
       orderBy: { createdAt: "desc" },
     });
 
