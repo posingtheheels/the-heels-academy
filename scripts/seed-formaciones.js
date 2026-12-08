@@ -157,7 +157,7 @@ const CATALOGO = [
         lessons: [
           { title: 'Bikini: la pose en S y sus variantes', durationMin: 8 },
           { title: 'Wellness: dónde cambia el énfasis', durationMin: 6 },
-          { title: 'Figure y bodyfitness: las poses cerradas', durationMin: 6 },
+          { title: 'Figure y Fit Model: las poses cerradas', durationMin: 6 },
           { title: 'Adaptar la pose a tu punto débil', durationMin: 5 },
         ],
       },

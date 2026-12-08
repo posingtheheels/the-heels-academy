@@ -272,7 +272,7 @@ categoría para esta lección, el contraste se multiplica.
 > y una apertura que los muestre sin perder la cintura. La misma pose de bikini,
 > abierta de más, te borra la cintura; cerrada de más, te esconde las piernas.
 >
-> **Figure y bodyfitness.** Aquí mandan la espalda y la forma de V. Poses más
+> **Figure y Fit Model.** Aquí mandan la espalda y la forma de V. Poses más
 > cerradas, más estructura y menos curva. Lo que en bikini es coquetería, aquí
 > resta.
 
@@ -763,7 +763,7 @@ Sin cortar, la versión buena.
 
 ---
 
-## L3 · Figure y bodyfitness: las poses cerradas
+## L3 · Figure y Fit Model: las poses cerradas
 
 **6 minutos · cuerpo entero, pies en cuadro, espejo detrás**
 
