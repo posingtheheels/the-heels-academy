@@ -1,0 +1,51 @@
+{
+  "_comentario": "Las tres referencias de la campana de regalo. Lo leen src/lib/regalo.ts (la pagina publica) y scripts/vale.js (el generador del vale). Esta en JSON y no en el .ts para que no haya dos listas que se contradigan. La caducidad tambien vive aqui.",
+  "caducidad": "31 de marzo de 2027",
+  "referencias": [
+    {
+      "id": "clase",
+      "nombre": "Una clase",
+      "precio": 25,
+      "gancho": "El detalle que se nota",
+      "descripcion": "Media hora por videollamada, ella y yo. La miro, la corrijo y le digo por dónde empezar.",
+      "detalleVale": "Una clase individual de posing, online, de 30 minutos.",
+      "incluye": [
+        "1 clase individual online de 30 min",
+        "Las hojas de trabajo en PDF",
+        "La reserva la hace ella, cuando le venga bien"
+      ],
+      "destacada": false
+    },
+    {
+      "id": "bono5",
+      "nombre": "Cinco clases",
+      "precio": 90,
+      "gancho": "El regalo bueno",
+      "descripcion": "Un bono de cinco clases para repartir a lo largo de su preparación. Esto ya no es un detalle: es trabajo de verdad.",
+      "detalleVale": "Un bono de cinco clases individuales de posing, online, con evaluación inicial y correcciones entre clase y clase.",
+      "incluye": [
+        "5 clases individuales online",
+        "Evaluación inicial de su nivel en vídeo",
+        "Deberes corregidos por WhatsApp entre clase y clase",
+        "Las hojas de trabajo en PDF"
+      ],
+      "destacada": true
+    },
+    {
+      "id": "programa",
+      "nombre": "El programa de doce semanas",
+      "precio": 249,
+      "gancho": "El regalo gordo",
+      "descripcion": "Camino a la Tarima entero: doce semanas en grupo de ocho, de principio a fin de su preparación.",
+      "detalleVale": "Camino a la Tarima: doce semanas de preparación de posing en grupo de ocho atletas, con sesión en directo semanal y simulacro de juzgamiento.",
+      "incluye": [
+        "1 sesión grupal en directo de 75 min, los viernes",
+        "1 sesión individual de 30 min al mes",
+        "Revisión de vídeo semanal de su ensayo",
+        "Simulacro de juzgamiento con la hoja del juez",
+        "Plaza reservada en el grupo de enero"
+      ],
+      "destacada": false
+    }
+  ]
+}

@@ -19,6 +19,14 @@
 # scripts de usar y tirar: contienen credenciales e ids reales en claro
 /scratch
 
+# material de redes y capturas de respuestas: son datos de alumnas reales,
+# no codigo, y no tienen por que acabar en el repositorio
+/carrusel
+/fotos feedback/
+/videos feedback/
+/fotos comparativas/
+/reels/
+
 # misc
 .DS_Store
 *.pem
@@ -42,3 +50,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Prospeccion comercial: lista de leads, mensajes y demo. No es codigo del producto.
+/prospeccion/
+
+# Los vales regalo generados y su registro: llevan nombres de compradores y
+# destinatarias. Datos personales, fuera del repositorio.
+/vales

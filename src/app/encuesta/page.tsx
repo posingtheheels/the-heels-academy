@@ -393,7 +393,9 @@ function PasoSobreTi({
             type="tel"
             value={r.phone || ""}
             onChange={(e) => set("phone", e.target.value)}
-            placeholder="Por si quiero darte las gracias en persona"
+            placeholder="+34 600 000 000"
+            pattern="\+[\d\s\(\)\.\-]{7,24}"
+            title="Escribe el número con el prefijo del país, por ejemplo +34 600 000 000"
             className="w-full rounded-xl border border-blush-100 bg-blush-50/40 px-4 py-3 text-sm outline-none transition-colors focus:border-blush-300"
           />
         </Campo>

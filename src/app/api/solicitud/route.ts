@@ -9,6 +9,7 @@ import { FEDERACIONES, CATEGORIAS } from "@/lib/masterclass";
 import {
   PROGRAMA,
   MODALIDADES,
+  MODALIDADES_TODAS,
   EXPERIENCIA_TACON,
   FRANJAS,
   CARPETA_SOLICITUDES,
@@ -252,7 +253,7 @@ async function avisarALaAcademia(datos: Record<string, any>) {
             <strong>${escaparHtml(datos.name)}</strong> · ${escaparHtml(datos.email)} · ${escaparHtml(datos.phone)}
           </p>
           <table style="width:100%;border-collapse:collapse;margin:16px 0;">
-            ${fila("Modalidad", etiquetaDe(MODALIDADES, datos.modality))}
+            ${fila("Modalidad", etiquetaDe(MODALIDADES_TODAS, datos.modality))}
             ${fila("Categoría", etiquetaDe(CATEGORIAS, datos.category))}
             ${fila("Federación", etiquetaDe(FEDERACIONES, datos.federation))}
             ${fila("Competición", `${fecha}${datos.competitionVenue ? " · " + datos.competitionVenue : ""}`)}

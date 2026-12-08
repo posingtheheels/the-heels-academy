@@ -20,7 +20,7 @@ const PASOS = [
     icon: ClipboardList,
     titulo: "Rellenas la ficha",
     texto:
-      "Diez minutos. Tu categoría, tu fecha de competición y un vídeo de tu posing actual.",
+      "Diez minutos. Tu federación, tu categoría, tu fecha de competición y un vídeo de tu posing actual.",
   },
   {
     icon: Phone,
@@ -114,16 +114,17 @@ export default function SolicitudPage() {
         <div className="container-app max-w-4xl">
           <div className="text-center mb-12">
             <h2 className="font-heading text-3xl md:text-4xl text-charcoal font-light italic">
-              Dos modalidades
+              Qué incluye
             </h2>
             <div className="divider" />
             <p className="text-sm text-charcoal-light max-w-lg mx-auto">
-              Las dos duran {PROGRAMA.semanas} semanas y se pagan en tres
-              mensualidades. No hay permanencia más allá de los tres meses.
+              Un solo formato: {PROGRAMA.semanas} semanas en grupo de{" "}
+              {PROGRAMA.plazasPorGrupo}. Puedes pagarlo de una vez o en tres
+              mensualidades, y no hay permanencia más allá de los tres meses.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="max-w-xl mx-auto">
             {MODALIDADES.map((m) => (
               <div key={m.valor} className="card">
                 <p className="text-xs tracking-[0.2em] uppercase text-charcoal-lighter">
@@ -131,12 +132,14 @@ export default function SolicitudPage() {
                 </p>
                 <div className="flex items-baseline gap-2 mt-3">
                   <span className="font-heading text-4xl font-bold text-charcoal">
-                    {m.precioMes} €
+                    {m.precioUnico} €
                   </span>
-                  <span className="text-sm text-charcoal-lighter">/mes × 3</span>
+                  <span className="text-sm text-charcoal-lighter">
+                    en un pago
+                  </span>
                 </div>
                 <p className="text-xs text-charcoal-lighter mt-1">
-                  O {m.precioUnico} € en un pago único
+                  O {m.precioMes} € al mes durante los tres meses
                 </p>
                 <p className="text-sm text-charcoal-light mt-4 mb-5">{m.resumen}</p>
 

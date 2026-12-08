@@ -471,7 +471,8 @@ model Application {
   federation String?
   /// BIKINI | WELLNESS | FIGURE | BODYFITNESS | NO_LO_SE
   category   String?
-  /// GRUPO | INDIVIDUAL | NO_LO_SE
+  /// GRUPO | NO_LO_SE. INDIVIDUAL existe en solicitudes anteriores a
+  /// diciembre de 2026, cuando se retiro esa modalidad.
   modality   String  @default("NO_LO_SE")
 
   /// Fecha de su competicion. Es lo que decide la cohorte y el orden del

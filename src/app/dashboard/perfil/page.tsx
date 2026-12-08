@@ -148,11 +148,16 @@ export default function ProfilePage() {
               type="tel"
               className="input"
               placeholder="+34 600 000 000"
+              pattern="\+[\d\s\(\)\.\-]{7,24}"
+              title="Escribe el número con el prefijo del país, por ejemplo +34 600 000 000"
               value={formData.phone}
               onChange={(e) =>
                 setFormData({ ...formData, phone: e.target.value })
               }
             />
+            <p className="text-xs text-charcoal-lighter mt-1.5">
+              Con el prefijo del país: +34 si es español, +39 si es italiano…
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">

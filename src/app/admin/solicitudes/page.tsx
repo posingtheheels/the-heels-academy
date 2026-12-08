@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Loader2, Video, Clock, Users, Phone, AlertCircle } from "lucide-react";
 import { FEDERACIONES, CATEGORIAS } from "@/lib/masterclass";
 import {
-  MODALIDADES,
+  MODALIDADES_TODAS,
   EXPERIENCIA_TACON,
   FRANJAS,
   COHORTES,
@@ -199,7 +199,7 @@ function Ficha({
 
         <div className="text-xs text-charcoal-light min-w-[150px]">
           {etiquetaDe(CATEGORIAS, s.category)} ·{" "}
-          {etiquetaDe(MODALIDADES, s.modality)}
+          {etiquetaDe(MODALIDADES_TODAS, s.modality)}
           <br />
           <span className="text-charcoal-lighter">
             {s.semanas !== null

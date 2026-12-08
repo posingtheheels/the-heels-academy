@@ -4,12 +4,7 @@ import { useEffect, useState } from "react";
 import { CheckCircle, Send, Upload, Video, Check } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { FEDERACIONES, CATEGORIAS } from "@/lib/masterclass";
-import {
-  PROGRAMA,
-  MODALIDADES,
-  EXPERIENCIA_TACON,
-  FRANJAS,
-} from "@/lib/programa";
+import { PROGRAMA, EXPERIENCIA_TACON, FRANJAS } from "@/lib/programa";
 import { MAX_VIDEO_BYTES, TIPOS_VIDEO } from "@/lib/encuesta";
 
 type Estado = "idle" | "enviando" | "enviado";
@@ -22,7 +17,8 @@ const VACIO = {
   age: "",
   federation: "",
   category: "",
-  modality: "",
+  // Sólo existe el grupo: no se pregunta, se manda.
+  modality: "GRUPO",
   competitionDate: "",
   competitionVenue: "",
   previousCompetitions: "",
@@ -225,10 +221,16 @@ export default function FormularioSolicitud() {
               id="s-phone"
               type="tel"
               className="input"
+              placeholder="+34 600 000 000"
+              pattern="\+[\d\s\(\)\.\-]{7,24}"
+              title="Escribe el número con el prefijo del país, por ejemplo +34 600 000 000"
               value={datos.phone}
               onChange={(e) => set("phone", e.target.value)}
               required
             />
+            <p className="text-xs text-charcoal-lighter mt-1.5">
+              Con el prefijo del país: +34 si es español, +39 si es italiano…
+            </p>
           </Campo>
         </div>
       </Bloque>
@@ -239,12 +241,19 @@ export default function FormularioSolicitud() {
         ayuda="Esto es lo que me dice a cuántas semanas estás y en qué grupo encajas."
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          {/*
+            Obligatoria: el reglamento de tarima cambia de una federación a
+            otra, así que sin esto no se puede preparar a nadie. Quien todavía
+            no lo sepa tiene su propia opción en la lista, que es una respuesta
+            válida y no una excusa para dejarlo en blanco.
+          */}
           <Campo id="s-federation" etiqueta="Federación">
             <select
               id="s-federation"
               className="input"
               value={datos.federation}
               onChange={(e) => set("federation", e.target.value)}
+              required
             >
               <option value="">Elige una</option>
               {FEDERACIONES.map((f) => (
@@ -424,24 +433,14 @@ export default function FormularioSolicitud() {
         </p>
       </Bloque>
 
-      {/* Modalidad y horarios */}
+      {/* Horarios */}
       <Bloque titulo="Cómo te encaja">
-        <Campo id="s-modality" etiqueta="Qué modalidad te interesa">
-          <select
-            id="s-modality"
-            className="input"
-            value={datos.modality}
-            onChange={(e) => set("modality", e.target.value)}
-          >
-            <option value="">Todavía no lo sé, lo hablamos</option>
-            {MODALIDADES.map((m) => (
-              <option key={m.valor} value={m.valor}>
-                {m.etiqueta} — {m.precioMes} €/mes
-              </option>
-            ))}
-          </select>
-        </Campo>
-
+        {/*
+          Aquí había un desplegable de modalidad. Desde que sólo existe el
+          grupo, preguntarlo era hacerle elegir entre una cosa: se manda
+          "GRUPO" y punto. El campo sigue en la base de datos por las
+          solicitudes antiguas.
+        */}
         <div>
           <p className="input-label">Cuándo puedes conectarte</p>
           <div className="flex flex-wrap gap-2">

@@ -16,7 +16,14 @@ export const PROGRAMA = {
   horasDeDirecto: 16.5,
 } as const;
 
-/** Las dos modalidades. No hay más, y eso es deliberado. */
+/**
+ * El único formato que se vende: grupo de ocho.
+ *
+ * Hubo una modalidad individual a 149 €/mes y 399 €, retirada en diciembre de
+ * 2026. Ya no se ofrece en ningún sitio, pero sigue existiendo en solicitudes
+ * guardadas antes de esa fecha: para pintar aquéllas está `MODALIDADES_TODAS`,
+ * más abajo. Esta lista es la que manda en lo que se enseña y lo que se acepta.
+ */
 export const MODALIDADES = [
   {
     valor: "GRUPO",
@@ -25,7 +32,8 @@ export const MODALIDADES = [
     precioUnico: 249,
     resumen: "Grupo reducido de máximo 8 atletas",
     incluye: [
-      "1 sesión grupal en directo de 75 min por semana",
+      "1 sesión grupal en directo de 75 min, los viernes",
+      "Todas las sesiones grabadas, por si un viernes no puedes",
       "1 sesión individual de 30 min al mes",
       "Revisión de vídeo semanal de tu ensayo",
       "Diseño de tu rutina individual en la fase 2",
@@ -34,21 +42,16 @@ export const MODALIDADES = [
       "Grupo de WhatsApp con tu cohorte",
     ],
   },
-  {
-    valor: "INDIVIDUAL",
-    etiqueta: "Individual",
-    precioMes: 149,
-    precioUnico: 399,
-    resumen: "Para quien necesita horario propio",
-    incluye: [
-      "3 sesiones 1:1 de 45 min al mes",
-      "Revisión de vídeo semanal",
-      "Rutina individual con guion y vídeo de referencia",
-      "2 simulacros de juzgamiento",
-      "Todos los entregables y sesión post-competición",
-      "Entrada libre a las sesiones grupales",
-    ],
-  },
+] as const;
+
+/**
+ * Sólo para leer lo ya guardado: el panel tiene que poder poner nombre a una
+ * solicitud antigua con `modality: "INDIVIDUAL"`. No se usa para ofrecer nada
+ * ni para validar lo que entra.
+ */
+export const MODALIDADES_TODAS = [
+  ...MODALIDADES,
+  { valor: "INDIVIDUAL", etiqueta: "Individual (retirada)" },
 ] as const;
 
 /**
@@ -58,14 +61,14 @@ export const MODALIDADES = [
 export const COHORTES = {
   ENERO: {
     etiqueta: "Enero",
-    arranca: "25 de enero",
-    termina: "18 de abril",
+    arranca: "29 de enero",
+    termina: "16 de abril",
     para: "compites entre abril y mayo",
   },
   FEBRERO: {
     etiqueta: "Febrero",
-    arranca: "22 de febrero",
-    termina: "16 de mayo",
+    arranca: "26 de febrero",
+    termina: "14 de mayo",
     para: "compites entre junio y julio",
   },
 } as const;

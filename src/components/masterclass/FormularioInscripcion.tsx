@@ -123,12 +123,15 @@ export default function FormularioInscripcion() {
           id="mc-phone"
           type="tel"
           className="input"
-          placeholder="600 000 000"
+          placeholder="+34 600 000 000"
+          pattern="\+[\d\s\(\)\.\-]{7,24}"
+          title="Escribe el número con el prefijo del país, por ejemplo +34 600 000 000"
           value={datos.phone}
           onChange={(e) => setDatos({ ...datos, phone: e.target.value })}
         />
         <p className="text-xs text-charcoal-lighter mt-1.5">
           Solo para el recordatorio del día. Es el que más gente salva.
+          Con el prefijo del país: +34 si es español, +39 si es italiano…
         </p>
       </div>
 
