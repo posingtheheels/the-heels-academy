@@ -57,3 +57,6 @@ next-env.d.ts
 # Los vales regalo generados y su registro: llevan nombres de compradores y
 # destinatarias. Datos personales, fuera del repositorio.
 /vales
+
+# Capturas y pruebas de trabajo, no son del proyecto.
+/tmp
