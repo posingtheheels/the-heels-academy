@@ -168,16 +168,13 @@ export default function SolicitudPage() {
                   <p className="font-semibold text-charcoal">
                     {c.etiqueta} · del {c.arranca} al {c.termina}
                   </p>
-                  <p className="text-charcoal-lighter text-xs mt-0.5">
-                    Si {c.para}
-                  </p>
                 </div>
               ))}
             </div>
             <p className="text-xs text-charcoal-lighter mt-5 leading-relaxed">
               De momento se abre sólo el grupo de enero. Los siguientes se
-              anunciarán próximamente: si compites más tarde, dímelo en la ficha
-              y te aviso en cuanto haya fecha.
+              anunciarán próximamente: si esta fecha no te encaja, dímelo en la
+              ficha y te aviso en cuanto abra el siguiente.
             </p>
           </div>
         </div>
