@@ -224,10 +224,16 @@ precio por volumen a partir de tres.
 | **0. Montar** | **Dom 6 – mar 8 dic** (puente) | Nada | — | Página `/regalo`, 3 enlaces de pago, plantilla del PDF, carta de Reyes |
 | **—** | **Jue 10 dic** | Nada | Email 0 de la masterclass | **No es tuya.** Es la que abre el embudo y va a toda la base. La campaña de navidad se aparta ese día |
 | **—** | **Vie 11 dic** | Nada | Post del programa en IG | **Camino a la Tarima nunca se ha anunciado**, y es la opción de 249 € de la carta y del regalo. Tiene que estar presentado antes de que empiecen a circular. Ver `docs/programa-post.md` |
-| **1. El regalo bueno** | **Lun 14 – vie 19 dic** | SKU 2 y 3 | Email el lunes 14 + IG + carta de Reyes | "Regálale lo que de verdad le falta". Aquí entra el regalo pensado, el caro |
-| **2. Última hora** | **Sáb 20 – jue 24 dic** | SKU 1 y 2 | IG stories a diario + email el 23 | "A las 23:00 del 24 sigue habiendo regalo. Llega por email en 30 segundos". **Nadie en tu sector puede decir esto** |
+| **1. El regalo bueno** | **Lun 14 – sáb 19 dic** | SKU 2 y 3 | Email de la carta el lunes 14 + **post del regalo** el mismo día | "Regálale lo que de verdad le falta". Aquí entra el regalo pensado, el caro |
+| **2. Última hora** | **Dom 20 – jue 24 dic** | SKU 1 y 2 | **Post de la carta** el domingo 20 + historias a diario + email el 23 | "A las 23:00 del 24 sigue habiendo regalo". **Nadie en tu sector puede decir esto** |
 | **3. Reyes** | **Sáb 26 dic – mié 6 ene** | Las tres + autorregalo | Email el 28 y el 4 + IG | "Los Reyes llegan el 6. Y la paga de navidad, también". Cierre duro el 6 a las 23:59 |
 | **4. Canje** | **Jue 7 – jue 14 ene** | Nada nuevo | Email solo a quien tiene bono | "Tienes un regalo sin abrir". Cada canje acaba inscrita en la masterclass del 14 |
+
+**El regalo se publica antes que la carta.** La carta le pide a la atleta que
+reenvíe a su pareja una petición de algo que esa pareja no ha visto en ningún
+sitio. Publicando antes el post del regalo, quien reciba la carta puede entrar
+al perfil y encontrar en qué consiste y cuánto cuesta. El email del 14 no se
+mueve: es el que entrega la carta a la base.
 
 **El email de la ola 1 va el 14, no el 9.** El email 0 de la masterclass sale el
 jueves 10 a toda la base y es el que abre el embudo entero: ése no se mueve. Dos

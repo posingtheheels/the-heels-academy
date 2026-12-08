@@ -11,8 +11,16 @@ los argumentos y toda la credibilidad. Tú solo pones el enlace.
 | **Post de la carta** | `carrusel/carta-reyes.html` → `carrusel/png/carta-reyes/`, cinco diapositivas. **Le habla a ella** y pide un comentario |
 | **Post del regalo** | `carrusel/navidad.html` → `carrusel/png/navidad/`, ocho diapositivas. **Le habla a quien regala** |
 | **Regenerarlos** | `node carrusel/_generar-png.js carta-reyes` · `node carrusel/_generar-png.js navidad` |
-| **Se publican** | Lunes 14: email + post de la carta. Sábado 20: post del regalo |
+| **Se publican** | Lunes 14: email de la carta + **post del regalo**. Domingo 20: **post de la carta** |
 | **Las tres opciones** | Una clase 25 € · Cinco clases **90 €** · Doce semanas 249 € |
+
+> **Por qué el regalo va antes que la carta.** La carta le pide a la atleta
+> que reenvíe a su pareja una petición de algo que esa pareja no ha visto en
+> ninguna parte. Con el post del regalo publicado antes, la carta llega a un
+> terreno ya explicado: quien la reciba puede entrar al perfil y encontrar en
+> qué consiste, con precios. El email del 14 no se mueve —es el que entrega la
+> carta a la base— y el post del 20 la vuelve a poner delante de quien no abre
+> correos.
 
 > **Por qué el 14 y no el 9.** El email 0 de la masterclass sale el jueves 10 de
 > diciembre a toda la base y es el que abre el embudo: ése no se toca. Dos
@@ -93,8 +101,8 @@ mandarlo.
 
 ## 3. El post de la carta — «comenta CARTA»
 
-**Cinco diapositivas, `carrusel/carta-reyes.html`.** Se publica el lunes 14, el
-mismo día que el email.
+**Cinco diapositivas, `carrusel/carta-reyes.html`.** Se publica el **domingo
+20**, una semana después del email que entrega la carta.
 
 Es el hermano del post del regalo, pero al revés. **Aquél le habla a quien
 regala y ella lo reenvía; éste le habla a ella y lo que pide es un
@@ -149,7 +157,7 @@ vieja.
 
 ## 3 bis. El post del regalo
 
-**Ocho diapositivas, `carrusel/navidad.html`.** Se publica el **sábado 20**, al
+**Ocho diapositivas, `carrusel/navidad.html`.** Se publica el **lunes 14**, al
 abrir la ola de última hora.
 
 Va una semana después del post de la carta a propósito: los dos dicen lo mismo
