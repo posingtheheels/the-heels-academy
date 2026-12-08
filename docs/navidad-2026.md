@@ -229,6 +229,55 @@ precio por volumen a partir de tres.
 | **3. Reyes** | **Sáb 26 dic – mié 6 ene** | Las tres + autorregalo | Email el 28 y el 4 + IG | "Los Reyes llegan el 6. Y la paga de navidad, también". Cierre duro el 6 a las 23:59 |
 | **4. Canje** | **Jue 7 – jue 14 ene** | Nada nuevo | Email solo a quien tiene bono | "Tienes un regalo sin abrir". Cada canje acaba inscrita en la masterclass del 14 |
 
+### El calendario de publicación, día a día
+
+Las piezas salen de `carrusel/png/<carpeta>/`. Se regeneran con
+`node carrusel/_generar-png.js <nombre>`.
+
+| Día | Qué se publica | Formato | Carpeta |
+|---|---|---|---|
+| **Jue 10 dic** | Email 0 de la masterclass | Email | — |
+| **Vie 11 dic** | Carrusel del programa (9) | Feed | `programa` |
+| **Lun 14 dic** | Carrusel del regalo (8) | Feed | `navidad` |
+| **Lun 14 dic** | Email que entrega la carta de Reyes | Email | — |
+| **Dom 20 dic** | Carrusel de la carta (5) | Feed | `carta-reyes` |
+| **Dom 20 dic** | Historia 1 · *todavía estás a tiempo* | Historia | `historias` |
+| **Lun 21 dic** | Historia 2 · *lo que ya tiene* | Historia | `historias` |
+| **Mar 22 dic** | Historia 3 · *las tres opciones* | Historia | `historias` |
+| **Mié 23 dic** | Historia 4 · *no hay nada que esperar* + email | Historia + email | `historias` |
+| **Jue 24 dic** | Historia 5 · *todavía hay regalo*, por la tarde | Historia | `historias` |
+| **Sáb 26 dic** | Historia Reyes 1 · *los Reyes llegan el 6* | Historia | `historias-reyes` |
+| **Lun 28 dic** | Historia Reyes 2 · *¿y si te lo regalas tú?* + email | Historia + email | `historias-reyes` |
+| **Mié 30 dic** | Historia Reyes 3 · *los nueve apartados* | Historia | `historias-reyes` |
+| **Sáb 2 ene** | Historia Reyes 4 · *las tres opciones* | Historia | `historias-reyes` |
+| **Dom 3 ene** | Historia Reyes 5 · *con tu nombre o con el suyo* | Historia | `historias-reyes` |
+| **Lun 4 ene** | Historia Reyes 6 · *la carta* + segundo email | Historia + email | `historias-reyes` |
+| **Mié 6 ene** | Historia Reyes 7 · *se acaba hoy, 23:59*, por la mañana | Historia | `historias-reyes` |
+| **Jue 7 ene** | Email de canje: "tienes un regalo sin abrir" | Email | — |
+| **Vie 8 ene** | Carrusel del dossier (5) | Feed | `dossier` |
+| **Lun 11 ene** | Carrusel de la cohorte de enero (7) | Feed | `cohorte-enero` |
+| **Jue 14 ene** | Masterclass en directo | — | — |
+| **Vie 15 – dom 17 ene** | Recordatorios del cierre | Historias | — |
+| **Dom 17 ene** | Cierre de inscripciones del grupo | — | — |
+| **Vie 29 ene** | Arranca el grupo | — | — |
+
+**Reyes va en historias, no en el feed.** Son once días y siete piezas: en el
+feed eso es un carrusel que se ve el primer día y se muere, y en historias es
+una cada dos días con su enlace. El carrusel existe igualmente en
+`carrusel/reyes.html` por si se quiere además un post, pero el plan son las
+historias.
+
+**Las fechas del 8 y el 11 de enero no venían del plan original.** El dossier va
+detrás del email de canje, cuando ya no hay ruido de regalos, y sirve para
+llenar la lista antes del directo. El de la cohorte va el 11 para tener tres
+días de aire antes de la masterclass y no amontonarse con el cierre del 17.
+
+**Las dos historias con hora son las que más venden y las que peor caen.** La
+del 24 por la tarde y la del 6 por la mañana son las únicas con cuenta atrás
+real, y las dos caen en días en los que nadie está pendiente del móvil. Con los
+enlaces de pago puestos se venden solas; sin ellos, cada una es un privado que
+hay que contestar a mano.
+
 **El regalo se publica antes que la carta.** La carta le pide a la atleta que
 reenvíe a su pareja una petición de algo que esa pareja no ha visto en ningún
 sitio. Publicando antes el post del regalo, quien reciba la carta puede entrar

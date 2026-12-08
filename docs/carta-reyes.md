@@ -11,7 +11,7 @@ los argumentos y toda la credibilidad. Tú solo pones el enlace.
 | **Post de la carta** | `carrusel/carta-reyes.html` → `carrusel/png/carta-reyes/`, cinco diapositivas. **Le habla a ella** y pide un comentario |
 | **Post del regalo** | `carrusel/navidad.html` → `carrusel/png/navidad/`, ocho diapositivas. **Le habla a quien regala** |
 | **Regenerarlos** | `node carrusel/_generar-png.js carta-reyes` · `node carrusel/_generar-png.js navidad` |
-| **Se publican** | Lunes 14: email de la carta + **post del regalo**. Domingo 20: **post de la carta** |
+| **Se publican** | Lunes 14: email de la carta + **post del regalo**. Domingo 20: **post de la carta**. El calendario completo está en `docs/navidad-2026.md` |
 | **Las tres opciones** | Una clase 25 € · Cinco clases **90 €** · Doce semanas 249 € |
 
 > **Por qué el regalo va antes que la carta.** La carta le pide a la atleta
