@@ -3,6 +3,17 @@
 import { useState, useEffect } from "react";
 import { Plus, Clock, Trash2, Calendar, AlertCircle, CheckCircle, X, ChevronRight, List } from "lucide-react";
 
+// Las clases de tarde son solo online. A partir de esta hora el hueco se crea
+// como ONLINE aunque en el formulario se haya elegido otra modalidad.
+const HORA_TARDE = 15;
+
+// La agenda abre a las 9:00: no se pueden crear huecos mas temprano.
+const HORA_APERTURA = 9;
+
+function tipoSegunHora(time: string, tipoElegido: string) {
+  return Number(time.split(":")[0]) >= HORA_TARDE ? "ONLINE" : tipoElegido;
+}
+
 export default function DisponibilidadPage() {
   const [showForm, setShowForm] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -46,7 +57,13 @@ export default function DisponibilidadPage() {
   }
 
   function addTime() {
-    if (currentTime && !selectedTimes.includes(currentTime)) {
+    if (!currentTime) return;
+    if (Number(currentTime.split(":")[0]) < HORA_APERTURA) {
+      setError(`Las clases empiezan a las ${HORA_APERTURA}:00`);
+      return;
+    }
+    if (!selectedTimes.includes(currentTime)) {
+      setError("");
       setSelectedTimes([...selectedTimes, currentTime].sort());
       setCurrentTime("");
     }
@@ -157,7 +174,7 @@ export default function DisponibilidadPage() {
           allSlots.push({
             dateTime: new Date(`${formData.date}T${time}`).toISOString(),
             durationMinutes: formData.durationMinutes,
-            type: formData.type,
+            type: tipoSegunHora(time, formData.type),
           });
         });
       } else {
@@ -178,7 +195,7 @@ export default function DisponibilidadPage() {
               allSlots.push({
                 dateTime: new Date(`${dateStr}T${time}`).toISOString(),
                 durationMinutes: formData.durationMinutes,
-                type: formData.type,
+                type: tipoSegunHora(time, formData.type),
               });
             });
           }
@@ -331,6 +348,7 @@ export default function DisponibilidadPage() {
                   <div className="flex gap-2 mb-3">
                     <input 
                       type="time" 
+                      min="09:00"
                       className="input" 
                       value={currentTime}
                       onChange={(e) => setCurrentTime(e.target.value)}

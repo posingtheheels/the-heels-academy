@@ -18,6 +18,7 @@ import {
   BookOpen,
   TrendingUp,
 } from "lucide-react";
+import ChatWidget from "@/components/dashboard/ChatWidget";
 
 const navItems = [
   { href: "/dashboard", label: "Panel", icon: LayoutDashboard },
@@ -195,6 +196,9 @@ export default function DashboardLayout({
       <main className="lg:ml-64 pt-16 lg:pt-0 min-h-screen">
         <div className="p-4 md:p-6 lg:p-8">{children}</div>
       </main>
+
+      {/* Asistente de la alumna: acompaña a todas las pantallas del panel */}
+      <ChatWidget />
     </div>
   );
 }

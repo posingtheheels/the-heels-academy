@@ -316,7 +316,7 @@ export default function BookingPage() {
                       <p className="text-xs text-charcoal-lighter tracking-wide uppercase">
                         {slot.type === "AMBAS" 
                           ? ((selectedModality[slot.id] || "PRESENCIAL") === "ONLINE" ? "30 MIN" : "60 MIN") 
-                          : `${slot.durationMinutes} MIN`} • {slot.type}
+                          : slot.type === "ONLINE" ? "30 MIN" : `${slot.durationMinutes} MIN`} • {slot.type}
                       </p>
                     </div>
                     <div className="w-10 h-10 rounded-full bg-blush-50 flex items-center justify-center group-hover:bg-blush-100 transition-colors">

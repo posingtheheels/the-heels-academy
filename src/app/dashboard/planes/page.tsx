@@ -159,7 +159,7 @@ function PlanCard({ plan, onBuy, isPurchasing }: { plan: any, onBuy: () => void,
        <ul className="space-y-3 mb-8 flex-1">
          {[
            "Reserva inmediata",
-           "Caducidad 90 días",
+           "Sin caducidad",
            "Cancelación 24h antes",
            "Contacto vía WhatsApp"
          ].map((feat, i) => (
