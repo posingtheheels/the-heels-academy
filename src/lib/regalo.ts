@@ -51,10 +51,16 @@ export const REFERENCIAS: Referencia[] = catalogo.referencias.map((r) => ({
  */
 export const CADUCIDAD = catalogo.caducidad;
 
-/** Cuándo puede pedir el comprador que se entregue el vale. */
+/**
+ * Momentos en los que quien regala puede dar el vale.
+ *
+ * No son horas de envío: el PDF se le manda a quien lo compra en cuanto está,
+ * y lo entrega él. El enlace de pago sólo recoge el nombre y el mensaje, y
+ * programar envíos obligaría a estar pendiente del correo a medianoche el 24.
+ */
 export const MOMENTOS_DE_ENTREGA = [
   "Ahora mismo",
-  "En Nochebuena, a medianoche",
+  "En Nochebuena",
   "La mañana de Reyes",
 ] as const;
 

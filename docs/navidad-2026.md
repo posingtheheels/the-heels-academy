@@ -175,7 +175,10 @@ percibido y no compromete ninguna grabación.
 **Extras que van en las tres y no cuestan nada:**
 
 - **PDF nominativo**, con el nombre de ella y el mensaje de quien regala.
-- **Elige cuándo se entrega**: ahora, el 24 a medianoche o el 6 de enero.
+- **Elige cuándo se lo da**: ahora, en Nochebuena o la mañana de Reyes. El
+  PDF se le manda al comprador en cuanto está y lo entrega él: el enlace de
+  pago no recoge hora de envío, y programarlos obliga a estar con el correo a
+  medianoche el 24.
 - **Los 8 imprimibles** ya están hechos y generan PDF. Coste marginal cero y
   dan volumen al regalo.
 - **Revisión personal de su hoja de diagnóstico** de la masterclass del 14. Ojo:

@@ -195,7 +195,7 @@ export default function RegaloPage() {
 
           <div className="card-flat mt-10">
             <p className="text-xs tracking-[0.2em] uppercase text-charcoal-lighter mb-3">
-              Cuándo se lo entrego
+              Cuándo se lo das
             </p>
             <div className="flex flex-wrap gap-2">
               {MOMENTOS_DE_ENTREGA.map((m) => (
@@ -208,8 +208,9 @@ export default function RegaloPage() {
               ))}
             </div>
             <p className="text-xs text-charcoal-lighter mt-4 leading-relaxed">
-              Me lo dices al pagar. Si no dices nada, te lo mando en cuanto lo
-              tenga hecho.
+              El vale te lo mando a ti en cuanto esté, casi siempre el mismo
+              día. A partir de ahí es tuyo: se lo reenvías o se lo imprimes
+              cuando quieras. Tiene hasta el 31 de marzo para canjearlo.
             </p>
           </div>
         </div>
