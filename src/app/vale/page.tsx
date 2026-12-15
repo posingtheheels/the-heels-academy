@@ -5,6 +5,7 @@ import { REFERENCIAS, CADUCIDAD } from "@/lib/regalo";
 import { codigoDeSesion } from "@/lib/vale-codigo";
 import { CONTACTO, enlaceWhatsapp, WHATSAPP_LEGIBLE } from "@/lib/contacto";
 import BotonImprimir from "@/components/regalo/BotonImprimir";
+import CompraMeta from "@/components/regalo/CompraMeta";
 
 /**
  * El vale, en pantalla, nada más pagar.
@@ -84,6 +85,7 @@ export default async function ValePage({
       className="min-h-screen bg-blush-50 py-10 px-5 print:bg-white print:py-0
                  print:flex print:items-center print:justify-center"
     >
+      <CompraMeta valor={importe} codigo={codigo} />
       <div className="max-w-xl mx-auto">
         <div className="text-center mb-7 print:hidden">
           <p className="text-xs tracking-[0.25em] uppercase text-charcoal-lighter">

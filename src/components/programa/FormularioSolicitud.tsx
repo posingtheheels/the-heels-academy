@@ -5,6 +5,7 @@ import { CheckCircle, Send, Upload, Video, Check } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { PROGRAMA, EXPERIENCIA_TACON, FRANJAS } from "@/lib/programa";
 import { MAX_VIDEO_BYTES, TIPOS_VIDEO } from "@/lib/encuesta";
+import { eventoMeta } from "@/lib/meta-pixel";
 
 type Estado = "idle" | "enviando" | "enviado";
 type CampoVideo = "videoPath" | "competitionVideoPath";
@@ -151,6 +152,7 @@ export default function FormularioSolicitud() {
       const cuerpo = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(cuerpo.error || "No se ha podido enviar la ficha.");
 
+      eventoMeta("Lead", { content_name: "Solicitud" });
       setEstado("enviado");
     } catch (err: any) {
       setError(err.message);

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { CheckCircle, Send } from "lucide-react";
 import { CUANDO_COMPITES } from "@/lib/masterclass";
 import { CANAL_POR_DEFECTO, ENLACE_DOSSIER } from "@/lib/dossier";
+import { eventoMeta } from "@/lib/meta-pixel";
 
 type Estado = "idle" | "enviando" | "enviado";
 
@@ -50,6 +51,7 @@ export default function FormularioDossier() {
         setEstado("idle");
         return;
       }
+      eventoMeta("Lead", { content_name: "Dossier" });
       setEstado("enviado");
     } catch {
       setError("No he podido enviártelo. Inténtalo otra vez.");

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import AuthProvider from "@/components/providers/AuthProvider";
 import PWAInstallBanner from "@/components/pwa/PWAInstallBanner";
+import MetaPixel from "@/components/consent/MetaPixel";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -47,6 +48,7 @@ export default function RootLayout({
         <AuthProvider>
           {children}
           <PWAInstallBanner />
+          <MetaPixel />
         </AuthProvider>
       </body>
     </html>
