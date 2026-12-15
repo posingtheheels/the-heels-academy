@@ -19,6 +19,8 @@ const PLANTILLA = path.join(RAIZ, "docs", "imprimibles", "vale-regalo.html");
 const SALIDA = path.join(RAIZ, "vales");
 const REGISTRO = path.join(SALIDA, "vales.csv");
 
+const { codigoDeSesion } = require("../src/lib/vale-codigo");
+
 const CATALOGO = JSON.parse(
   fs.readFileSync(path.join(RAIZ, "src", "lib", "regalo-referencias.json"), "utf8")
 );
@@ -69,6 +71,10 @@ function ayuda(mensaje) {
   console.log("Uso:");
   console.log('  node scripts/vale.js --sku <id> --para "Nombre" --de "Quien regala" [--mensaje "..."]');
   console.log("");
+  console.log("Si la compra entro por la web, pasa la sesion de Stripe y el codigo");
+  console.log("sale igual que el que ya ha visto en pantalla quien pago:");
+  console.log("  ... --session cs_live_a1b2c3");
+  console.log("");
   console.log("Referencias disponibles:");
   CATALOGO.referencias.forEach(function (r) {
     console.log("  " + r.id.padEnd(10) + r.nombre + " — " + r.precio + " €");
@@ -89,7 +95,16 @@ if (!navegador) {
   process.exit(1);
 }
 
-const codigo = args.codigo || nuevoCodigo();
+/**
+ * De mas fuerte a mas debil: el que se pase a mano, el derivado del pago, y
+ * un sorteo nuevo para las ventas que entran por privado.
+ *
+ * El del pago no es un capricho: /vale ya le ha ensenado ese codigo a quien
+ * compro, y dos codigos para la misma compra es un lio garantizado el dia que
+ * la alumna escriba para canjear.
+ */
+const codigo =
+  args.codigo || (args.session ? codigoDeSesion(args.session) : nuevoCodigo());
 
 const huecos = {
   PARA: escapar(args.para),
