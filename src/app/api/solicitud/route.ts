@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { permitirPorIp } from "@/lib/rate-limit";
 import { escaparHtml } from "@/lib/html-escape";
 import { normalizarEmail, pareceEmail } from "@/lib/email-normalize";
-import { resend } from "@/lib/resend";
+import { enviarCorreo } from "@/lib/resend";
 import { FEDERACIONES, CATEGORIAS } from "@/lib/masterclass";
 import {
   PROGRAMA,
@@ -181,7 +181,7 @@ async function confirmarALaAtleta(datos: Record<string, any>) {
   const nombre = escaparHtml(datos.name.split(" ")[0]);
 
   try {
-    await resend.emails.send({
+    await enviarCorreo({
       from: "The Heels <soporte@posingtheheels.com>",
       to: datos.email,
       subject: `Tengo tu solicitud — ${PROGRAMA.nombre}`,
@@ -240,7 +240,7 @@ async function avisarALaAcademia(datos: Record<string, any>) {
     : "sin fecha";
 
   try {
-    await resend.emails.send({
+    await enviarCorreo({
       from: "Solicitudes The Heels <soporte@posingtheheels.com>",
       to: destinatario,
       replyTo: datos.email,

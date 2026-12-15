@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { permitirPorIp } from "@/lib/rate-limit";
 import { escaparHtml } from "@/lib/html-escape";
 import { normalizarEmail, pareceEmail } from "@/lib/email-normalize";
-import { resend } from "@/lib/resend";
+import { enviarCorreo } from "@/lib/resend";
 import { CUANDO_COMPITES, etiquetaDe } from "@/lib/masterclass";
 import { DOSSIER, ENLACE_DOSSIER, SITIO } from "@/lib/dossier";
 
@@ -91,8 +91,9 @@ async function mandarDossier(datos: Record<string, any>) {
 
   const enlace = SITIO + ENLACE_DOSSIER;
 
+  // El resultado se devuelve tal cual: es lo que la pagina le ensena a ella.
   try {
-    await resend.emails.send({
+    return await enviarCorreo({
       from: "The Heels <soporte@posingtheheels.com>",
       to: datos.email,
       subject: "Tu dossier de Camino a la Tarima",
@@ -131,7 +132,6 @@ async function mandarDossier(datos: Record<string, any>) {
         </div>
       `,
     });
-    return true;
   } catch (error) {
     console.error("No se pudo mandar el dossier:", error);
     return false;
@@ -146,7 +146,7 @@ async function avisarALaAcademia(datos: Record<string, any>) {
   const cuando = etiquetaDe(CUANDO_COMPITES, datos.competeWhen);
 
   try {
-    await resend.emails.send({
+    await enviarCorreo({
       from: "The Heels <soporte@posingtheheels.com>",
       to: destinatario,
       replyTo: datos.email,

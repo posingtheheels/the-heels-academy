@@ -180,7 +180,7 @@ export async function POST(req: NextRequest) {
 
     // 4. Send Email Notification to Instructor (Async - don't block response)
       try {
-        const { resend } = await import("@/lib/resend");
+        const { enviarCorreo } = await import("@/lib/resend");
         const { syncBookingToGoogleCalendar } = await import("@/lib/google-calendar");
         
         const date = new Date(booking.dateTime);
@@ -195,7 +195,7 @@ export async function POST(req: NextRequest) {
 
         // Send Email and Sync Calendar in parallel
         await Promise.allSettled([
-          resend.emails.send({
+          enviarCorreo({
             from: "The Heels Academy <notifications@posingtheheels.com>",
             to: "posingtheheels@gmail.com",
             subject: `Nueva Reserva: ${session.user.name}`,
@@ -215,7 +215,7 @@ export async function POST(req: NextRequest) {
               </div>
             `,
           }),
-          resend.emails.send({
+          enviarCorreo({
             from: "The Heels Academy <soporte@posingtheheels.com>",
             to: session.user.email,
             subject: `✅ Reserva Confirmada: Clase de Posing`,

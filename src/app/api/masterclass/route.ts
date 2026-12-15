@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { permitirPorIp } from "@/lib/rate-limit";
 import { escaparHtml } from "@/lib/html-escape";
 import { normalizarEmail, pareceEmail } from "@/lib/email-normalize";
-import { resend } from "@/lib/resend";
+import { enviarCorreo } from "@/lib/resend";
 import {
   MASTERCLASS,
   FEDERACIONES,
@@ -137,7 +137,7 @@ async function confirmarALaAtleta(datos: Record<string, any>) {
   const nombre = escaparHtml(datos.name.split(" ")[0]);
 
   try {
-    await resend.emails.send({
+    await enviarCorreo({
       from: "The Heels <soporte@posingtheheels.com>",
       to: datos.email,
       subject: `Estás dentro — ${MASTERCLASS.fechaTexto} a las ${MASTERCLASS.hora}`,
@@ -199,7 +199,7 @@ async function avisarALaAcademia(datos: Record<string, any>) {
     `<td style="padding:5px 0;text-align:right;font-weight:600;color:#333;">${escaparHtml(valor)}</td></tr>`;
 
   try {
-    await resend.emails.send({
+    await enviarCorreo({
       from: "Masterclass The Heels <soporte@posingtheheels.com>",
       to: destinatario,
       replyTo: datos.email,

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
-import { resend } from "@/lib/resend";
+import { enviarCorreo } from "@/lib/resend";
 
 // ADMIN: Add or get logs for a specific user
 export async function POST(req: Request) {
@@ -67,7 +67,7 @@ export async function POST(req: Request) {
           </div>
         `;
 
-        await resend.emails.send({
+        await enviarCorreo({
           from: 'Academia The Heels <soporte@posingtheheels.com>',
           to: user.email,
           subject: `✨ Nuevo registro de evolución: ${title}`,

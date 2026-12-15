@@ -3,7 +3,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { permitirPorIp } from "@/lib/rate-limit";
 import { escaparHtml } from "@/lib/html-escape";
-import { resend } from "@/lib/resend";
+import { enviarCorreo } from "@/lib/resend";
 import {
   VALORACIONES,
   CAMPOS_TEXTO,
@@ -163,7 +163,7 @@ async function avisarPorEmail(datos: Record<string, any>) {
     .join("");
 
   try {
-    await resend.emails.send({
+    await enviarCorreo({
       from: "Encuestas The Heels <soporte@posingtheheels.com>",
       to: destinatario,
       subject: `⭐ Nueva encuesta de ${escaparHtml(nombre)}${adjuntos(datos)}`,

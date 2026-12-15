@@ -70,9 +70,9 @@ export async function POST(req: NextRequest) {
     });
 
     try {
-      const { resend } = await import("@/lib/resend");
+      const { enviarCorreo } = await import("@/lib/resend");
       await Promise.allSettled([
-        resend.emails.send({
+        enviarCorreo({
           from: "The Heels Academy <notificaciones@posingtheheels.com>",
           to: "posingtheheels@gmail.com",
           subject: `👤 Nueva alumna registrada: ${escaparHtml(user.name)}`,
@@ -92,7 +92,7 @@ export async function POST(req: NextRequest) {
             </div>
           `,
         }),
-        resend.emails.send({
+        enviarCorreo({
           from: "The Heels Academy <soporte@posingtheheels.com>",
           to: user.email,
           subject: `¡Bienvenida a The Heels Academy! 👠`,

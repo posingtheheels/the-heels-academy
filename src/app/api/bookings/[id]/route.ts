@@ -138,15 +138,15 @@ export async function PATCH(
         timeZone: "Europe/Madrid"
       }).format(date);
       
-      import("@/lib/resend").then(({ resend }) => {
+      import("@/lib/resend").then(({ enviarCorreo }) => {
         Promise.allSettled([
-          resend.emails.send({
+          enviarCorreo({
             from: "The Heels Academy <notificaciones@posingtheheels.com>",
             to: "posingtheheels@gmail.com",
             subject: `❌ Reserva Cancelada: ${booking.user?.name}`,
             html: `<p><strong>${booking.user?.name}</strong> ha cancelado la reserva del <strong>${formattedDate} (Hora España)</strong>.</p><p>Ese hueco ahora vuelve a estar libre y disponible en el calendario.</p>`,
           }),
-          resend.emails.send({
+          enviarCorreo({
             from: "The Heels Academy <soporte@posingtheheels.com>",
             to: booking.user?.email || "",
             subject: `Tu reserva ha sido cancelada`,
@@ -218,8 +218,8 @@ export async function PATCH(
        // Background task: delete from Google Calendar if cancelled
        if (status === "CANCELADA") {
           const formattedDate = new Date(booking.dateTime).toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
-          import("@/lib/resend").then(({ resend }) => {
-             resend.emails.send({
+          import("@/lib/resend").then(({ enviarCorreo }) => {
+             enviarCorreo({
                 from: "The Heels Academy <soporte@posingtheheels.com>",
                 to: booking.user?.email || "",
                 subject: `Aviso: Tu clase ha sido cancelada`,
