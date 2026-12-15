@@ -3,6 +3,7 @@ import Link from "next/link";
 import { stripe } from "@/lib/stripe";
 import { REFERENCIAS, CADUCIDAD } from "@/lib/regalo";
 import { codigoDeSesion } from "@/lib/vale-codigo";
+import { CONTACTO, enlaceWhatsapp } from "@/lib/contacto";
 import BotonImprimir from "@/components/regalo/BotonImprimir";
 
 /**
@@ -89,8 +90,9 @@ export default async function ValePage({
             Ya tienes su regalo
           </h1>
           <p className="text-sm text-charcoal-light mt-3 leading-relaxed">
-            Guárdalo o mándaselo cuando quieras. Te lo mando también por email,
-            en PDF, en cuanto lo prepare.
+            <strong className="text-charcoal">Esto es el vale.</strong> Guárdalo,
+            imprímelo o mándaselo tal cual: lleva su nombre, tu mensaje y el
+            código con el que lo canjea.
           </p>
         </div>
 
@@ -147,8 +149,9 @@ export default async function ValePage({
 
             <p className="text-xs text-charcoal-lighter mt-6 leading-relaxed">
               Para canjearlo, escribe a{" "}
-              <span className="text-charcoal">soporte@posingtheheels.com</span>{" "}
-              con este código. Válido hasta el {CADUCIDAD}.
+              <span className="text-charcoal">{CONTACTO.email}</span>
+              {CONTACTO.whatsapp ? " o por WhatsApp" : ""} con este código.
+              Válido hasta el {CADUCIDAD}.
             </p>
           </div>
         </div>
@@ -160,10 +163,38 @@ export default async function ValePage({
           </Link>
         </div>
 
-        <p className="text-xs text-charcoal-lighter text-center mt-6 leading-relaxed print:hidden">
-          ¿Prefieres dárselo en papel? Imprime esta página. Y si quieres
-          cambiar algo del vale, respóndeme al correo del pago y lo rehago.
-        </p>
+        {/*
+          Quien acaba de pagarle noventa euros a alguien que no conoce necesita
+          ver dónde escribir. Antes esto no estaba en ninguna parte.
+        */}
+        <div className="card-flat mt-8 text-center print:hidden">
+          <p className="text-xs tracking-[0.2em] uppercase text-charcoal-lighter">
+            ¿Alguna duda?
+          </p>
+          <p className="text-sm text-charcoal-light mt-3 leading-relaxed">
+            Escríbeme y te contesto yo. Si quieres el vale en PDF, cambiar el
+            mensaje o preguntarme cualquier cosa, por aquí:
+          </p>
+
+          <div className="flex flex-wrap gap-3 justify-center mt-5">
+            {enlaceWhatsapp(`Hola Alejandra, te escribo por el vale ${codigo}`) && (
+              <a
+                href={enlaceWhatsapp(`Hola Alejandra, te escribo por el vale ${codigo}`)}
+                target="_blank"
+                rel="noopener"
+                className="btn-secondary"
+              >
+                WhatsApp
+              </a>
+            )}
+            <a
+              href={`mailto:${CONTACTO.email}?subject=${encodeURIComponent("Vale " + codigo)}`}
+              className="btn-secondary"
+            >
+              {CONTACTO.email}
+            </a>
+          </div>
+        </div>
       </div>
     </main>
   );

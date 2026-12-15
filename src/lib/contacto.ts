@@ -1,0 +1,24 @@
+/**
+ * Por dónde te pueden escribir.
+ *
+ * El correo es fijo. El WhatsApp va en variable de entorno y no en el código
+ * porque este repositorio es público: el número acaba siendo visible en la web
+ * igualmente, pero una cosa es estar en una página y otra estar en GitHub, que
+ * es de donde los rascadores sacan las listas.
+ *
+ * Mientras no esté puesta, el botón de WhatsApp sencillamente no aparece. Es el
+ * mismo criterio que con los enlaces de pago: antes no enseñar algo que
+ * enseñarlo roto.
+ */
+
+export const CONTACTO = {
+  email: "soporte@posingtheheels.com",
+  /** Sólo dígitos y con prefijo de país, como lo quiere wa.me. Ej.: 34600111222 */
+  whatsapp: process.env.WHATSAPP_CONTACTO?.replace(/\D/g, "") || "",
+};
+
+/** El enlace de WhatsApp con el mensaje ya escrito. Vacío si no hay número. */
+export function enlaceWhatsapp(mensaje: string): string {
+  if (!CONTACTO.whatsapp) return "";
+  return `https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+}
