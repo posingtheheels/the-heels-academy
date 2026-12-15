@@ -18,6 +18,17 @@ export const CONTACTO = {
   whatsapp: process.env.WHATSAPP_CONTACTO?.replace(/\D/g, "") || "",
 };
 
+/**
+ * El número tal y como se lee: +34 604 549 318.
+ *
+ * En pantalla hay botón y da igual, pero en el vale impreso "o por WhatsApp"
+ * sin número no sirve de nada: nadie puede pulsar un papel.
+ */
+export const WHATSAPP_LEGIBLE = CONTACTO.whatsapp
+  ? "+" +
+    CONTACTO.whatsapp.replace(/^(\d{2})(\d{3})(\d{3})(\d{3})$/, "$1 $2 $3 $4")
+  : "";
+
 /** El enlace de WhatsApp con el mensaje ya escrito. Vacío si no hay número. */
 export function enlaceWhatsapp(mensaje: string): string {
   if (!CONTACTO.whatsapp) return "";

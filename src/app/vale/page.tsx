@@ -3,7 +3,7 @@ import Link from "next/link";
 import { stripe } from "@/lib/stripe";
 import { REFERENCIAS, CADUCIDAD } from "@/lib/regalo";
 import { codigoDeSesion } from "@/lib/vale-codigo";
-import { CONTACTO, enlaceWhatsapp } from "@/lib/contacto";
+import { CONTACTO, enlaceWhatsapp, WHATSAPP_LEGIBLE } from "@/lib/contacto";
 import BotonImprimir from "@/components/regalo/BotonImprimir";
 
 /**
@@ -80,7 +80,10 @@ export default async function ValePage({
   const codigo = codigoDeSesion(sesion.id);
 
   return (
-    <main className="min-h-screen bg-blush-50 py-10 px-5 print:bg-white print:py-0">
+    <main
+      className="min-h-screen bg-blush-50 py-10 px-5 print:bg-white print:py-0
+                 print:flex print:items-center print:justify-center"
+    >
       <div className="max-w-xl mx-auto">
         <div className="text-center mb-7 print:hidden">
           <p className="text-xs tracking-[0.25em] uppercase text-charcoal-lighter">
@@ -107,7 +110,7 @@ export default async function ValePage({
             </p>
           </div>
 
-          <div className="px-8 py-9 text-center">
+          <div className="px-8 py-9 text-center print:px-10 print:py-12">
             <p className="text-xs tracking-[0.25em] uppercase text-charcoal-lighter">
               Para
             </p>
@@ -147,11 +150,26 @@ export default async function ValePage({
               </p>
             </div>
 
-            <p className="text-xs text-charcoal-lighter mt-6 leading-relaxed">
-              Para canjearlo, escribe a{" "}
+            <div className="h-px bg-blush-100 mt-9 mb-6" />
+
+            <p className="text-xs text-charcoal-lighter leading-relaxed">
+              Para canjearlo, escribe con este código a{" "}
               <span className="text-charcoal">{CONTACTO.email}</span>
-              {CONTACTO.whatsapp ? " o por WhatsApp" : ""} con este código.
-              Válido hasta el {CADUCIDAD}.
+              {WHATSAPP_LEGIBLE ? (
+                <>
+                  {" "}
+                  o al WhatsApp{" "}
+                  <span className="text-charcoal whitespace-nowrap">
+                    {WHATSAPP_LEGIBLE}
+                  </span>
+                </>
+              ) : null}
+              . Válido hasta el {CADUCIDAD}.
+            </p>
+
+            {/* Sólo en papel: una hoja suelta sin marca no parece de nadie. */}
+            <p className="hidden print:block text-[10px] tracking-[0.25em] uppercase text-charcoal-lighter mt-10">
+              The Heels · Alejandra Sanchis · posingtheheels.com
             </p>
           </div>
         </div>
