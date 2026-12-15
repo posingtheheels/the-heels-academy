@@ -53,8 +53,10 @@ function plantilla(cuerpo, aviso) {
   return `
 <div style="font-family:sans-serif;max-width:560px;margin:0 auto;padding:28px;color:#4A4A4A;line-height:1.6;">
   ${aviso || ""}
-  <p style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#999;margin:0;">Posing</p>
-  <p style="font-family:Georgia,serif;font-size:20px;font-weight:bold;letter-spacing:.1em;color:#2D2D2D;margin:4px 0 28px;">THE HEELS</p>
+  <!-- El logo de verdad. Va con alt porque muchos clientes no cargan imagenes
+       hasta que el lector lo pide: si no sale, se lee igual quien escribe. -->
+  <img src="https://www.posingtheheels.com/icons/icon-512x512.png" alt="Posing · The Heels"
+       width="104" height="104" style="display:block;width:104px;height:104px;border:0;margin:0 0 24px;" />
   ${cuerpo}
   <p style="margin-top:28px;">Alejandra</p>
   <hr style="border:none;border-top:1px solid #eee;margin:28px 0 14px;" />
