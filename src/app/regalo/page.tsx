@@ -7,6 +7,7 @@ import {
   CADUCIDAD,
   MOMENTOS_DE_ENTREGA,
 } from "@/lib/regalo";
+import { CONTACTO, enlaceWhatsapp } from "@/lib/contacto";
 
 export const metadata: Metadata = {
   title: "Regala posing | The Heels",
@@ -270,6 +271,44 @@ export default function RegaloPage() {
               devuelve el importe íntegro.
             </li>
           </ul>
+        </div>
+      </section>
+
+      {/*
+        Antes de pagar es cuando más dudas hay —cuál le encaja, si sirve para
+        alguien que no ha competido nunca— y no había forma de preguntarlas.
+      */}
+      <section className="section-sm bg-blush-50">
+        <div className="container-app max-w-xl text-center">
+          <p className="text-xs tracking-[0.25em] uppercase text-charcoal-lighter">
+            ¿No sabes cuál elegir?
+          </p>
+          <h2 className="font-heading text-2xl text-charcoal mt-3">
+            Pregúntame y te digo
+          </h2>
+          <p className="text-sm text-charcoal-light mt-3 leading-relaxed">
+            Cuéntame en qué punto está ella —si compite, si ha competido alguna
+            vez, cuándo— y te digo cuál le encaja. Contesto yo.
+          </p>
+
+          <div className="flex flex-wrap gap-3 justify-center mt-7">
+            {enlaceWhatsapp("Hola Alejandra, quiero regalar posing y no sé cuál elegir") && (
+              <a
+                href={enlaceWhatsapp("Hola Alejandra, quiero regalar posing y no sé cuál elegir")}
+                target="_blank"
+                rel="noopener"
+                className="btn-primary"
+              >
+                Escríbeme por WhatsApp
+              </a>
+            )}
+            <a
+              href={`mailto:${CONTACTO.email}?subject=${encodeURIComponent("Regalar posing")}`}
+              className="btn-secondary"
+            >
+              {CONTACTO.email}
+            </a>
+          </div>
         </div>
       </section>
 

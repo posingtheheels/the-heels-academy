@@ -1,4 +1,5 @@
 import { Resend } from "resend";
+import { CONTACTO } from "./contacto";
 
 export const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -23,8 +24,19 @@ export async function enviarCorreo(
 ): Promise<boolean> {
   const asunto = (opciones as { subject?: string })?.subject ?? "(sin asunto)";
 
+  /*
+   * Las respuestas, al correo que de verdad se lee.
+   *
+   * Todo sale desde soporte@posingtheheels.com, pero el dominio no tiene
+   * registros MX: no recibe correo. Varios de estos mensajes dicen
+   * "respóndeme a este correo", así que sin esto las respuestas rebotan.
+   * Quien llama puede poner el suyo y manda el suyo: el aviso del dossier
+   * pone el de la alumna para poder contestarle directamente.
+   */
+  const conRespuesta = { replyTo: CONTACTO.email, ...opciones };
+
   try {
-    const { error } = await resend.emails.send(opciones);
+    const { error } = await resend.emails.send(conRespuesta);
     if (error) {
       console.error(`Resend rechazó «${asunto}»: ${error.message}`);
       return false;
