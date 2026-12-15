@@ -15,6 +15,7 @@
  */
 
 require("dotenv").config();
+const fs = require("fs");
 const { PrismaClient } = require("@prisma/client");
 const { Resend } = require("resend");
 
@@ -55,8 +56,8 @@ function plantilla(cuerpo, aviso) {
   ${aviso || ""}
   <!-- El logo de verdad. Va con alt porque muchos clientes no cargan imagenes
        hasta que el lector lo pide: si no sale, se lee igual quien escribe. -->
-  <img src="https://www.posingtheheels.com/icons/icon-512x512.png" alt="Posing · The Heels"
-       width="104" height="104" style="display:block;width:104px;height:104px;border:0;margin:0 0 24px;" />
+  <img src="https://www.posingtheheels.com/logo-correo.png" alt="Posing · The Heels"
+       width="88" height="120" style="display:block;width:88px;height:120px;border:0;margin:0 0 26px;" />
   ${cuerpo}
   <p style="margin-top:28px;">Alejandra</p>
   <hr style="border:none;border-top:1px solid #eee;margin:28px 0 14px;" />
@@ -67,13 +68,61 @@ function plantilla(cuerpo, aviso) {
 </div>`;
 }
 
-/** Un botón, que es lo único que tiene que pulsar. */
+/** Un botón. Es lo único que tiene que pulsar. */
 const boton = (texto, url) => `
-  <p style="margin:28px 0;">
-    <a href="${url}" style="display:inline-block;background:#F8C8DC;color:#2D2D2D;text-decoration:none;
-       padding:14px 28px;border-radius:999px;font-weight:600;font-size:14px;
-       letter-spacing:.08em;text-transform:uppercase;">${texto}</a>
-  </p>`;
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0;">
+    <tr><td style="background:#B8436F;border-radius:999px;">
+      <a href="${url}" style="display:inline-block;color:#ffffff;text-decoration:none;
+         padding:15px 32px;font-size:14px;font-weight:600;letter-spacing:.08em;
+         text-transform:uppercase;">${texto}</a>
+    </td></tr>
+  </table>`;
+
+/**
+ * Tres cifras en fila.
+ *
+ * En tabla y no en flex: Outlook no entiende flex, y es justo el cliente donde
+ * un descuadre se ve mas.
+ */
+const cifras = (filas) => `
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0;">
+    <tr>
+      ${filas
+        .map(
+          (f) => `<td align="center" valign="top" style="background:#FFF5F7;border-radius:12px;padding:18px 8px;">
+        <div style="font-family:Georgia,serif;font-size:32px;line-height:1;color:#B8436F;">${f.n}</div>
+        <div style="font-size:12px;line-height:1.4;color:#6B6B6B;margin-top:7px;">${f.t}</div>
+      </td>`
+        )
+        .join('<td width="10" style="width:10px;"></td>')}
+    </tr>
+  </table>`;
+
+/** Lo que incluye: una linea por cosa, con su marca. Se escanea sin leer. */
+const puntos = (lineas) => `
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:18px 0 26px;">
+    ${lineas
+      .map(
+        (p) => `<tr>
+      <td width="24" valign="top" style="width:24px;color:#F0A5C0;font-size:15px;line-height:1.55;padding:5px 0;">✦</td>
+      <td style="font-size:15px;line-height:1.55;color:#4A4A4A;padding:5px 0;">${p}</td>
+    </tr>`
+      )
+      .join("")}
+  </table>`;
+
+/** Una caja para lo que no se puede pasar por alto: fechas, precio, plazas. */
+const caja = (rotulo, texto) => `
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0;">
+    <tr><td style="background:#FFF5F7;border-left:3px solid #F0A5C0;border-radius:4px;padding:18px 20px;">
+      <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#B8436F;">${rotulo}</div>
+      <div style="font-size:15px;line-height:1.55;color:#4A4A4A;margin-top:7px;">${texto}</div>
+    </td></tr>
+  </table>`;
+
+/** El rotulillo que separa secciones. */
+const rotulo = (texto) =>
+  `<p style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#999;margin:30px 0 0;">${texto}</p>`;
 
 /**
  * Las tres listas.
@@ -98,37 +147,38 @@ const LISTAS = {
     cuerpo: (nombre) => `
       <p>Hola ${nombre || "de nuevo"},</p>
 
-      <p>Te escribo para contarte algo que llevo meses montando y que no he
-      anunciado todavía: <strong>Camino a la Tarima</strong>, un programa de doce
-      semanas para llegar a tu competición con el posing resuelto.</p>
+      <p style="font-size:18px;line-height:1.45;color:#2D2D2D;">Llevo meses
+      montando <strong>Camino a la Tarima</strong> y todavía no lo he anunciado.
+      Doce semanas para llegar a tu competición con el posing resuelto.</p>
 
-      <p>No son clases sueltas. Son doce semanas seguidas, de principio a fin de
-      tu preparación:</p>
+      ${cifras([
+        { n: "12", t: "semanas seguidas" },
+        { n: "16,5", t: "horas en directo" },
+        { n: "8", t: "plazas por grupo" },
+      ])}
 
-      <ul style="padding-left:18px;margin:16px 0;">
-        <li>Una sesión en directo conmigo cada viernes, de 75 minutos. Todas
-            quedan grabadas, por si un viernes no puedes.</li>
-        <li>Una sesión individual de 30 minutos al mes, sólo tuya.</li>
-        <li>Tu ensayo grabado y devuelto corregido cada semana.</li>
-        <li>Tu rutina individual, diseñada contigo.</li>
-        <li>En la semana 9, un simulacro de juzgamiento puntuado con la misma
-            hoja de nueve apartados con la que te puntúa un juez.</li>
-      </ul>
+      ${rotulo("Qué hay dentro")}
+      ${puntos([
+        "Una sesión en directo conmigo cada viernes, de 75 minutos. Todas quedan grabadas.",
+        "Una individual de 30 minutos al mes, sólo tuya.",
+        "Tu ensayo grabado y devuelto corregido cada semana.",
+        "Tu rutina individual, diseñada contigo.",
+        "Simulacro de juzgamiento en la semana 9, con la hoja del juez.",
+      ])}
 
-      <p><strong>Ocho atletas por grupo. Ni una más</strong>, porque con nueve ya
-      no puedo corregir a cada una por su nombre. El primer grupo empieza el
-      viernes 29 de enero y termina el 16 de abril.</p>
+      ${caja(
+        "El primer grupo",
+        "Del viernes 29 de enero al 16 de abril. Ocho atletas, ni una más: con nueve ya no puedo corregir a cada una por su nombre. 249 € de una vez, o 89 € al mes."
+      )}
 
-      <p>Lo he puesto todo en un dossier de seis páginas: las doce semanas fase
-      por fase, qué incluye, qué no es, cuánto cuesta y las preguntas que más me
-      hacéis. Te lo mando al correo.</p>
+      <p>Lo he puesto todo en un dossier de seis páginas. Te lo mando al correo
+      y lo lees con calma.</p>
 
       ${boton("Quiero el dossier", DOSSIER)}
 
-      <p>Y si ya lo tienes claro y prefieres saltártelo, la ficha son diez
-      minutos y luego hablamos quince: <a href="${FICHA}" style="color:#B8436F;">${FICHA}</a></p>
-
-      <p>Cualquier duda, respóndeme a este correo. Lo leo yo.</p>`,
+      <p style="font-size:13px;color:#6B6B6B;">¿Ya lo tienes claro? La ficha son
+      diez minutos y luego hablamos quince:
+      <a href="${FICHA}" style="color:#B8436F;">rellenarla aquí</a>.</p>`,
   },
 
   // ── 2. Quien pidió el dossier y no ha hecho nada más ──
@@ -146,25 +196,27 @@ const LISTAS = {
     cuerpo: (nombre) => `
       <p>Hola ${nombre || ""},</p>
 
-      <p>Hace unos días me pediste el dossier de Camino a la Tarima y quería
-      preguntarte una cosa, sin venderte nada: <strong>¿lo pudiste leer?</strong></p>
+      <p style="font-size:18px;line-height:1.45;color:#2D2D2D;">Te mandé el
+      dossier de Camino a la Tarima hace unos días y quería preguntarte una cosa,
+      sin venderte nada: <strong>¿lo pudiste leer?</strong></p>
 
-      <p>Si algo no quedó claro —cuánto tiempo hay que echarle, si te encaja con
-      tu preparador, si tiene sentido en tu caso— dímelo respondiendo a este
-      correo. Lo leo yo y te contesto yo.</p>
-
-      <p>Y si no te acuerdas de dónde lo guardaste, aquí lo tienes otra vez:</p>
+      <p>Si algo no te quedó claro —el tiempo que hay que echarle, si encaja con
+      tu preparador, si tiene sentido en tu caso— respóndeme a este correo. Lo
+      leo yo y te contesto yo.</p>
 
       ${boton("Volver a abrir el dossier", DOSSIER)}
 
-      <p>Una cosa que me preguntáis mucho: <strong>no hace falta tener fecha de
-      competición</strong>. Si todavía no la tienes, o si no has competido nunca,
-      esto te sirve igual. Sostener una pose, andar en tacones y mirar a un juez
-      no caduca: se aprende una vez y lo tienes para cuando te toque.</p>
+      ${caja(
+        "Por si te lo estabas preguntando",
+        "No hace falta tener fecha de competición. Si todavía no la tienes, o si no has competido nunca, esto te sirve igual: sostener una pose, andar en tacones y mirar a un juez no caduca."
+      )}
 
-      <p>Si después de leerlo te encaja, el siguiente paso es la ficha. Son diez
-      minutos, me mandas un vídeo de tu posing de ahora y luego hablamos quince.
-      No compromete a nada, y si veo que no te encaja te lo digo yo misma.</p>
+      ${rotulo("Si te encaja, el siguiente paso")}
+      ${puntos([
+        "Rellenas la ficha: diez minutos y un vídeo de tu posing de ahora.",
+        "Hablamos quince minutos y te digo tres cosas concretas que veo.",
+        "Si no te encaja, te lo digo yo misma.",
+      ])}
 
       ${boton("Rellenar la ficha", FICHA)}`,
   },
@@ -184,20 +236,24 @@ const LISTAS = {
     cuerpo: (nombre) => `
       <p>Hola ${nombre || ""},</p>
 
-      <p>Tengo tu ficha y he visto tu vídeo. Vamos con el siguiente paso, que es
-      la llamada de quince minutos.</p>
+      <p style="font-size:18px;line-height:1.45;color:#2D2D2D;">Tengo tu ficha y
+      he visto tu vídeo. Vamos con la llamada de quince minutos.</p>
 
-      <p>En esa llamada hago tres cosas: te digo <strong>tres cosas concretas</strong>
-      que veo en tu posing ahora mismo, te sitúo en el grupo que te corresponde
-      por nivel, y te cuento cómo irían tus doce semanas. Y si veo que el
-      programa no es lo que necesitas, te lo digo y te oriento igual.</p>
+      ${rotulo("Qué pasa en esa llamada")}
+      ${puntos([
+        "Te digo tres cosas concretas que veo en tu posing ahora mismo.",
+        "Te sitúo en el grupo que te toca por nivel.",
+        "Te cuento cómo irían tus doce semanas.",
+        "Y si veo que el programa no es lo que necesitas, te lo digo y te oriento igual.",
+      ])}
 
-      <p>Respóndeme a este correo con <strong>dos o tres franjas</strong> en las
-      que te venga bien esta semana o la siguiente, y lo cerramos.</p>
+      <p><strong>Respóndeme con dos o tres franjas</strong> en las que te venga
+      bien esta semana o la siguiente, y lo cerramos.</p>
 
-      <p>Te recuerdo una cosa que ya viste en la ficha: las plazas se reservan
-      por <strong>orden de pago, no de solicitud</strong>, y son ocho por grupo.
-      No es una frase de venta: es cómo funciona.</p>
+      ${caja(
+        "Para que lo tengas en cuenta",
+        "Las plazas se reservan por orden de pago, no de solicitud, y son ocho por grupo. No es una frase de venta: es cómo funciona."
+      )}
 
       <p>Nos vemos en la llamada.</p>`,
   },
@@ -223,10 +279,19 @@ const LISTAS = {
   console.log("Serían:  " + destinatarias.length + " destinatarias");
   console.log("");
 
-  if (!args.a && !args.enviar) {
+  if (!args.a && !args.enviar && !args.guardar) {
     destinatarias.slice(0, 60).forEach((d) => console.log("  " + d.email + "  " + (d.nombre || "")));
     console.log("");
     console.log("No he mandado nada. Añade --a <correo> para una prueba, o --enviar para hacerlo de verdad.");
+    await prisma.$disconnect();
+    return;
+  }
+
+  // --guardar <ruta>: vuelca el HTML a un fichero y no manda nada. Sirve para
+  // verlo en el navegador antes de que lo vea nadie mas.
+  if (args.guardar) {
+    fs.writeFileSync(String(args.guardar), plantilla(lista.cuerpo("Alejandra")));
+    console.log("HTML guardado en " + args.guardar);
     await prisma.$disconnect();
     return;
   }
