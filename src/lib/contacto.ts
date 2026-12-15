@@ -12,7 +12,8 @@
  */
 
 export const CONTACTO = {
-  email: "soporte@posingtheheels.com",
+  /** El que ella lee. soporte@ es solo el remitente desde el que sale el correo. */
+  email: "posingtheheels@gmail.com",
   /** Sólo dígitos y con prefijo de país, como lo quiere wa.me. Ej.: 34600111222 */
   whatsapp: process.env.WHATSAPP_CONTACTO?.replace(/\D/g, "") || "",
 };
