@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { CheckCircle, Send } from "lucide-react";
+import { eventoMeta } from "@/lib/meta-pixel";
 import {
   MASTERCLASS,
   FEDERACIONES,
@@ -56,6 +57,7 @@ export default function FormularioInscripcion() {
       const cuerpo = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(cuerpo.error || "No se ha podido guardar tu plaza.");
 
+      eventoMeta("CompleteRegistration", { content_name: "Masterclass" });
       setEstado("enviado");
     } catch (err: any) {
       setError(err.message);
