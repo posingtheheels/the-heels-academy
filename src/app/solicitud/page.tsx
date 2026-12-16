@@ -20,13 +20,13 @@ const PASOS = [
     icon: ClipboardList,
     titulo: "Rellenas la ficha",
     texto:
-      "Diez minutos. Tu federación, tu categoría, tu fecha de competición y un vídeo de tu posing actual.",
+      "Diez minutos. Tu federación, tu categoría y tu fecha de competición. Y si quieres, un vídeo de tu posing actual.",
   },
   {
     icon: Phone,
     titulo: "Hablamos quince minutos",
     texto:
-      "Te digo tres cosas concretas que veo en tu vídeo y te sitúo en el grupo de tu nivel.",
+      "Te cuento por dónde empezaría contigo y te sitúo en el grupo de tu nivel.",
   },
   {
     icon: CreditCard,

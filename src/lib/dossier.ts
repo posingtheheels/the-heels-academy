@@ -38,7 +38,7 @@ export const DOSSIER = {
    * porque la PWA precachea el PDF: sin esto, quien ya lo había abierto seguía
    * viendo la versión vieja después de corregir el documento.
    */
-  version: "947ce4a801ef",
+  version: "09c6a85c2d75",
 
   titulo: "El programa, por dentro",
   promesa:

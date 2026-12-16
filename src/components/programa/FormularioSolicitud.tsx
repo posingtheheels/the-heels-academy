@@ -35,7 +35,7 @@ const VIDEOS: { campo: CampoVideo; titulo: string; ayuda: string }[] = [
     campo: "videoPath",
     titulo: "Tu posing actual",
     ayuda:
-      "Frontal, perfil y espalda, en tacones. Máximo 2 minutos. No tiene que estar bien: es el punto de partida.",
+      "Frontal, perfil y espalda, en tacones. Máximo 2 minutos. No tiene que estar bien: es el punto de partida. Opcional.",
   },
   {
     campo: "competitionVideoPath",
@@ -125,13 +125,6 @@ export default function FormularioSolicitud() {
 
   const enviar = async (e: React.FormEvent) => {
     e.preventDefault();
-
-    if (!datos.videoPath) {
-      setError(
-        "Falta el vídeo de tu posing actual. Es lo que miro para prepararte la llamada."
-      );
-      return;
-    }
 
     setEstado("enviando");
     setError("");
@@ -371,15 +364,12 @@ export default function FormularioSolicitud() {
       {/* Vídeos */}
       <Bloque
         titulo="Tus vídeos"
-        ayuda="Es lo que miro antes de la llamada. Sin esto no puedo decirte nada concreto."
+        ayuda="Los dos son opcionales. Si los subes, los miro antes de la llamada y te puedo decir cosas concretas desde el primer minuto."
       >
         {VIDEOS.map((v) => (
           <div key={v.campo}>
             <p className="input-label">
               {v.titulo}
-              {v.campo === "videoPath" && (
-                <span className="text-blush-600"> · obligatorio</span>
-              )}
             </p>
             <label
               className={`flex items-center gap-3 px-4 py-4 rounded-xl border cursor-pointer
