@@ -20,9 +20,16 @@ const { PrismaClient } = require("@prisma/client");
 const { Resend } = require("resend");
 
 const REMITENTE = "Alejandra · The Heels <soporte@posingtheheels.com>";
+/**
+ * Adónde van las respuestas. posingtheheels.com no tiene MX: sin esto, quien
+ * pulsa «Responder» le escribe a soporte@ y el correo rebota. Es el mismo que
+ * CONTACTO.email en src/lib/contacto.ts.
+ */
+const RESPONDER_A = "posingtheheels@gmail.com";
 const SITIO = (process.env.SITIO_URL || "https://www.posingtheheels.com").replace(/\/$/, "");
 const DOSSIER = SITIO + "/programa";
 const FICHA = SITIO + "/solicitud";
+const CARTA = SITIO + "/regalo/carta-reyes.pdf";
 const LISTA_DOSSIER = "dossier-camino-a-la-tarima";
 
 /** --clave valor, y también --clave=valor. */
@@ -50,20 +57,21 @@ const escapar = (s) =>
 const primerNombre = (n) => escapar(String(n || "").trim().split(/\s+/)[0] || "");
 
 /** Marco común: cabecera de marca, cuerpo y pie con la baja. */
-function plantilla(cuerpo, aviso) {
+/** sinLogo: para el correo que lleva la marca dentro de su propia cabecera. */
+function plantilla(cuerpo, aviso, sinLogo) {
   return `
 <div style="font-family:sans-serif;max-width:560px;margin:0 auto;padding:28px;color:#4A4A4A;line-height:1.6;">
   ${aviso || ""}
   <!-- El logo de verdad. Va con alt porque muchos clientes no cargan imagenes
        hasta que el lector lo pide: si no sale, se lee igual quien escribe. -->
-  <img src="https://www.posingtheheels.com/logo-correo.png" alt="Posing · The Heels"
-       width="88" height="120" style="display:block;width:88px;height:120px;border:0;margin:0 0 26px;" />
+  ${sinLogo ? "" : `<img src="https://www.posingtheheels.com/logo-correo.png" alt="Posing · The Heels"
+       width="88" height="120" style="display:block;width:88px;height:120px;border:0;margin:0 0 26px;" />`}
   ${cuerpo}
   <p style="margin-top:28px;">Alejandra</p>
   <hr style="border:none;border-top:1px solid #eee;margin:28px 0 14px;" />
   <p style="font-size:11px;color:#999;margin:0;">
     Te escribo porque estás en The Heels. Si no quieres más correos como éste,
-    respóndeme y te saco de la lista.
+    escríbeme a posingtheheels@gmail.com y te saco de la lista.
   </p>
 </div>`;
 }
@@ -181,6 +189,155 @@ const LISTAS = {
       <a href="${FICHA}" style="color:#B8436F;">rellenarla aquí</a>.</p>`,
   },
 
+  // ── 1 bis. El recordatorio del de alumnas, dos días después ──
+  // Fuera quien ya pidió el dossier (le ha llegado el suyo) y quien ya ha
+  // mandado la ficha: a ellas preguntarles si lo vieron no tiene sentido.
+  // Cierra adelantando la carta de Reyes, que sale al día siguiente.
+  seguimiento: {
+    que: "Alumnas con cuenta que no han pedido el dossier ni mandado la ficha",
+    asunto: "¿Pudiste ver el programa?",
+    async destinatarias(prisma) {
+      const [usuarias, leads, fichas] = await Promise.all([
+        prisma.user.findMany({
+          where: { role: { not: "ADMIN" } },
+          select: { name: true, email: true },
+        }),
+        prisma.lead.findMany({ where: { edition: LISTA_DOSSIER }, select: { email: true } }),
+        prisma.application.findMany({ select: { email: true } }),
+      ]);
+      const norm = (e) => String(e || "").trim().toLowerCase();
+      const fuera = new Set([...leads, ...fichas].map((f) => norm(f.email)));
+      return usuarias
+        .filter((u) => !fuera.has(norm(u.email)))
+        .map((f) => ({ nombre: f.name, email: f.email }));
+    },
+    cuerpo: (nombre) => `
+      <p>Hola ${nombre || "de nuevo"},</p>
+
+      <p style="font-size:18px;line-height:1.45;color:#2D2D2D;">El martes te
+      conté lo de <strong>Camino a la Tarima</strong>. ¿Pudiste ver el
+      programa?</p>
+
+      <p>Si te quedó alguna duda —si te da tiempo, si encaja con tu preparación,
+      si es para ti aunque todavía no tengas fecha— escríbeme a
+      <a href="mailto:${RESPONDER_A}" style="color:#B8436F;">${RESPONDER_A}</a>.
+      Lo leo yo y te contesto yo.</p>
+
+      ${boton("Ver el dossier", DOSSIER)}
+
+      ${caja(
+        "Y una cosa más",
+        "Tengo algo preparado para ti y para los Reyes Magos. Te lo mando muy pronto: ve pensando qué quieres pedir este año."
+      )}`,
+  },
+
+  // ── 1 ter. La carta a los Reyes, a toda la base ──
+  // Es lo que anunciaba el de seguimiento. Alumnas con cuenta más quien pidió
+  // el dossier sin tenerla: todas son atletas, y a todas les sirve la carta.
+  // El texto sale de docs/carta-reyes.md; los mensajes para reenviarla, de su
+  // sección 2.
+  carta: {
+    que: "Toda la base: alumnas con cuenta y quien pidió el dossier",
+    asunto: "Para que no te regalen otro shaker",
+    // El logo es un PNG con fondo crema: encima de la cabecera oscura se ve
+    // como una caja suelta. La marca va dentro de la cabecera, en texto.
+    sinLogo: true,
+    async destinatarias(prisma) {
+      const [usuarias, leads] = await Promise.all([
+        prisma.user.findMany({
+          where: { role: { not: "ADMIN" } },
+          select: { name: true, email: true },
+        }),
+        prisma.lead.findMany({ where: { edition: LISTA_DOSSIER }, select: { name: true, email: true } }),
+      ]);
+      const norm = (e) => String(e || "").trim().toLowerCase();
+      const vistas = new Set();
+      return [...usuarias, ...leads]
+        // Fuera las cuentas de prueba sin dominio de verdad (hhh@kk).
+        .filter((f) => /@[^@\s]+\.[a-z]{2,}$/i.test(norm(f.email)))
+        .filter((f) => !vistas.has(norm(f.email)) && vistas.add(norm(f.email)))
+        .map((f) => ({ nombre: f.name, email: f.email }));
+    },
+    // Más trabajado que los otros: es el correo de campaña, y tiene que
+    // parecerse al carrusel de la carta. Sin imágenes (no hay ninguna
+    // publicada que sirva), todo en tablas para que aguante Gmail y Outlook.
+    cuerpo: (nombre) => `
+      <!-- Cabecera: el titular del carrusel -->
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 28px;">
+        <tr><td align="center" style="background:#1A1A1A;border-radius:18px;padding:38px 26px 36px;">
+          <div style="font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:rgba(255,255,255,.5);">Posing</div>
+          <div style="font-family:Georgia,'Times New Roman',serif;font-size:20px;letter-spacing:.16em;color:#ffffff;margin-top:4px;">THE HEELS</div>
+          <div style="width:40px;border-top:1px solid rgba(248,200,220,.45);margin:22px auto;font-size:0;line-height:0;">&nbsp;</div>
+          <div style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#F8C8DC;">Carta a los Reyes Magos</div>
+          <div style="font-family:Georgia,'Times New Roman',serif;font-size:34px;line-height:1.15;color:#ffffff;margin-top:16px;">
+            No digas <em style="color:#F8C8DC;">«nada»</em>.</div>
+          <div style="font-size:15px;line-height:1.5;color:rgba(255,255,255,.72);margin-top:12px;">
+            Te he escrito la carta. Solo tienes que reenviarla.</div>
+        </td></tr>
+      </table>
+
+      <p>Hola ${nombre || "de nuevo"},</p>
+
+      <p>Te dije que tenía algo preparado para los Reyes Magos. Aquí está.</p>
+
+      <p>Diciembre tiene un problema. La gente que te quiere, quiere regalarte
+      algo de lo tuyo. No sabe qué. Y acaba pasando esto:</p>
+
+      <!-- Lo que te regalan / lo que querías -->
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:22px 0 26px;">
+        <tr><td style="background:#FFF5F7;border-radius:14px;padding:22px 24px;">
+          <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#999;">Lo que te regalan si dices «nada»</div>
+          <div style="font-size:16px;line-height:1.5;color:#999;margin-top:10px;">
+            ✕&nbsp;&nbsp;El cuarto shaker<br/>
+            ✕&nbsp;&nbsp;Unas mallas que no son tu talla<br/>
+            ✕&nbsp;&nbsp;Un neceser con cosas que no usas</div>
+          <div style="border-top:1px solid #FFD6E0;margin:18px 0 16px;font-size:0;line-height:0;">&nbsp;</div>
+          <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#B8436F;">Lo que querías</div>
+          <div style="font-family:Georgia,'Times New Roman',serif;font-size:21px;line-height:1.35;color:#2D2D2D;margin-top:8px;">
+            <span style="color:#F0A5C0;">✦</span>&nbsp; Que alguien te pague el posing.</div>
+        </td></tr>
+      </table>
+
+      <p style="font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:1.35;color:#2D2D2D;text-align:center;margin:30px 0 4px;">
+        Así que la carta<br/>te la he escrito <em style="color:#B8436F;">yo</em>.</p>
+
+      <!-- El botón, centrado y en una línea -->
+      <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:22px auto 26px;">
+        <tr><td align="center" style="background:#B8436F;border-radius:999px;">
+          <a href="${CARTA}" style="display:inline-block;color:#ffffff;text-decoration:none;
+             padding:16px 34px;font-size:14px;font-weight:600;letter-spacing:.1em;
+             text-transform:uppercase;white-space:nowrap;">Descargar mi carta</a>
+        </td></tr>
+      </table>
+
+      <p>Está hecha para que la reenvíes tal cual a tu pareja, a tu madre o a
+      quien te pregunte estos días qué quieres. Explica qué es el posing a
+      alguien que no tiene ni idea, y lleva tres opciones con precio para que
+      elija: <strong>una clase, un bono de cinco o el programa de doce
+      semanas</strong>.</p>
+
+      <p>No tienes que pedir nada ni dar explicaciones. Solo reenviarla.</p>
+
+      <!-- Las tres frases, como mensajes de chat -->
+      <p style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#999;margin:34px 0 4px;">Y si no sabes con qué frase mandarla</p>
+      ${[
+        ["Para tu pareja", "Oye, que me preguntaste qué quería por Reyes y te dije que nada. Mentira. Te lo he puesto aquí, que explicártelo por teléfono es un lío 😅"],
+        ["Para tu madre o tu padre", "Mamá, esto es lo que hago y esto es lo que quiero por Reyes. Lo he puesto por escrito porque sé que te vas a quedar con la copla mejor leyéndolo que escuchándome a mí."],
+        ["Para el grupo de amigas", "Para quien ande buscando qué regalarme: está aquí, y hay opción de ir a medias 🎁"],
+      ]
+        .map(
+          ([a, t]) => `
+      <div style="font-size:12px;color:#B8436F;font-weight:600;margin:20px 0 6px;">${a}</div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td width="12%" style="width:12%;"></td>
+          <td style="background:#FFECF0;border-radius:18px 18px 4px 18px;padding:14px 18px;font-size:15px;line-height:1.5;color:#2D2D2D;">${t}</td>
+        </tr>
+      </table>`
+        )
+        .join("")}`,
+  },
+
   // ── 2. Quien pidió el dossier y no ha hecho nada más ──
   dossier: {
     que: "Quienes pidieron el dossier",
@@ -197,12 +354,12 @@ const LISTAS = {
       <p>Hola ${nombre || ""},</p>
 
       <p style="font-size:18px;line-height:1.45;color:#2D2D2D;">Te mandé el
-      dossier de Camino a la Tarima hace unos días y quería preguntarte una cosa,
-      sin venderte nada: <strong>¿lo pudiste leer?</strong></p>
+      dossier de Camino a la Tarima hace unos días y quería preguntarte una cosa:
+      <strong>¿lo pudiste leer?</strong></p>
 
       <p>Si algo no te quedó claro —el tiempo que hay que echarle, si encaja con
-      tu preparador, si tiene sentido en tu caso— respóndeme a este correo. Lo
-      leo yo y te contesto yo.</p>
+      tu preparador, si tiene sentido en tu caso— escríbeme a
+      <a href="mailto:posingtheheels@gmail.com" style="color:#B8436F;">posingtheheels@gmail.com</a>. Lo leo yo y te contesto yo.</p>
 
       ${boton("Volver a abrir el dossier", DOSSIER)}
 
@@ -247,8 +404,8 @@ const LISTAS = {
         "Y si veo que el programa no es lo que necesitas, te lo digo y te oriento igual.",
       ])}
 
-      <p><strong>Respóndeme con dos o tres franjas</strong> en las que te venga
-      bien esta semana o la siguiente, y lo cerramos.</p>
+      <p><strong>Escríbeme a <a href="mailto:posingtheheels@gmail.com" style="color:#B8436F;">posingtheheels@gmail.com</a> con dos o tres franjas</strong>
+      en las que te venga bien esta semana o la siguiente, y lo cerramos.</p>
 
       ${caja(
         "Para que lo tengas en cuenta",
@@ -290,7 +447,7 @@ const LISTAS = {
   // --guardar <ruta>: vuelca el HTML a un fichero y no manda nada. Sirve para
   // verlo en el navegador antes de que lo vea nadie mas.
   if (args.guardar) {
-    fs.writeFileSync(String(args.guardar), plantilla(lista.cuerpo("Alejandra")));
+    fs.writeFileSync(String(args.guardar), plantilla(lista.cuerpo("Alejandra"), "", lista.sinLogo));
     console.log("HTML guardado en " + args.guardar);
     await prisma.$disconnect();
     return;
@@ -310,9 +467,10 @@ const LISTAS = {
 
     const r = await resend.emails.send({
       from: REMITENTE,
+      replyTo: RESPONDER_A,
       to: String(args.a),
       subject: lista.asunto,
-      html: plantilla(lista.cuerpo("Alejandra"), aviso),
+      html: plantilla(lista.cuerpo("Alejandra"), aviso, lista.sinLogo),
     });
     console.log(r.error ? "ERROR: " + r.error.message : "Prueba enviada a " + args.a);
     await prisma.$disconnect();
@@ -321,17 +479,30 @@ const LISTAS = {
 
   // El envío de verdad, uno a uno y con pausa: son listas pequeñas y así cada
   // correo lleva su nombre y un fallo no se lleva por delante a las demás.
+  // --programar <fecha ISO>: Resend lo guarda y lo manda él a esa hora, con
+  // el ordenador apagado. Los ids van a scratch/ (fuera del repo) por si hay
+  // que cancelarlos con resend.emails.cancel(id).
+  const programado = typeof args.programar === "string" ? new Date(args.programar) : null;
+  if (args.programar && (!programado || isNaN(programado))) {
+    console.log("--programar necesita una fecha con zona, p. ej. 2026-12-18T10:00:00+01:00");
+    await prisma.$disconnect();
+    return;
+  }
+  const ids = [];
   let bien = 0;
   const fallos = [];
   for (const d of destinatarias) {
     try {
       const r = await resend.emails.send({
         from: REMITENTE,
+      replyTo: RESPONDER_A,
         to: d.email,
         subject: lista.asunto,
-        html: plantilla(lista.cuerpo(primerNombre(d.nombre))),
+        html: plantilla(lista.cuerpo(primerNombre(d.nombre)), "", lista.sinLogo),
+        ...(programado ? { scheduledAt: programado.toISOString() } : {}),
       });
       if (r.error) throw new Error(r.error.message);
+      ids.push(r.data.id);
       bien++;
       process.stdout.write(".");
     } catch (e) {
@@ -342,7 +513,15 @@ const LISTAS = {
   }
 
   console.log("");
-  console.log(bien + " enviados, " + fallos.length + " con problemas");
+  if (programado) {
+    fs.mkdirSync("scratch", { recursive: true });
+    const ruta = "scratch/programado-" + args.lista + ".json";
+    fs.writeFileSync(ruta, JSON.stringify({ lista: args.lista, para: programado.toISOString(), ids }, null, 2));
+    console.log(bien + " programados para " + programado.toLocaleString("es-ES", { timeZone: "Europe/Madrid" }) +
+      ", " + fallos.length + " con problemas. Ids en " + ruta);
+  } else {
+    console.log(bien + " enviados, " + fallos.length + " con problemas");
+  }
   fallos.forEach((f) => console.log("  " + f));
   await prisma.$disconnect();
 })();
