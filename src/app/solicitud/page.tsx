@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Check, Phone, ClipboardList, CreditCard } from "lucide-react";
 import FormularioSolicitud from "@/components/programa/FormularioSolicitud";
 import { PROGRAMA, MODALIDADES, COHORTES_ANUNCIADAS } from "@/lib/programa";
+import EnlaceCookies from "@/components/consent/EnlaceCookies";
 
 export const metadata: Metadata = {
   title: `Solicitud · ${PROGRAMA.nombre} | The Heels`,
@@ -225,6 +226,9 @@ export default function SolicitudPage() {
           >
             posingtheheels.com
           </Link>
+          <p className="mt-3">
+            <EnlaceCookies className="text-xs text-white/40 hover:text-blush-300 transition-colors" />
+          </p>
         </div>
       </footer>
     </main>

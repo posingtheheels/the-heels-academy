@@ -8,6 +8,7 @@ import {
   MOMENTOS_DE_ENTREGA,
 } from "@/lib/regalo";
 import { CONTACTO, enlaceWhatsapp } from "@/lib/contacto";
+import EnlaceCookies from "@/components/consent/EnlaceCookies";
 
 export const metadata: Metadata = {
   title: "Regala posing | The Heels",
@@ -318,6 +319,9 @@ export default function RegaloPage() {
         </p>
         <p className="text-xs text-charcoal-lighter mt-2">
           Alejandra Sanchis · posingtheheels.com
+        </p>
+        <p className="mt-2">
+          <EnlaceCookies className="text-xs text-charcoal-lighter hover:text-blush-700 transition-colors" />
         </p>
       </footer>
     </main>

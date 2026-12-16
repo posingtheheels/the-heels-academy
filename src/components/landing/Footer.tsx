@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Instagram, Mail, Heart } from "lucide-react";
+import EnlaceCookies from "@/components/consent/EnlaceCookies";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -83,6 +84,13 @@ export default function Footer() {
         <div className="border-t border-white/10 mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-xs text-white/30">
             © {currentYear} The Heels — Posing Academy. Todos los derechos reservados.
+          </p>
+          <p className="text-xs text-white/30 flex items-center gap-3">
+            <Link href="/cookies" className="hover:text-blush-300 transition-colors duration-300">
+              Política de cookies
+            </Link>
+            <span aria-hidden>·</span>
+            <EnlaceCookies className="hover:text-blush-300 transition-colors duration-300" />
           </p>
           <p className="text-xs text-white/30 flex items-center gap-1">
             Hecho con <Heart size={10} className="text-blush-300" /> por Alejandra Sanchis

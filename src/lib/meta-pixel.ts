@@ -39,6 +39,38 @@ export function guardarConsentimiento(valor: "aceptadas" | "rechazadas") {
   window.dispatchEvent(new CustomEvent(EVENTO_CONSENTIMIENTO, { detail: valor }));
 }
 
+/**
+ * Olvida la decisión para que el banner vuelva a salir. Es lo que hace el
+ * enlace «Cookies» de los pies de página: la LSSI pide que retirar el
+ * consentimiento sea tan fácil como darlo.
+ */
+export function reabrirAvisoCookies() {
+  try {
+    window.localStorage.removeItem(CLAVE);
+  } catch {
+    // Sin almacenamiento basta con el evento: el banner vuelve a salir igual.
+  }
+  window.dispatchEvent(new CustomEvent(EVENTO_CONSENTIMIENTO, { detail: null }));
+}
+
+/**
+ * Borra las cookies propias que deja el píxel (_fbp, _fbc). Meta las pone en
+ * el dominio raíz (.posingtheheels.com), así que se prueban el host y cada
+ * dominio padre.
+ */
+export function borrarCookiesMeta() {
+  const partes = window.location.hostname.split(".");
+  const dominios = [""];
+  for (let i = 0; i < partes.length - 1; i++) {
+    dominios.push("; domain=." + partes.slice(i).join("."));
+  }
+  for (const nombre of ["_fbp", "_fbc"]) {
+    for (const dominio of dominios) {
+      document.cookie = `${nombre}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${dominio}`;
+    }
+  }
+}
+
 type ParametrosMeta = {
   value?: number;
   currency?: string;
