@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { headers } from "next/headers";
 import { stripe } from "@/lib/stripe";
 import { REFERENCIAS, CADUCIDAD } from "@/lib/regalo";
 import { codigoDeSesion } from "@/lib/vale-codigo";
 import { CONTACTO, enlaceWhatsapp, WHATSAPP_LEGIBLE } from "@/lib/contacto";
 import BotonImprimir from "@/components/regalo/BotonImprimir";
 import CompraMeta from "@/components/regalo/CompraMeta";
+import AvisoNavegadorIntegrado from "@/components/regalo/AvisoNavegadorIntegrado";
+import { navegadorIntegrado } from "@/lib/navegador-integrado";
 
 /**
  * El vale, en pantalla, nada más pagar.
@@ -79,6 +82,10 @@ export default async function ValePage({
   const mensaje = campo(sesion, /mensaje/i);
   const de = sesion.customer_details?.name || "";
   const codigo = codigoDeSesion(sesion.id);
+  // Dentro de Instagram, Facebook o TikTok no se puede imprimir ni descargar.
+  const integrado = navegadorIntegrado(headers().get("user-agent"));
+  // Ahí la salida es una captura: el vale, más apretado, cabe en una pantalla.
+  const a = (normal: string, apretado: string) => (integrado ? apretado : normal);
 
   return (
     <main
@@ -87,6 +94,10 @@ export default async function ValePage({
     >
       <CompraMeta valor={importe} codigo={codigo} />
       <div className="max-w-xl mx-auto">
+        {integrado && (
+          <AvisoNavegadorIntegrado app={integrado.app} android={integrado.android} />
+        )}
+
         <div className="text-center mb-7 print:hidden">
           <p className="text-xs tracking-[0.25em] uppercase text-charcoal-lighter">
             Pago recibido
@@ -102,8 +113,11 @@ export default async function ValePage({
         </div>
 
         {/* El vale */}
-        <div className="bg-white rounded-2xl border border-blush-100 shadow-sm overflow-hidden print:shadow-none print:border-charcoal/20">
-          <div className="bg-blush-700 text-white px-8 py-5 text-center print:bg-white print:text-charcoal">
+        <div
+          id="vale"
+          className="scroll-mt-4 bg-white rounded-2xl border border-blush-100 shadow-sm overflow-hidden print:shadow-none print:border-charcoal/20"
+        >
+          <div className={`bg-blush-700 text-white px-8 ${a("py-5", "py-3")} text-center print:bg-white print:text-charcoal`}>
             <p className="text-[10px] tracking-[0.3em] uppercase opacity-80">
               Posing
             </p>
@@ -112,15 +126,15 @@ export default async function ValePage({
             </p>
           </div>
 
-          <div className="px-8 py-9 text-center print:px-10 print:py-12">
+          <div className={`${a("px-8 py-9", "px-6 py-6")} text-center print:px-10 print:py-12`}>
             <p className="text-xs tracking-[0.25em] uppercase text-charcoal-lighter">
               Para
             </p>
-            <p className="font-heading text-4xl text-charcoal mt-2 break-words">
+            <p className={`font-heading ${a("text-4xl", "text-3xl")} text-charcoal mt-2 break-words`}>
               {para || "ti"}
             </p>
 
-            <div className="h-px bg-blush-100 my-7" />
+            <div className={`h-px bg-blush-100 ${a("my-7", "my-5")}`} />
 
             <p className="text-xs tracking-[0.25em] uppercase text-charcoal-lighter">
               Tu regalo
@@ -135,7 +149,7 @@ export default async function ValePage({
             )}
 
             {mensaje && (
-              <p className="font-heading text-xl text-charcoal-light italic mt-7 leading-snug break-words">
+              <p className={`font-heading text-xl text-charcoal-light italic ${a("mt-7", "mt-5")} leading-snug break-words`}>
                 «{mensaje}»
               </p>
             )}
@@ -143,7 +157,7 @@ export default async function ValePage({
               <p className="text-sm text-charcoal-lighter mt-2">— {de}</p>
             )}
 
-            <div className="mt-8 inline-block bg-blush-50 border border-blush-100 rounded-xl px-7 py-4">
+            <div className={`${a("mt-8", "mt-5")} inline-block bg-blush-50 border border-blush-100 rounded-xl px-7 ${a("py-4", "py-3")}`}>
               <p className="text-[10px] tracking-[0.25em] uppercase text-charcoal-lighter">
                 Tu código
               </p>
@@ -152,7 +166,7 @@ export default async function ValePage({
               </p>
             </div>
 
-            <div className="h-px bg-blush-100 mt-9 mb-6" />
+            <div className={`h-px bg-blush-100 ${a("mt-9 mb-6", "mt-6 mb-4")}`} />
 
             <p className="text-xs text-charcoal-lighter leading-relaxed">
               Para canjearlo, escribe con este código a{" "}
@@ -177,7 +191,13 @@ export default async function ValePage({
         </div>
 
         <div className="mt-7 flex flex-wrap gap-3 justify-center print:hidden">
-          <BotonImprimir />
+          {integrado ? (
+            <p className="w-full text-center text-sm text-charcoal-light">
+              Haz una captura de pantalla del vale para guardarlo.
+            </p>
+          ) : (
+            <BotonImprimir />
+          )}
           <Link href="/regalo" className="btn-secondary">
             Volver
           </Link>
