@@ -40,7 +40,7 @@ export const MASTERCLASS = {
 export const DESCARGABLES = [
   { nombre: "Checklist de los siete puntos de la pose", archivo: "checklist-siete-puntos.pdf" },
   { nombre: "Plantilla de mapa musical", archivo: "mapa-musical.pdf" },
-  { nombre: "Cronograma del día D con la lista de maleta", archivo: "dia-d-y-maleta.pdf" },
+  { nombre: "Cronograma del día de competición con la lista de maleta", archivo: "dia-de-competicion-y-maleta.pdf" },
   { nombre: "Tu hoja de puntuación sobre 45", archivo: "hoja-de-puntuacion.pdf" },
 ] as const;
 

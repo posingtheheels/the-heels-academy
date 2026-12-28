@@ -237,7 +237,7 @@ por sus 90 minutos.
 | 13–40 | **Fundamentos** | Qué puntúa un juez y qué no. La arquitectura de la pose en 7 puntos nombrados: pie, cadera, báscula pélvica, costillas, hombros, cuello, barbilla. Demostración mal/bien exagerada | Checklist de 7 puntos |
 | 40–50 | **Corrección en directo** | 4 o 5 voluntarias posan 30 s. Corrección en voz alta, por su nombre, máximo 3 puntos cada una | *(prueba del producto)* |
 | 50–64 | **Rutina individual** | Por qué la mayoría de rutinas son un collage. Anatomía de 60/90 s. La música se elige por acentos, no por gusto. Mapeo en directo de 20 s sobre una pista | Plantilla de mapa musical |
-| 64–74 | **El mapa de lo que viene** | La semana previa y el backstage, en panorámica: qué se toca y qué se deja quieto, tanning, el día D cronometrado. No es un tutorial, es enseñarle el camino entero | Cronograma del día D |
+| 64–74 | **El mapa de lo que viene** | La semana previa y el backstage, en panorámica: qué se toca y qué se deja quieto, tanning, el día de competición cronometrado. No es un tutorial, es enseñarle el camino entero | Cronograma del día de competición |
 | 74–81 | **El diagnóstico** | Cada una se puntúa en los 9 apartados de la rúbrica, 0–5, sobre 45. En directo, con el chat abierto para decir el número | Hoja de puntuación |
 | 81–90 | **Las salidas** | Oferta segmentada por fecha de competición | — |
 | 90–110 | **Q&A abierto** | Sin guion, hasta que no queden preguntas. Es donde se cierran las dudas de precio | — |
@@ -654,7 +654,7 @@ no es la que la favorece. Mapeo en vivo de 20 s sobre una pista.
 **1:04 El mapa de lo que viene.** *Aviso: esto es un protocolo general, cada una
 lo ajusta con quien lleve su preparación.* Qué se toca y qué se deja quieto en la
 semana previa. El calendario de tanning, y por qué la pose que funciona con luz
-de casa desaparece con foco frontal. El día D de la alarma a las finales. No es
+de casa desaparece con foco frontal. El día de competición de la alarma a las finales. No es
 para que lo apliques en abril: es para que veas el camino entero.
 
 **1:14 Diagnóstico.** Se reparte la hoja. Nueve apartados, 0 a 5, sobre 45. Dos
@@ -717,7 +717,7 @@ por orden de pago.
 > a tener un punto de partida.
 >
 > **Te llevas cuatro cosas**, la veas en directo o en el replay: el checklist de
-> los siete puntos, la plantilla de mapa musical, el cronograma del día D con la
+> los siete puntos, la plantilla de mapa musical, el cronograma del día de competición con la
 > lista de maleta, y tu hoja de puntuación.
 >
 > **Las cinco primeras en encender la cámara se corrigen en directo.**

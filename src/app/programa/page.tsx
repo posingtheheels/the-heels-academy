@@ -8,7 +8,7 @@ import { PROGRAMA } from "@/lib/programa";
 export const metadata: Metadata = {
   title: `${DOSSIER.titulo} | Camino a la Tarima — The Heels`,
   description:
-    "El dossier del programa de posing de competición de doce semanas: los nueve apartados que puntúa un juez, las fases, qué incluye y cuánto cuesta. Te lo mando por email.",
+    "El dossier del programa de posing de competición de doce semanas: los nueve apartados que se trabajan, las fases, qué incluye y cuánto cuesta. Te lo mando por email.",
   openGraph: {
     title: "Camino a la Tarima — el programa por dentro",
     description: DOSSIER.promesa,

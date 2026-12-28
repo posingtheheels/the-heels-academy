@@ -25,7 +25,7 @@ const PUBLICOS = new Set([
   "hoja-de-puntuacion",
   "checklist-siete-puntos",
   "mapa-musical",
-  "dia-d-y-maleta",
+  "dia-de-competicion-y-maleta",
 ]);
 
 /**

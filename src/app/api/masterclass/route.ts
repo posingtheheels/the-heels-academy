@@ -169,8 +169,8 @@ async function confirmarALaAtleta(datos: Record<string, any>) {
           </ul>
 
           <p style="color:#4A4A4A;line-height:1.6;margin-top:20px;">
-            Las ${MASTERCLASS.plazasCamara} primeras en encender la cámara entran en la ronda de
-            corrección en directo. Si no puedes a esa hora, no pasa nada: tendrás el
+            Voy a corregir a ${MASTERCLASS.plazasCamara} atletas en directo. Si quieres ser una de
+            ellas, enciende la cámara al entrar. Si no puedes a esa hora, no pasa nada: tendrás el
             replay ${escaparHtml(MASTERCLASS.replayTexto)}.
           </p>
 

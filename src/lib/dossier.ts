@@ -38,7 +38,7 @@ export const DOSSIER = {
    * porque la PWA precachea el PDF: sin esto, quien ya lo había abierto seguía
    * viendo la versión vieja después de corregir el documento.
    */
-  version: "09c6a85c2d75",
+  version: "e0b0500f5dc8",
 
   titulo: "El programa, por dentro",
   promesa:
@@ -53,7 +53,7 @@ export const ENLACE_DOSSIER = `${DOSSIER.pdf}?v=${DOSSIER.version}`;
 
 /** Lo que lleva el dossier, para enseñarlo antes de pedir el correo. */
 export const LO_QUE_LLEVA = [
-  "Los nueve apartados con los que te puntúa un juez",
+  "Los nueve apartados que vas a trabajar, uno a uno",
   "Las doce semanas, fase por fase",
   "Qué incluye, qué no es y cuánto cuesta",
   "Las nueve preguntas que más me hacéis",

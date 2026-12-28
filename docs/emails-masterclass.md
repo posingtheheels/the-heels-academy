@@ -220,7 +220,7 @@ oferta. Si inviertes el orden, parece que la sesión era la excusa.
 >
 > - Checklist de los siete puntos de la pose
 > - Plantilla de mapa musical
-> - Cronograma del día D con la lista de maleta
+> - Cronograma del día de competición con la lista de maleta
 > - Tu hoja de puntuación sobre 45
 >
 > ---
@@ -256,7 +256,7 @@ oferta. Si inviertes el orden, parece que la sesión era la excusa.
 >
 > - Checklist de los siete puntos de la pose
 > - Plantilla de mapa musical
-> - Cronograma del día D con la lista de maleta
+> - Cronograma del día de competición con la lista de maleta
 > - Tu hoja de puntuación sobre 45
 >
 > ---

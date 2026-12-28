@@ -114,7 +114,7 @@ const CATALOGO = [
         lessons: [
           { title: 'Presencia: mirada y proyección', durationMin: 7 },
           { title: 'Ensayo: de robótico a natural', durationMin: 8 },
-          { title: 'Adaptarse a la tarima real el día D', durationMin: 7 },
+          { title: 'Adaptarse a la tarima real el día de competición', durationMin: 7 },
         ],
       },
     ],

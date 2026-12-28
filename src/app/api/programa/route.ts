@@ -104,8 +104,8 @@ async function mandarDossier(datos: Record<string, any>) {
 
           <p>Hola ${nombre},</p>
 
-          <p>Aquí lo tienes. Son seis páginas y está todo: los nueve apartados con
-          los que te puntúa un juez, las doce semanas fase por fase, qué incluye,
+          <p>Aquí lo tienes. Son seis páginas y está todo: los nueve apartados que
+          vas a trabajar, las doce semanas fase por fase, qué incluye,
           qué no es, cuánto cuesta y cómo se entra.</p>
 
           <p style="margin:28px 0;">

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Calendar, Clock, Video, FileText, Target, Music, Sparkles } from "lucide-react";
+import { Calendar, Camera, Clock, Video, FileText, Target, Sparkles } from "lucide-react";
 import FormularioInscripcion from "@/components/masterclass/FormularioInscripcion";
 import { MASTERCLASS, DESCARGABLES, estadoDeLaEdicion } from "@/lib/masterclass";
 
 export const metadata: Metadata = {
   title: `${MASTERCLASS.titulo} | Masterclass gratuita de posing — The Heels`,
   description:
-    "Masterclass online y gratuita de posing de competición: qué puntúa un juez, cómo se monta una rutina individual y cómo se organiza la semana previa. Con tu diagnóstico sobre 45.",
+    "Masterclass online y gratuita de posing de competición: cómo te compara un juez, siete puntos para revisar tu pose y cinco atletas corregidas en directo. Te vas sabiendo qué trabajar primero.",
   openGraph: {
     title: `${MASTERCLASS.titulo} — ${MASTERCLASS.subtitulo}`,
     description: `Masterclass online y gratuita. ${MASTERCLASS.fechaTexto} a las ${MASTERCLASS.hora}.`,
@@ -25,21 +25,21 @@ export const metadata: Metadata = {
 const BLOQUES = [
   {
     icon: Target,
-    titulo: "Qué puntúa un juez",
+    titulo: "Lo que se ve desde la mesa",
     texto:
-      "Los nueve apartados con los que se puntúa en tarima, y la arquitectura de una pose en siete puntos de control que puedes revisar sola delante del espejo.",
+      "Un juez no te mira a ti sola: te compara con la de al lado. Vemos qué separa a dos atletas con un físico parecido y repasamos tu pose en siete puntos, de pie y conmigo.",
   },
   {
-    icon: Music,
-    titulo: "Tu rutina individual",
+    icon: Camera,
+    titulo: "Cinco correcciones en directo",
     texto:
-      "Por qué la mayoría de rutinas son un collage, y cómo se monta una sobre los acentos de tu música en lugar de sobre tus poses favoritas.",
+      "Cinco atletas posan, les corrijo una cosa y repiten. Ves el cambio en el momento, y de lo que le digo a otra también te llevas algo para ti.",
   },
   {
     icon: Sparkles,
-    titulo: "La semana previa y el backstage",
+    titulo: "Lo que te queda hasta la tarima",
     texto:
-      "Qué se toca y qué se deja quieto, el calendario de tanning y el día de la competición cronometrado de la alarma a las finales.",
+      "Qué se puede mejorar a doce, a seis y a dos semanas. Y dos hojas para no improvisar: la de tu presentación individual y la del día de la competición.",
   },
 ];
 
@@ -156,10 +156,10 @@ export default function MasterclassPage() {
           </h2>
           <div className="divider" />
           <p className="text-charcoal-light leading-relaxed">
-            Al final te puntúas en los mismos nueve apartados con los que se
-            puntúa en tarima, sobre 45. Dejas de tener una sensación y pasas a
-            tener un punto de partida contra el que comparar dentro de doce
-            semanas.
+            Al final te pones nota en nueve apartados, de la pose a la mirada,
+            sobre 45. No es la hoja oficial de ninguna federación: es la que uso
+            yo para saber por dónde empezar con cada atleta. Rodeas tus dos
+            notas más bajas y ya sabes qué trabajar primero.
           </p>
 
           <div className="card-flat mt-10 text-left">
@@ -180,9 +180,9 @@ export default function MasterclassPage() {
           </div>
 
           <p className="text-sm text-charcoal-light leading-relaxed mt-10">
-            Las <strong className="text-charcoal">{MASTERCLASS.plazasCamara} primeras
-            en encender la cámara</strong> entran en la ronda de corrección en
-            directo.
+            Corrijo a <strong className="text-charcoal">{MASTERCLASS.plazasCamara} atletas
+            en directo</strong>. Si quieres ser una de ellas, enciende la cámara
+            al entrar. Y si prefieres solo mirar, también vale.
           </p>
         </div>
       </section>

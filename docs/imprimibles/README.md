@@ -21,7 +21,7 @@ cambias uno aquí, cámbialo allí.
 | `hoja-de-puntuacion` | El diagnóstico sobre 45. También se usa en la lección 1 y en la última de Fundamentos, y en las semanas 9 y 12 del programa |
 | `checklist-siete-puntos` | Los siete puntos, para el espejo |
 | `mapa-musical` | Plantilla de segundo · acento · pose |
-| `dia-d-y-maleta` | Cronograma, bolsa, backstage e imprevistos |
+| `dia-de-competicion-y-maleta` | Cronograma, bolsa, backstage e imprevistos |
 
 **Los cinco del curso son contenido de pago.** No van a `public/`: ahí cualquiera
 adivinaría la URL. Su sitio es el bucket privado de Supabase, servidos con
