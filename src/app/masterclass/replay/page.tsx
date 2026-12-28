@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Replay from "@/components/masterclass/Replay";
 import { MASTERCLASS, estadoDeLaEdicion } from "@/lib/masterclass";
+import EnlaceCookies from "@/components/consent/EnlaceCookies";
 
 export const metadata: Metadata = {
   title: `Replay · ${MASTERCLASS.titulo} | The Heels`,
@@ -53,6 +54,9 @@ export default function ReplayPage() {
           <p className="text-sm font-heading tracking-wide text-white">THE HEELS</p>
           <p className="text-xs font-script italic text-white/40 mt-1">
             Alejandra Sanchis
+          </p>
+          <p className="mt-3">
+            <EnlaceCookies className="text-xs text-white/40 hover:text-blush-300 transition-colors" />
           </p>
         </div>
       </footer>

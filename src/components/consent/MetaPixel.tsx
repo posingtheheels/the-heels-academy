@@ -2,12 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   META_PIXEL_ID,
   EVENTO_CONSENTIMIENTO,
   leerConsentimiento,
   guardarConsentimiento,
+  borrarCookiesMeta,
   type Consentimiento,
 } from "@/lib/meta-pixel";
 
@@ -20,6 +22,9 @@ import {
  *   al mismo peso visual.
  * - El script de connect.facebook.net sólo entra en la página después de
  *   aceptar. Al rechazar no se carga nada.
+ * - Si alguien acepta y luego rechaza (desde el enlace «Cookies» del pie), el
+ *   script ya está en memoria y no hay forma limpia de sacarlo: se borran sus
+ *   cookies y se recarga la página, que ya arranca sin él.
  */
 export default function MetaPixel() {
   const [decision, setDecision] = useState<Consentimiento | "cargando">("cargando");
@@ -27,8 +32,20 @@ export default function MetaPixel() {
   const primeraRuta = useRef(true);
 
   useEffect(() => {
-    setDecision(leerConsentimiento());
-    const alCambiar = () => setDecision(leerConsentimiento());
+    const inicial = leerConsentimiento();
+    if (inicial === "rechazadas") borrarCookiesMeta();
+    setDecision(inicial);
+    // La decisión viene en el evento: sin localStorage (ventana privada)
+    // releerla daría null y el banner no se iría.
+    const alCambiar = (e: Event) => {
+      const nueva = ((e as CustomEvent).detail ?? null) as Consentimiento;
+      if (nueva === "rechazadas" && typeof (window as any).fbq === "function") {
+        borrarCookiesMeta();
+        window.location.reload();
+        return;
+      }
+      setDecision(nueva);
+    };
     window.addEventListener(EVENTO_CONSENTIMIENTO, alCambiar);
     return () => window.removeEventListener(EVENTO_CONSENTIMIENTO, alCambiar);
   }, []);
@@ -75,7 +92,10 @@ fbq('track', 'PageView');`}
       <p className="mt-2 text-sm leading-relaxed text-charcoal-light">
         Uso cookies de Meta (Facebook e Instagram) para saber qué anuncios
         funcionan. Sólo se activan si las aceptas, y la web funciona igual si
-        las rechazas.
+        las rechazas.{" "}
+        <Link href="/cookies" className="text-blush-700 underline">
+          Más información
+        </Link>
       </p>
       <div className="mt-4 grid grid-cols-2 gap-3">
         <button

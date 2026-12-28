@@ -4,6 +4,7 @@ import { Check } from "lucide-react";
 import FormularioDossier from "@/components/programa/FormularioDossier";
 import { DOSSIER, LO_QUE_LLEVA } from "@/lib/dossier";
 import { PROGRAMA } from "@/lib/programa";
+import EnlaceCookies from "@/components/consent/EnlaceCookies";
 
 export const metadata: Metadata = {
   title: `${DOSSIER.titulo} | Camino a la Tarima — The Heels`,
@@ -116,6 +117,9 @@ export default function ProgramaPage() {
         </p>
         <p className="text-xs text-charcoal-lighter mt-2">
           Alejandra Sanchis · posingtheheels.com
+        </p>
+        <p className="mt-2">
+          <EnlaceCookies className="text-xs text-charcoal-lighter hover:text-blush-700 transition-colors" />
         </p>
       </footer>
     </main>
