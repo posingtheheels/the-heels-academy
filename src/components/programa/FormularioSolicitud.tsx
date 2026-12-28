@@ -1,5 +1,6 @@
 "use client";
 
+import NotaPrivacidad from "@/components/consent/NotaPrivacidad";
 import { useEffect, useState } from "react";
 import { CheckCircle, Send, Upload, Video, Check } from "lucide-react";
 import { supabase } from "@/lib/supabase";
@@ -49,6 +50,7 @@ export default function FormularioSolicitud() {
   const [estado, setEstado] = useState<Estado>("idle");
   const [error, setError] = useState("");
   const [datos, setDatos] = useState(VACIO);
+  const [aceptaSalud, setAceptaSalud] = useState(false);
   const [franjas, setFranjas] = useState<string[]>([]);
   const [subiendo, setSubiendo] = useState<CampoVideo | null>(null);
   const [nombres, setNombres] = useState<Record<string, string>>({});
@@ -138,6 +140,7 @@ export default function FormularioSolicitud() {
           ...datos,
           age: datos.age || null,
           availability: franjas,
+          consentHealth: aceptaSalud,
           ...utm,
         }),
       });
@@ -342,6 +345,22 @@ export default function FormularioSolicitud() {
             value={datos.injuries}
             onChange={(e) => set("injuries", e.target.value)}
           />
+          {/* Es un dato de salud: el RGPD pide permiso expreso y aparte. */}
+          {datos.injuries.trim() && (
+            <label className="flex items-start gap-3 text-sm text-charcoal-light cursor-pointer mt-3">
+              <input
+                type="checkbox"
+                className="mt-1 accent-blush-500"
+                checked={aceptaSalud}
+                onChange={(e) => setAceptaSalud(e.target.checked)}
+                required
+              />
+              <span>
+                Acepto que Alejandra use lo que cuento de mis lesiones para
+                adaptar el trabajo.
+              </span>
+            </label>
+          )}
         </Campo>
 
         <Campo id="s-fear" etiqueta="Qué te da más miedo de la tarima">
@@ -483,6 +502,9 @@ export default function FormularioSolicitud() {
           Enviar la ficha no te compromete a nada y no se paga nada aquí. Te
           escribo para cuadrar la llamada de quince minutos.
         </p>
+        <div className="mt-3">
+          <NotaPrivacidad para="valorar tu solicitud y llamarte" />
+        </div>
       </div>
     </form>
   );

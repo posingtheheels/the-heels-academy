@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Calendar, Camera, Clock, Video, FileText, Target, Sparkles } from "lucide-react";
 import FormularioInscripcion from "@/components/masterclass/FormularioInscripcion";
 import { MASTERCLASS, DESCARGABLES, estadoDeLaEdicion } from "@/lib/masterclass";
-import EnlaceCookies from "@/components/consent/EnlaceCookies";
+import PieLegal from "@/components/consent/PieLegal";
 
 export const metadata: Metadata = {
   title: `${MASTERCLASS.titulo} | Masterclass gratuita de posing — The Heels`,
@@ -232,7 +232,7 @@ export default function MasterclassPage() {
             posingtheheels.com
           </Link>
           <p className="mt-3">
-            <EnlaceCookies className="text-xs text-white/40 hover:text-blush-300 transition-colors" />
+            <PieLegal className="text-xs text-white/40 hover:text-blush-300 transition-colors" />
           </p>
         </div>
       </footer>

@@ -1,5 +1,6 @@
 "use client";
 
+import NotaPrivacidad from "@/components/consent/NotaPrivacidad";
 import { useMemo, useState } from "react";
 import {
   Star,
@@ -62,7 +63,7 @@ export default function EncuestaPage() {
   // Miniatura local de cada foto. Sale de URL.createObjectURL, no del bucket:
   // asi se ve al instante y sin gastar una peticion firmada.
   const [previos, setPrevios] = useState<Record<string, string>>({});
-  const [r, setR] = useState<Respuestas>({ allowPublish: true });
+  const [r, setR] = useState<Respuestas>({ allowPublish: false });
 
   const set = (campo: string, valor: any) =>
     setR((prev) => ({ ...prev, [campo]: valor }));
@@ -759,16 +760,19 @@ function PasoVideo({
       <label className="mt-8 flex cursor-pointer items-start gap-3 rounded-2xl bg-blush-50/60 px-5 py-4">
         <input
           type="checkbox"
-          checked={r.allowPublish !== false}
+          checked={r.allowPublish === true}
           onChange={(e) => set("allowPublish", e.target.checked)}
           className="mt-0.5 h-4 w-4 flex-shrink-0 accent-blush-500"
         />
         <span className="text-sm leading-relaxed text-charcoal-light">
           Autorizo a The Heels a publicar mi testimonio, mis fotos y mi vídeo en
-          su web y redes sociales. Si desmarcas esta casilla lo guardo sólo para
+          su web y redes sociales. Si no marcas esta casilla lo guardo sólo para
           uso interno, y puedes pedirme que lo borre cuando quieras.
         </span>
       </label>
+      <div className="mt-4">
+        <NotaPrivacidad para="mejorar las clases y, si lo autorizas, publicar tu testimonio" />
+      </div>
     </div>
   );
 }

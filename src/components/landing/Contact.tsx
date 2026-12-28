@@ -1,5 +1,6 @@
 "use client";
 
+import NotaPrivacidad from "@/components/consent/NotaPrivacidad";
 import { useState } from "react";
 import { Send, Instagram, Mail, Phone, MapPin, CheckCircle } from "lucide-react";
 
@@ -128,6 +129,7 @@ export default function Contact() {
                   </span>
                 )}
               </button>
+              <NotaPrivacidad para="contestarte" />
             </form>
           </div>
 

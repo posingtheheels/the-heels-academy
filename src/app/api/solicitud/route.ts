@@ -72,6 +72,7 @@ const esquema = z.object({
   previousCompetitions: texto(2000),
   preparedBy: texto(160),
   injuries: texto(2000),
+  consentHealth: z.boolean().optional(),
   heelExperience: opcionOpcionalDe(EXPERIENCIA_TACON),
   availability: z
     .array(opcionDe(FRANJAS))
@@ -128,6 +129,18 @@ export async function POST(req: NextRequest) {
     if (!pareceEmail(email)) {
       return NextResponse.json(
         { error: "Ese email no parece válido. Revísalo, es por donde te contesto." },
+        { status: 400 }
+      );
+    }
+
+    // Las lesiones son datos de salud: sin permiso expreso no se guardan. Como
+    // aquí se corta, toda ficha con lesiones a partir de este cambio lo tiene.
+    if (limpiar(d.injuries) && d.consentHealth !== true) {
+      return NextResponse.json(
+        {
+          error:
+            "Para contarme tus lesiones, marca la casilla que hay debajo. Si no la ves, recarga la página.",
+        },
         { status: 400 }
       );
     }

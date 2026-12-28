@@ -1,5 +1,6 @@
 "use client";
 
+import NotaPrivacidad from "@/components/consent/NotaPrivacidad";
 import { useEffect, useState } from "react";
 import { CheckCircle, Send } from "lucide-react";
 import { eventoMeta } from "@/lib/meta-pixel";
@@ -261,6 +262,7 @@ export default function FormularioInscripcion() {
         Gratis. Si no puedes a esa hora, apúntate igual: el replay está
         disponible {MASTERCLASS.replayHoras} horas.
       </p>
+      <NotaPrivacidad para="gestionar tu plaza y mandarte los correos que has aceptado" />
     </form>
   );
 }

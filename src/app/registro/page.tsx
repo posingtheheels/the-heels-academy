@@ -1,5 +1,6 @@
 "use client";
 
+import NotaPrivacidad from "@/components/consent/NotaPrivacidad";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -243,6 +244,7 @@ export default function RegisterPage() {
                 </>
               )}
             </button>
+            <NotaPrivacidad para="gestionar tu cuenta y tus clases" />
           </form>
 
           <div className="divider-wide !my-6" />

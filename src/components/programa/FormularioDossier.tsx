@@ -1,5 +1,6 @@
 "use client";
 
+import NotaPrivacidad from "@/components/consent/NotaPrivacidad";
 import { useEffect, useState } from "react";
 import { CheckCircle, Send } from "lucide-react";
 import { CUANDO_COMPITES } from "@/lib/masterclass";
@@ -179,8 +180,9 @@ export default function FormularioDossier() {
         </button>
 
         <p className="text-xs text-charcoal-lighter text-center">
-          Llega al instante. No lo mando a nadie más ni lo comparto.
+          Llega al instante.
         </p>
+        <NotaPrivacidad para="mandarte el dossier y los correos que has aceptado" />
       </div>
     </form>
   );

@@ -30,7 +30,26 @@ const COOKIES = [
   },
 ];
 
-/** La política de cookies. Corta y en claro: sólo hay una herramienta. */
+/** Las pone NextAuth, incluso sin haber entrado: el layout consulta la sesión. */
+const TECNICAS = [
+  {
+    nombre: "__Host-next-auth.csrf-token",
+    para: "protege el acceso a tu cuenta frente a envíos falsos",
+    dura: "hasta que cierras el navegador",
+  },
+  {
+    nombre: "__Secure-next-auth.callback-url",
+    para: "recuerda a qué página volver después de entrar",
+    dura: "hasta que cierras el navegador",
+  },
+  {
+    nombre: "__Secure-next-auth.session-token",
+    para: "mantiene tu sesión abierta, sólo si entras con tu cuenta",
+    dura: "30 días",
+  },
+];
+
+/** La política de cookies. Corta y en claro: sólo hay una herramienta de medición. */
 export default function CookiesPage() {
   return (
     <main className="bg-cream-50 min-h-screen">
@@ -65,6 +84,22 @@ export default function CookiesPage() {
               (The Heels), usa sólo las que se explican aquí.
             </p>
           </div>
+
+          <h2 className="font-heading text-2xl text-charcoal mt-10">
+            Cookies técnicas (siempre)
+          </h2>
+          <p className="text-sm md:text-base text-charcoal-light mt-4 leading-relaxed">
+            Hacen falta para que funcione el área de alumnas. No sirven para
+            seguirte y, por eso, no se pide permiso para ellas.
+          </p>
+          <ul className="space-y-2 text-sm text-charcoal-light mt-4 leading-relaxed">
+            {TECNICAS.map((c) => (
+              <li key={c.nombre}>
+                <code className="font-mono text-xs text-charcoal break-all">{c.nombre}</code>:{" "}
+                {c.para}. Dura {c.dura}.
+              </li>
+            ))}
+          </ul>
 
           <h2 className="font-heading text-2xl text-charcoal mt-10">
             Cookies de Meta (sólo si las aceptas)
@@ -132,6 +167,11 @@ export default function CookiesPage() {
               . No es una cookie de seguimiento: no sale de tu navegador ni
               se manda a nadie, y sólo dice «aceptadas» o «rechazadas».
             </p>
+            <p>
+              Si compras un vale y habías aceptado las cookies, se apunta
+              también ahí (<code className="font-mono text-xs text-charcoal">th-purchase-…</code>)
+              para no contar dos veces la misma compra.
+            </p>
           </div>
 
           <h2 className="font-heading text-2xl text-charcoal mt-10">
@@ -172,6 +212,11 @@ export default function CookiesPage() {
           Alejandra Sanchis ·{" "}
           <Link href="/" className="hover:text-blush-700 transition-colors">
             posingtheheels.com
+          </Link>
+        </p>
+        <p className="text-xs text-charcoal-lighter mt-2">
+          <Link href="/privacidad" className="hover:text-blush-700 transition-colors">
+            Aviso legal y privacidad
           </Link>
         </p>
       </footer>
