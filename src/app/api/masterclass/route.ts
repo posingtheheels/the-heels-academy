@@ -5,6 +5,7 @@ import { permitirPorIp } from "@/lib/rate-limit";
 import { escaparHtml } from "@/lib/html-escape";
 import { normalizarEmail, pareceEmail } from "@/lib/email-normalize";
 import { enviarCorreo } from "@/lib/resend";
+import { correoConfirmacion } from "@/lib/correo-masterclass";
 import {
   MASTERCLASS,
   FEDERACIONES,
@@ -130,57 +131,16 @@ export async function POST(req: NextRequest) {
   }
 }
 
-/** Confirmación a la inscrita. Es el email que decide si se acuerda el día 12. */
+/** Confirmación a la inscrita. Es el email que decide si se acuerda ese día. */
 async function confirmarALaAtleta(datos: Record<string, any>) {
   if (!process.env.RESEND_API_KEY) return;
-
-  const nombre = escaparHtml(datos.name.split(" ")[0]);
 
   try {
     await enviarCorreo({
       from: "The Heels <soporte@posingtheheels.com>",
       to: datos.email,
       subject: `Estás dentro — ${MASTERCLASS.fechaTexto} a las ${MASTERCLASS.hora}`,
-      html: `
-        <div style="font-family:sans-serif;max-width:600px;margin:0 auto;padding:24px;border:1px solid #f0f0f0;border-radius:12px;">
-          <p style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#999;margin:0;">Posing · The Heels</p>
-          <h1 style="font-size:26px;color:#2D2D2D;margin:8px 0 4px;">${escaparHtml(MASTERCLASS.titulo)}</h1>
-          <p style="color:#6B6B6B;margin:0 0 24px;font-style:italic;">${escaparHtml(MASTERCLASS.subtitulo)}</p>
-
-          <p style="color:#4A4A4A;line-height:1.6;">${nombre}, tienes tu plaza guardada.</p>
-
-          <div style="background:#FFF5F7;border-radius:10px;padding:16px;margin:20px 0;">
-            <p style="margin:0 0 6px;color:#2D2D2D;"><strong>${escaparHtml(MASTERCLASS.fechaTexto)}</strong> a las <strong>${escaparHtml(MASTERCLASS.hora)}</strong> (${escaparHtml(MASTERCLASS.zona)})</p>
-            <p style="margin:0;color:#6B6B6B;font-size:14px;">Online · ${escaparHtml(MASTERCLASS.duracion)}</p>
-          </div>
-
-          <p style="color:#4A4A4A;line-height:1.6;">
-            Te mando el enlace de la sala el mismo día por email y por WhatsApp.
-            Mientras tanto, apúntatelo en el calendario: el recordatorio de última
-            hora es el que más gente se pierde.
-          </p>
-
-          <p style="color:#2D2D2D;font-weight:600;margin:24px 0 8px;">Ven preparada</p>
-          <ul style="color:#4A4A4A;line-height:1.7;padding-left:18px;margin:0;">
-            <li>Tacones de competición, o unos de altura parecida.</li>
-            <li>Ropa que deje ver la línea del cuerpo.</li>
-            <li>Un hueco despejado de unos 2 × 1,5 m.</li>
-            <li>El móvil o el portátil a unos 2,5 m, a la altura del ombligo.</li>
-          </ul>
-
-          <p style="color:#4A4A4A;line-height:1.6;margin-top:20px;">
-            Voy a corregir a ${MASTERCLASS.plazasCamara} atletas en directo. Si quieres ser una de
-            ellas, enciende la cámara al entrar. Si no puedes a esa hora, no pasa nada: tendrás el
-            replay ${escaparHtml(MASTERCLASS.replayTexto)}.
-          </p>
-
-          <hr style="border:none;border-top:1px solid #eee;margin:28px 0;" />
-          <p style="font-size:12px;color:#999;line-height:1.5;">
-            Recibes este correo porque te has inscrito en la masterclass de The Heels.
-            Si no has sido tú, responde a este email y te saco de la lista.
-          </p>
-        </div>
-      `,
+      html: correoConfirmacion({ name: datos.name, phone: datos.phone }),
     });
   } catch (error) {
     console.error("No se pudo confirmar la inscripción por email:", error);
