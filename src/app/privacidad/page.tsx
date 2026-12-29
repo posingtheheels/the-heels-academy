@@ -64,7 +64,7 @@ const PROVEEDORES = [
   ["Supabase", "guarda la base de datos, las fotos y los vídeos, en Irlanda"],
   ["Stripe", "cobra los pagos; yo no veo ni guardo tu tarjeta"],
   ["Resend", "envía los correos"],
-  ["Google", "correo, calendario de clases y tipos de letra de la web"],
+  ["Google", "correo y calendario de clases"],
   ["WhatsApp", "si hablamos por ahí"],
   ["Meta", "mide los anuncios, solo si aceptas las cookies"],
 ];
