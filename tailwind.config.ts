@@ -35,9 +35,9 @@ const config: Config = {
         },
       },
       fontFamily: {
-        heading: ['"Cormorant Garamond"', "serif"],
-        body: ['"Inter"', "sans-serif"],
-        script: ['"Dancing Script"', "cursive"],
+        heading: ["var(--font-cormorant)", "serif"],
+        body: ["var(--font-inter)", "sans-serif"],
+        script: ["var(--font-dancing)", "cursive"],
       },
       backgroundImage: {
         "gradient-blush":
