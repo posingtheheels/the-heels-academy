@@ -65,10 +65,6 @@ const PROVEEDORES = [
   ["Stripe", "cobra los pagos; yo no veo ni guardo tu tarjeta"],
   ["Resend", "envía los correos"],
   ["Google", "correo, calendario de clases y tipos de letra de la web"],
-  [
-    "OpenAI",
-    "hace funcionar el asistente del área de alumnas: si lo usas, recibe tu nombre, tus bonos y reservas, tus últimas notas de evolución y lo que escribas",
-  ],
   ["WhatsApp", "si hablamos por ahí"],
   ["Meta", "mide los anuncios, solo si aceptas las cookies"],
 ];
