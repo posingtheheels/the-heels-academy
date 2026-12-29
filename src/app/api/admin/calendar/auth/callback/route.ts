@@ -74,7 +74,7 @@ export async function GET(req: NextRequest) {
     `;
 
     const respuesta = new NextResponse(html, {
-      headers: { "Content-Type": "text/html" },
+      headers: { "Content-Type": "text/html; charset=utf-8" },
     });
 
     // El state es de un solo uso.
