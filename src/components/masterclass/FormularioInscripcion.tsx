@@ -260,7 +260,7 @@ export default function FormularioInscripcion() {
 
       <p className="text-xs text-charcoal-lighter text-center leading-relaxed">
         Gratis. Si no puedes a esa hora, apúntate igual: el replay está
-        disponible {MASTERCLASS.replayHoras} horas.
+        disponible {MASTERCLASS.replayTexto}.
       </p>
       <NotaPrivacidad para="gestionar tu plaza y mandarte los correos que has aceptado" />
     </form>

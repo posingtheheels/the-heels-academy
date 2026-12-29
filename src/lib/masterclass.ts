@@ -13,19 +13,18 @@
 /** Datos de la edición vigente. El resto de la app no conoce ninguna fecha. */
 export const MASTERCLASS = {
   /** Identificador de edición, en AAAA-MM-DD. Es lo que separa las listas. */
-  edicion: "2027-01-14",
+  edicion: "2027-01-13",
   titulo: "Lo que ven los jueces",
   subtitulo: "Masterclass de posing de competición",
-  fechaTexto: "jueves 14 de enero",
-  fechaCorta: "14 ene",
+  fechaTexto: "miércoles 13 de enero",
+  fechaCorta: "13 ene",
   hora: "19:30",
   zona: "hora peninsular (CET)",
   duracion: "90 minutos + preguntas",
   replayTexto: "hasta el domingo 17 a las 23:59",
-  replayHoras: 72,
   plazasCamara: 5,
   /** Con zona horaria explícita: en enero España es UTC+1. */
-  empiezaEn: "2027-01-14T19:30:00+01:00",
+  empiezaEn: "2027-01-13T19:30:00+01:00",
   /** Cierra a la vez el replay y el precio de lanzamiento de Fundamentos. */
   replayCierraEn: "2027-01-17T23:59:00+01:00",
 } as const;
@@ -45,7 +44,7 @@ export const DESCARGABLES = [
 ] as const;
 
 /**
- * La oferta de la ventana de 72 horas.
+ * La oferta de la ventana del replay.
  *
  * El enlace de compra es una variable de entorno a propósito: mientras el
  * checkout multiproducto no esté desplegado, aquí se pega un Payment Link de

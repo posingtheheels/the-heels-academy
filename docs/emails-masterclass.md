@@ -39,11 +39,11 @@ fecha, hablarle de plazas que se acaban le dice que esto no es para ella.
 | # | Cuándo | Asunto |
 |---|---|---|
 | 0 | jue 10 dic | Me acabo de bajar de la tarima |
-| 1 | al inscribirse | Estás dentro — jueves 14 a las 19:30 |
-| 2 | lun 11 ene | Lo que vamos a ver el jueves |
-| 3 | mié 13 ene | Prepara tu sitio para mañana |
-| 4 | jue 14 ene, 18:30 | Empezamos en una hora |
-| 5 | vie 15 ene, 10:00 | Tu replay y tus cuatro descargables · **dos versiones** |
+| 1 | al inscribirse | Estás dentro — miércoles 13 a las 19:30 |
+| 2 | lun 11 ene | Lo que vamos a ver el miércoles |
+| 3 | mar 12 ene | Prepara tu sitio para mañana |
+| 4 | mié 13 ene, 18:30 | Empezamos en una hora |
+| 5 | jue 14 ene, 10:00 | Tu replay y tus cuatro descargables · **dos versiones** |
 | 6 | dom 17 ene, 18:00 | Se cierra esta noche |
 | 7 | jue 21 ene | Las dudas que más me habéis preguntado · **dos versiones** |
 
@@ -76,7 +76,7 @@ competición y de paso hay una masterclass.
 >
 > Y hay otra cosa. En enero empieza la temporada de verdad: las primeras
 > competiciones son en abril y las preparaciones arrancan ahora. Voy a hacer una
-> masterclass gratuita el **jueves 14 de enero a las 19:30** para enseñarte a
+> masterclass gratuita el **miércoles 13 de enero a las 19:30** para enseñarte a
 > ponerte esa nota a ti misma, y a saber qué hacer con ella.
 >
 > **[Guardar mi plaza]**
@@ -90,12 +90,12 @@ competición y de paso hay una masterclass.
 
 **Automático, al inscribirse · ya implementado en código**
 
-**Asunto:** Estás dentro — jueves 14 de enero a las 19:30
+**Asunto:** Estás dentro — miércoles 13 de enero a las 19:30
 **Preheader:** Te mando el enlace el mismo día
 
 > [nombre], tienes tu plaza guardada.
 >
-> **Jueves 14 de enero a las 19:30**, hora peninsular. Online, 90 minutos más
+> **Miércoles 13 de enero a las 19:30**, hora peninsular. Online, 90 minutos más
 > preguntas.
 >
 > Te mando el enlace de la sala el mismo día por email y por WhatsApp. Mientras
@@ -122,10 +122,10 @@ competición y de paso hay una masterclass.
 Su trabajo es que se acuerden y que entiendan que no es una clase de muestra.
 La promesa del número es lo que diferencia esta sesión de cualquier otra.
 
-**Asunto:** Lo que vamos a ver el jueves
+**Asunto:** Lo que vamos a ver el miércoles
 **Preheader:** Y el número con el que te vas a ir
 
-> [nombre], el jueves a las 19:30. Esto es lo que da tiempo a ver en 90
+> [nombre], el miércoles a las 19:30. Esto es lo que da tiempo a ver en 90
 > minutos:
 >
 > **Qué puntúa un juez** y la arquitectura de una pose en siete puntos de
@@ -142,7 +142,7 @@ La promesa del número es lo que diferencia esta sesión de cualquier otra.
 > bien que salga ahí**: lo que importa no es el número de hoy, es contra qué lo
 > comparas dentro de doce semanas.
 >
-> Nos vemos el jueves.
+> Nos vemos el miércoles.
 > Alejandra
 >
 > **[Añadir al calendario]**
@@ -151,7 +151,7 @@ La promesa del número es lo que diferencia esta sesión de cualquier otra.
 
 # 3 · La víspera
 
-**Miércoles 13 de enero**
+**Martes 12 de enero**
 
 El que más sube la participación en cámara, porque el motivo real para no
 encenderla casi nunca es la vergüenza: es no tener el sitio montado.
@@ -184,7 +184,7 @@ encenderla casi nunca es la vergüenza: es no tener el sitio montado.
 
 # 4 · Una hora antes
 
-**Jueves 14 de enero, 18:30 · también por WhatsApp**
+**Miércoles 13 de enero, 18:30 · también por WhatsApp**
 
 El email más corto de los ocho y el que más asistencia mueve. No añadas nada
 más: cualquier frase de más le quita fuerza al enlace.
@@ -202,7 +202,7 @@ más: cualquier frase de más le quita fuerza al enlace.
 
 # 5 · El replay
 
-**Viernes 15 de enero, 10:00 · dos versiones**
+**Jueves 14 de enero, 10:00 · dos versiones**
 
 El único correo con más de un enlace, y aun así primero el replay y después la
 oferta. Si inviertes el orden, parece que la sesión era la excusa.

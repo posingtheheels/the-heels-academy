@@ -6,7 +6,7 @@ import PieLegal from "@/components/consent/PieLegal";
 
 export const metadata: Metadata = {
   title: `Replay · ${MASTERCLASS.titulo} | The Heels`,
-  description: `Replay de la masterclass ${MASTERCLASS.titulo}, disponible ${MASTERCLASS.replayHoras} horas.`,
+  description: `Replay de la masterclass ${MASTERCLASS.titulo}, disponible ${MASTERCLASS.replayTexto}.`,
   // El enlace se reparte por email a quien se inscribió. Indexarlo sólo serviría
   // para que entre a pedirlo gente que no ha pasado por la landing.
   robots: { index: false, follow: false },

@@ -83,7 +83,7 @@ export default function Replay({ estado }: { estado: Estado }) {
           El replay ya se ha cerrado
         </h2>
         <p className="text-sm text-charcoal-light leading-relaxed max-w-md mx-auto">
-          Estuvo disponible {MASTERCLASS.replayHoras} horas después de la sesión.
+          Estuvo disponible {MASTERCLASS.replayTexto}.
           La masterclass se repite cada pocas semanas: déjame tu email y te aviso
           de la siguiente.
         </p>

@@ -21,7 +21,7 @@ atleta sabiendo su número sobre 45 y qué le falta.
 |---|---|
 | **Qué** | Masterclass online gratuita de 90 min + Q&A abierto |
 | **Título** | *Lo que ven los jueces — masterclass de posing de competición* |
-| **Cuándo** | Jueves 14 de enero de 2027, 19:30 (CET). Replay hasta el domingo 17 a las 23:59 |
+| **Cuándo** | Miércoles 13 de enero de 2027, 19:30 (CET). Replay hasta el domingo 17 a las 23:59 |
 | **Para quién** | Atletas de Bikini, Wellness y Figure que compiten de abril a julio de 2027, de cualquier federación |
 | **Contenido** | Fundamentos del posing · Rutina individual · El mapa de la semana previa |
 | **Salida barata** | Fundamentos del Posing a **39 €** (precio de 59 €) durante 72 h |
@@ -57,7 +57,7 @@ enero**. Ese dato tira abajo tres decisiones de la primera versión.
 
 | Decisión | Plan nuevo | Por qué encaja |
 |---|---|---|
-| **Fecha de la sesión** | Jueves 14 de enero de 2027 | Pasados Reyes, que es cuando empieza el año de verdad y cuando se decide la preparación |
+| **Fecha de la sesión** | Miércoles 13 de enero de 2027 | Pasados Reyes, que es cuando empieza el año de verdad y cuando se decide la preparación |
 | **Primer producto** | Fundamentos del Posing, 39 € (de 59 €) | Es justo lo que necesita quien empieza prep en enero. Y es el producto ancla del catálogo |
 | **Primera cohorte** | Arranca el viernes 29 de enero, acaba el viernes 16 de abril | Termina al abrirse la temporada. El simulacro puntuado cae a tres semanas de su tarima |
 
@@ -179,8 +179,8 @@ cosas que arreglar y sabe cuáles son.
                                    │
             ┌──────────────────────┴──────────────────────┐
             ▼                                             ▼
-     SESIÓN EN DIRECTO                               REPLAY 72 h
-     jueves 14 ene · 19:30                        hasta domingo 17
+     SESIÓN EN DIRECTO                               REPLAY     
+     miércoles 13 ene · 19:30                     hasta domingo 17
             └──────────────────────┬──────────────────────┘
                                    ▼
                        AUTODIAGNÓSTICO  /45
@@ -214,7 +214,7 @@ volver a preguntar en frío.
 
 | Segmento | Cuándo compite | Qué se le ofrece | Cuándo |
 |---|---|---|---|
-| **Enero** | Abril – mayo | Camino a la Tarima, cohorte de enero | En la ventana del 14 al 24 |
+| **Enero** | Abril – mayo | Camino a la Tarima, cohorte de enero | En la ventana del 13 al 24 |
 | **Febrero** | Junio – julio | Camino a la Tarima, cohorte de febrero | Sin prisa, hasta mediados de febrero |
 | **Frío** | Otoño, sin fecha o nunca ha competido | Fundamentos del Posing | Y a la lista de la campaña de mayo |
 
@@ -332,7 +332,7 @@ veteranas, que es el riesgo que hunde una cohorte.
 
 | | Fecha |
 |---|---|
-| Masterclass y apertura de la ficha | jueves 14 de enero |
+| Masterclass y apertura de la ficha | miércoles 13 de enero |
 | Cierre del replay y del precio de 39 € | domingo 17, 23:59 |
 | Llamadas de valoración | lunes 18 – viernes 22 |
 | Cierre de la ventana y del bono | domingo 24, 23:59 |
@@ -396,7 +396,7 @@ En España no se vende nada entre Nochebuena y Reyes. El canal descansa, y eso n
 es pereza: insistir esas dos semanas gasta lista y no convierte. La inscripción
 sigue abierta y recogiendo sola.
 
-### 7 – 14 de enero — La campaña
+### 7 – 13 de enero — La campaña
 
 | Día | Qué sale |
 |---|---|
@@ -404,16 +404,15 @@ sigue abierta y recogiendo sola.
 | vie 8 | Reel: el error que cometen 9 de cada 10 en el cuarto de giro de espalda |
 | dom 10 | Antes/después en vídeo del grupo piloto, con permiso por escrito |
 | lun 11 | Carrusel: las 7 cosas que mira un juez y que no estás entrenando |
-| mar 12 | Clip de 30 s de una lección ya grabada de Fundamentos. Enseña producto real |
-| mié 13 | Email de víspera + guía de montaje en casa. Segundo toque a los aliados |
-| jue 14, 09:00 | WhatsApp: *hoy a las 19:30* |
-| **jue 14, 18:30** | **Email y WhatsApp con el enlace. Es el recordatorio que más asistencia mueve** |
+| mar 12 | Clip de 30 s de una lección ya grabada de Fundamentos. Enseña producto real. Email de víspera + guía de montaje en casa. Segundo toque a los aliados |
+| mié 13, 09:00 | WhatsApp: *hoy a las 19:30* |
+| **mié 13, 18:30** | **Email y WhatsApp con el enlace. Es el recordatorio que más asistencia mueve** |
 
-### 15 – 24 de enero — Conversión
+### 14 – 24 de enero — Conversión
 
 | Día | Qué pasa |
 |---|---|
-| vie 15, 10:00 | Email con el replay, los 4 descargables y Fundamentos a 39 € |
+| jue 14, 10:00 | Email con el replay, los 4 descargables y Fundamentos a 39 € |
 | sáb 16 | Stories con los mejores momentos y los números del diagnóstico |
 | dom 17, 18:00 | Último aviso. A las 23:59 cierran el replay y el precio |
 | lun 18 – vie 22 | Llamadas de valoración |
@@ -429,7 +428,7 @@ de cada edición son dos horas.
 
 | Cuándo | Qué alimenta |
 |---|---|
-| 14 de enero | Masterclass · cohorte de enero · Fundamentos |
+| 13 de enero | Masterclass · cohorte de enero · Fundamentos |
 | Mediados de febrero | Segunda ventana · cohorte de febrero · lanzamiento de Rutina Individual |
 | Marzo | Peak Week & Backstage a quien ya compró, a 4-6 semanas de su tarima |
 | Abril – mayo | Testimonios de la temporada en caliente. Masterclass de la campaña de otoño |
@@ -444,12 +443,12 @@ producción.
 
 | # | Cuándo | Asunto | Qué hace |
 |---|---|---|---|
-| 1 | al inscribirse | Estás dentro — jueves 14 a las 19:30 | Fecha, enlace, qué llevar puesto, añadir al calendario |
-| 2 | D-3 | Lo que vamos a ver el jueves | Los tres bloques + la promesa del número sobre 45 |
+| 1 | al inscribirse | Estás dentro — miércoles 13 a las 19:30 | Fecha, enlace, qué llevar puesto, añadir al calendario |
+| 2 | D-3 | Lo que vamos a ver el miércoles | Los tres bloques + la promesa del número sobre 45 |
 | 3 | D-1 | Prepara tu sitio para mañana | Guía de montaje: 2 × 1,5 m, cámara a la altura del ombligo, luz de frente |
 | 4 | D-0, 18:30 | Empezamos en una hora | Solo el enlace. El email más corto de los siete |
 | 5 | D+1, 10:00 | Tu replay y tus cuatro descargables | Replay + PDFs + Fundamentos a 39 € hasta el domingo |
-| 6 | D+3, 18:00 | Se cierra esta noche | Último aviso del replay y del precio |
+| 6 | D+4, 18:00 | Se cierra esta noche | Último aviso del replay y del precio |
 | 7 | D+7 | Las dudas que más me habéis preguntado | Objeciones del anexo D + plazas restantes |
 
 Dos listas separadas desde el email 5, según la fecha de competición del
@@ -694,7 +693,7 @@ por orden de pago.
 > ## Lo que ven los jueces
 > ### Masterclass de posing de competición
 >
-> Jueves 14 de enero · 19:30 · online · gratis
+> Miércoles 13 de enero · 19:30 · online · gratis
 >
 > Te has dejado ocho meses y varios miles de euros en llegar en forma. El día de
 > la competición todo eso se juega en la única parte que casi nadie entrena:
