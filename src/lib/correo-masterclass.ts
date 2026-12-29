@@ -4,16 +4,14 @@ import { escaparHtml } from "./html-escape";
 /**
  * El correo que recibe quien se apunta a la masterclass.
  *
- * Va con tablas y estilos en línea porque Gmail y Outlook no entienden otra
- * cosa. Georgia y no Cormorant: los correos no cargan letras de la web, y es la
- * serif que tienen todos los móviles.
+ * Con el estilo de los de Reyes (listas «carta» y «reyes» de
+ * scripts/correo-programa.js): cabecera negra con la marca en texto, porque el
+ * logo tiene fondo crema y encima se vería como una caja. Todo en tablas y
+ * estilos en línea, que es lo único que entienden Gmail y Outlook.
  */
 
-const SITIO = "https://www.posingtheheels.com";
-const SERIF = "Georgia,'Times New Roman',serif";
-const SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
-/** El fondo del logo: con otro color se le vería el recuadro. */
-const CREMA = "#FFFEF8";
+const CONTACTO = "posingtheheels@gmail.com";
+const GEORGIA = "Georgia,'Times New Roman',serif";
 
 /** Lo que se reserva en el calendario: los 90 minutos y las preguntas. */
 const MINUTOS = 110;
@@ -37,9 +35,6 @@ function primerNombre(nombre: string) {
   return escaparHtml(n.charAt(0).toLocaleUpperCase("es") + n.slice(1));
 }
 
-const rotulo = (texto: string) =>
-  `<p style="margin:0;font-family:${SANS};font-size:11px;line-height:1.5;letter-spacing:.22em;text-transform:uppercase;color:#B8436F;">${texto}</p>`;
-
 const PREPARATE = [
   ["Tus tacones", "Los de competición, o unos de altura parecida."],
   ["Ropa ajustada", "Que deje ver la línea del cuerpo."],
@@ -49,88 +44,80 @@ const PREPARATE = [
 
 export function correoConfirmacion(datos: { name: string; phone?: string | null }) {
   const [diaSemana, numero, , mes] = MASTERCLASS.fechaTexto.split(" ");
-  const parrafo = `margin:0;font-family:${SANS};font-size:16px;line-height:1.65;color:#4A4A4A;`;
+  const [minutos, ...resto] = MASTERCLASS.duracion.split(" ");
+  const nombre = primerNombre(datos.name);
+
+  const cifras = [
+    [numero, `${diaSemana}<br/>de ${mes}`],
+    [MASTERCLASS.hora, MASTERCLASS.zona],
+    [minutos, resto.join(" ")],
+  ]
+    .map(
+      ([n, t]) => `<td width="32%" align="center" valign="top" style="width:32%;background:#FFF5F7;border-radius:12px;padding:18px 6px;">
+        <div style="font-family:Georgia,serif;font-size:30px;line-height:1;color:#B8436F;">${n}</div>
+        <div style="font-size:12px;line-height:1.4;color:#6B6B6B;margin-top:7px;">${t}</div>
+      </td>`
+    )
+    .join('<td width="10" style="width:10px;"></td>');
 
   const lista = PREPARATE.map(
-    ([que, como], i) => `
-      <tr>
-        <td width="34" valign="top" style="width:34px;padding:14px 0;${i ? "border-top:1px solid #FBE6EC;" : ""}font-size:15px;line-height:1.5;color:#F0A5C0;">✦</td>
-        <td style="padding:14px 0;${i ? "border-top:1px solid #FBE6EC;" : ""}">
-          <p style="margin:0;font-family:${SERIF};font-size:18px;line-height:1.35;color:#2D2D2D;">${que}</p>
-          <p style="margin:3px 0 0;font-family:${SANS};font-size:15px;line-height:1.5;color:#6B6B6B;">${como}</p>
-        </td>
-      </tr>`
+    ([que, como]) => `
+        <tr>
+          <td width="28" valign="top" style="width:28px;padding-top:9px;font-size:18px;line-height:1.35;color:#F0A5C0;">✦</td>
+          <td style="padding-top:8px;">
+            <div style="font-family:${GEORGIA};font-size:20px;line-height:1.35;color:#2D2D2D;">${que}</div>
+            <div style="font-size:15px;line-height:1.5;color:#6B6B6B;margin-top:2px;">${como}</div>
+          </td>
+        </tr>`
   ).join("");
 
-  return `<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="color-scheme" content="light" />
-  <title>${escaparHtml(MASTERCLASS.titulo)}</title>
-</head>
-<body style="margin:0;padding:0;background:#FFF5F7;">
+  return `
 <div style="display:none;max-height:0;overflow:hidden;">Guárdatelo en el calendario y mira qué tener a mano ese día.</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFF5F7" style="background:#FFF5F7;">
-<tr><td align="center" style="padding:24px 10px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${CREMA}" style="max-width:560px;background:${CREMA};border:1px solid #FFD6E0;border-radius:18px;">
+<div style="font-family:sans-serif;max-width:560px;margin:0 auto;padding:28px;color:#4A4A4A;line-height:1.6;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 28px;">
+    <tr><td align="center" style="background:#1A1A1A;border-radius:18px;padding:38px 26px 36px;">
+      <div style="font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:rgba(255,255,255,.5);">Posing</div>
+      <div style="font-family:${GEORGIA};font-size:20px;letter-spacing:.16em;color:#ffffff;margin-top:4px;">THE HEELS</div>
+      <div style="width:40px;border-top:1px solid rgba(248,200,220,.45);margin:22px auto;font-size:0;line-height:0;">&nbsp;</div>
+      <div style="font-size:11px;letter-spacing:.24em;line-height:1.6;text-transform:uppercase;color:#F8C8DC;">Tu plaza está guardada</div>
+      <div style="font-family:${GEORGIA};font-size:34px;line-height:1.15;color:#ffffff;margin-top:16px;">Estás <em style="color:#F8C8DC;">dentro</em>.</div>
+      <div style="font-size:15px;line-height:1.5;color:rgba(255,255,255,.72);margin-top:12px;">${escaparHtml(MASTERCLASS.titulo)} · Online</div>
+    </td></tr>
+  </table>
 
-  <tr><td align="center" style="padding:36px 26px 0;">
-    <img src="${SITIO}/logo-correo.png" alt="Posing · The Heels" width="88" height="120" style="display:block;width:88px;height:120px;border:0;" />
-  </td></tr>
+  <p>Hola${nombre ? " " + nombre : ""},</p>
+  <p>Ya tienes tu sitio. Nos vemos el <strong>${MASTERCLASS.fechaTexto} a las ${MASTERCLASS.hora}</strong>.</p>
 
-  <tr><td align="center" style="padding:30px 26px 0;text-align:center;">
-    ${rotulo("Tu plaza está guardada")}
-    <h1 style="margin:14px 0 0;font-family:${SERIF};font-weight:400;font-size:34px;line-height:1.2;color:#2D2D2D;">Estás dentro, ${primerNombre(datos.name)}</h1>
-  </td></tr>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0;"><tr>
+    ${cifras}
+  </tr></table>
 
-  <tr><td style="padding:30px 22px 0;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFECF0" style="background:#FFECF0;border-radius:14px;">
-      <tr><td align="center" style="padding:28px 18px 30px;text-align:center;">
-        <p style="margin:0;font-family:${SERIF};font-style:italic;font-size:22px;line-height:1.3;color:#2D2D2D;">${escaparHtml(MASTERCLASS.titulo)}</p>
-        <p style="margin:4px 0 0;font-family:${SANS};font-size:14px;line-height:1.5;color:#6B6B6B;">${escaparHtml(MASTERCLASS.subtitulo)}</p>
-        <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:22px auto 0;">
-          <tr>
-            <td align="right" style="padding-right:16px;text-align:right;font-family:${SANS};font-size:14px;line-height:1.5;color:#4A4A4A;">${escaparHtml(diaSemana)}<br />${escaparHtml(mes)}</td>
-            <td style="font-family:${SERIF};font-size:68px;line-height:1;color:#B8436F;">${escaparHtml(numero)}</td>
-            <td align="left" style="padding-left:16px;text-align:left;font-family:${SANS};font-size:14px;line-height:1.5;color:#4A4A4A;"><strong style="color:#2D2D2D;">${escaparHtml(MASTERCLASS.hora)}</strong><br />online</td>
-          </tr>
-        </table>
-        <p style="margin:16px 0 0;font-family:${SANS};font-size:13px;line-height:1.5;color:#6B6B6B;">${escaparHtml(MASTERCLASS.duracion)}<br />${escaparHtml(MASTERCLASS.zona)}</p>
-        <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:22px auto 0;">
-          <tr><td bgcolor="#B8436F" style="background:#B8436F;border-radius:999px;">
-            <a href="${escaparHtml(enlaceCalendario())}" style="display:inline-block;padding:15px 28px;font-family:${SANS};font-size:14px;font-weight:600;color:#ffffff;text-decoration:none;">Añadir a Google Calendar</a>
-          </td></tr>
-        </table>
-      </td></tr>
-    </table>
-  </td></tr>
+  <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:22px auto 12px;">
+    <tr><td align="center" style="background:#B8436F;border-radius:999px;">
+      <a href="${escaparHtml(enlaceCalendario())}" style="display:inline-block;color:#ffffff;text-decoration:none;padding:16px 32px;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;">Añadir al calendario</a>
+    </td></tr>
+  </table>
+  <p style="font-size:13px;line-height:1.5;color:#6B6B6B;text-align:center;margin:0 0 26px;">El enlace de la sala te llega ese mismo día<br/>por email${datos.phone ? " y por WhatsApp" : ""}.</p>
 
-  <tr><td style="padding:28px 28px 0;">
-    <p style="${parrafo}">El enlace de la sala te llega ese mismo día por email${datos.phone ? " y por WhatsApp" : ""}.</p>
-  </td></tr>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:22px 0 26px;">
+    <tr><td style="background:#FFF5F7;border-radius:14px;padding:22px 24px;">
+      <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#B8436F;">Ven preparada</div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:4px;">${lista}
+      </table>
+    </td></tr>
+  </table>
 
-  <tr><td style="padding:36px 28px 0;">
-    ${rotulo("Ven preparada")}
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:8px;">${lista}
-    </table>
-  </td></tr>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0;">
+    <tr><td style="background:#FFF5F7;border-left:3px solid #F0A5C0;border-radius:4px;padding:18px 20px;">
+      <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#B8436F;">¿Quieres que te corrija?</div>
+      <div style="font-size:15px;line-height:1.55;color:#4A4A4A;margin-top:7px;">Voy a corregir a ${MASTERCLASS.plazasCamara} atletas en directo. Si quieres ser una de ellas, enciende la cámara al entrar.</div>
+    </td></tr>
+  </table>
 
-  <tr><td style="padding:30px 28px 0;">
-    ${rotulo("¿Quieres que te corrija?")}
-    <p style="${parrafo}margin-top:10px;">Voy a corregir a ${MASTERCLASS.plazasCamara} atletas en directo. Si quieres ser una de ellas, enciende la cámara al entrar.</p>
-    <p style="${parrafo}margin-top:14px;">Si no puedes a esa hora, tendrás el replay ${escaparHtml(MASTERCLASS.replayTexto)}.</p>
-    <p style="margin:28px 0 0;font-family:${SERIF};font-style:italic;font-size:24px;line-height:1.3;color:#2D2D2D;">Alejandra</p>
-  </td></tr>
+  <p>Si no puedes a esa hora, tendrás el replay ${MASTERCLASS.replayTexto}.</p>
 
-  <tr><td style="padding:30px 28px 32px;">
-    <p style="margin:0;padding-top:18px;border-top:1px solid #FBE6EC;font-family:${SANS};font-size:12px;line-height:1.6;color:#767676;">Recibes este correo porque te has apuntado a la masterclass de The Heels. Si no has sido tú, responde a este email y te saco de la lista.</p>
-  </td></tr>
-
-</table>
-</td></tr>
-</table>
-</body>
-</html>`;
+  <p style="margin-top:28px;">Alejandra</p>
+  <hr style="border:none;border-top:1px solid #eee;margin:28px 0 14px;" />
+  <p style="font-size:11px;color:#999;margin:0;">Recibes este correo porque te has apuntado a la masterclass de The Heels. Si no has sido tú, escríbeme a ${CONTACTO} y te saco de la lista.</p>
+</div>`;
 }
